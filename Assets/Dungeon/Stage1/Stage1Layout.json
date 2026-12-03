@@ -1,0 +1,54 @@
+{
+  "gridSize": 14,
+  "minEnemies": 5,
+  "maxEnemies": 8,
+  "chestsActive": 1,
+  "dais": {
+    "c0": 0, "c1": 2, "r0": 3, "r1": 9,
+    "statues": [ { "c": 2, "r": 4 }, { "c": 1, "r": 9 } ]
+  },
+  "ritual": { "cx": 7, "cy": 7, "radius": 2.2 },
+  "pillars": [
+    { "c": 5,  "r": 5,  "tall": false },
+    { "c": 9,  "r": 4,  "tall": true },
+    { "c": 4,  "r": 9,  "tall": true },
+    { "c": 10, "r": 10, "tall": true }
+  ],
+  "decor": [
+    { "c": 3,  "r": 12 },
+    { "c": 8,  "r": 12 },
+    { "c": 13, "r": 3 },
+    { "c": 1,  "r": 0 }
+  ],
+  "alcoveRows": [ 2, 12 ],
+  "gateRows": [ 6, 7 ],
+  "exitDoor": { "wall": "NE", "from": 9, "to": 10 },
+  "entrance": { "wall": "SE", "from": 6, "to": 7 },
+  "playerSpawn": { "c": 12, "r": 7 },
+  "enemySpawns": [
+    { "c": 5,  "r": 2 },
+    { "c": 7,  "r": 2 },
+    { "c": 11, "r": 3 },
+    { "c": 7,  "r": 4 },
+    { "c": 4,  "r": 6 },
+    { "c": 3,  "r": 10 },
+    { "c": 7,  "r": 10 },
+    { "c": 6,  "r": 7 },
+    { "c": 10, "r": 12 }
+  ],
+  "chestSpots": [
+    { "id": "A", "c": 1,  "r": 12, "fromSketch": true },
+    { "id": "B", "c": 1,  "r": 2,  "fromSketch": true },
+    { "id": "C", "c": 3,  "r": 1,  "fromSketch": true },
+    { "id": "D", "c": 12, "r": 1,  "fromSketch": false },
+    { "id": "E", "c": 12, "r": 12, "fromSketch": false },
+    { "id": "F", "c": 6,  "r": 12, "fromSketch": false }
+  ],
+  "torches": [
+    { "wall": "NW", "pos": 5.0 },
+    { "wall": "NW", "pos": 10.0 },
+    { "wall": "NE", "pos": 4.5 },
+    { "wall": "NE", "pos": 8.4 },
+    { "wall": "NE", "pos": 11.6 }
+  ]
+}

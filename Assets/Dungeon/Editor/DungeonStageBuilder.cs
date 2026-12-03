@@ -1,0 +1,609 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Tilemaps;
+using CrownCatacombs.Stage;
+
+namespace CrownCatacombs.EditorTools
+{
+    // ---------- Struktur data JSON ----------
+    [Serializable] public class CellDto { public int c; public int r; }
+    [Serializable] public class PillarDto { public int c; public int r; public bool tall; }
+    [Serializable] public class ChestDto { public string id; public int c; public int r; public bool fromSketch; }
+    [Serializable] public class TorchDto { public string wall; public float pos; }
+    [Serializable] public class DaisDto { public int c0; public int c1; public int r0; public int r1; public CellDto[] statues; }
+    [Serializable] public class RitualDto { public float cx; public float cy; public float radius; }
+    [Serializable] public class DoorDto { public string wall; public int from; public int to; }
+    [Serializable]
+    public class LayoutDto
+    {
+        public int gridSize;
+        public int minEnemies;
+        public int maxEnemies;
+        public int chestsActive;
+        public DaisDto dais;
+        public RitualDto ritual;
+        public PillarDto[] pillars;
+        public CellDto[] decor;
+        public int[] alcoveRows;
+        public int[] gateRows;
+        public DoorDto exitDoor;
+        public DoorDto entrance;
+        public CellDto playerSpawn;
+        public CellDto[] enemySpawns;
+        public ChestDto[] chestSpots;
+        public TorchDto[] torches;
+    }
+
+    // Membangun stage 1 (Ancient Temple) dari Stage1Layout.json.
+    // Koordinat di JSON memakai sistem denah: c = ke arah tenggara (kanan-bawah), r = ke arah barat daya (kiri-bawah).
+    public static class DungeonStageBuilder
+    {
+        const string LayoutPath = "Assets/Dungeon/Stage1/Stage1Layout.json";
+        const string GenDir = "Assets/Dungeon/Generated";
+        const string RootName = "Stage1_AncientTemple";
+        const int PxW = 64;                         // lebar sprite satu petak (px) = 1 unit
+        static int N;
+
+        // Sprite hasil generate
+        static Sprite sFloorA, sFloorB, sRitual, sWallTall, sWallAlcove, sWallGate, sWallLow;
+        static Sprite sDais, sDaisStatue, sPillarShort, sPillarTall, sDecor, sDoorExit, sDoorGate;
+        static Sprite sStep, sFloorShadowA, sFloorShadowB;
+        static Sprite sEnemy, sChest, sKey, sTorch;
+        static Material litMat;
+
+        // ---------- Konversi koordinat ----------
+
+        // Indeks petak Unity (isometric grid) dari koordinat denah (c, r).
+        static Vector3Int ToCell(int c, int r)
+        {
+            return new Vector3Int(N - 1 - r, N - 1 - c, 0);
+        }
+
+        // Posisi dunia dari titik di lantai (satuan petak, pusat petak (c,r) = (c+0.5, r+0.5)).
+        static Vector3 FloorToWorld(float c, float r)
+        {
+            float xf = N - r;
+            float yf = N - c;
+            return new Vector3((xf - yf) * 0.5f, (xf + yf) * 0.25f, 0f);
+        }
+
+        static Vector3 CellCenter(int c, int r)
+        {
+            return FloorToWorld(c + 0.5f, r + 0.5f);
+        }
+
+        // ---------- Menu ----------
+
+        [MenuItem("Tools/Dungeon/Build Stage 1 (Ancient Temple)")]
+        public static void BuildStage1()
+        {
+            var json = AssetDatabase.LoadAssetAtPath<TextAsset>(LayoutPath);
+            if (json == null)
+            {
+                Debug.LogError("File layout tidak ditemukan: " + LayoutPath);
+                return;
+            }
+            var layout = JsonUtility.FromJson<LayoutDto>(json.text);
+            N = layout.gridSize;
+
+            Directory.CreateDirectory(GenDir);
+            AssetDatabase.Refresh();
+
+            litMat = AssetDatabase.LoadAssetAtPath<Material>(
+                "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat");
+
+            GenerateSprites();
+
+            var old = GameObject.Find(RootName);
+            if (old != null) UnityEngine.Object.DestroyImmediate(old);
+
+            var root = new GameObject(RootName);
+
+            // Grid isometric
+            var gridGO = new GameObject("Grid");
+            gridGO.transform.SetParent(root.transform, false);
+            var grid = gridGO.AddComponent<Grid>();
+            grid.cellLayout = GridLayout.CellLayout.Isometric;
+            grid.cellSize = new Vector3(1f, 0.5f, 1f);
+
+            var floor = MakeTilemap(gridGO.transform, "Floor", 0, false, false);
+            var solid = MakeTilemap(gridGO.transform, "Solid (walls, props)", 1, true, true);
+
+            var tFloorA = MakeTile("FloorA", sFloorA, false);
+            var tFloorB = MakeTile("FloorB", sFloorB, false);
+            var tRitual = MakeTile("Ritual", sRitual, false);
+            var tWallTall = MakeTile("WallTall", sWallTall, true);
+            var tWallAlcove = MakeTile("WallAlcove", sWallAlcove, true);
+            var tWallGate = MakeTile("WallGate", sWallGate, true);
+            var tWallLow = MakeTile("WallLow", sWallLow, true);
+            var tDais = MakeTile("Dais", sDais, true);
+            var tDaisStatue = MakeTile("DaisStatue", sDaisStatue, true);
+            var tPillarShort = MakeTile("PillarShort", sPillarShort, true);
+            var tPillarTall = MakeTile("PillarTall", sPillarTall, true);
+            var tDecor = MakeTile("Decor", sDecor, true);
+            var tStep = MakeTile("Step", sStep, true);
+            var tShadowA = MakeTile("FloorShadowA", sFloorShadowA, false);
+            var tShadowB = MakeTile("FloorShadowB", sFloorShadowB, false);
+
+            // Lantai (+ lingkaran ritual)
+            for (int c = 0; c < N; c++)
+            {
+                for (int r = 0; r < N; r++)
+                {
+                    float dx = (c + 0.5f) - layout.ritual.cx;
+                    float dy = (r + 0.5f) - layout.ritual.cy;
+                    bool inRitual = Mathf.Sqrt(dx * dx + dy * dy) <= layout.ritual.radius;
+                    TileBase t;
+                    if (inRitual) t = tRitual;
+                    else if (IsDaisShadow(layout.dais, c, r)) t = ((c + r) % 2 == 0) ? tShadowA : tShadowB;
+                    else t = ((c + r) % 2 == 0) ? tFloorA : tFloorB;
+                    floor.SetTile(ToCell(c, r), t);
+                }
+            }
+
+            // Dinding belakang (tinggi): barat laut di c = -1, timur laut di r = -1
+            for (int r = -1; r < N; r++)
+            {
+                TileBase t = tWallTall;
+                if (Array.IndexOf(layout.alcoveRows, r) >= 0) t = tWallAlcove;
+                if (Array.IndexOf(layout.gateRows, r) >= 0) t = tWallGate;
+                solid.SetTile(ToCell(-1, r), t);
+            }
+            for (int c = 0; c < N; c++)
+            {
+                bool isExitDoor = c >= layout.exitDoor.from && c <= layout.exitDoor.to;
+                if (!isExitDoor) solid.SetTile(ToCell(c, -1), tWallTall);
+            }
+
+            // Dinding depan (rendah): barat daya di r = N, tenggara di c = N
+            for (int c = -1; c <= N; c++) solid.SetTile(ToCell(c, N), tWallLow);
+            for (int r = -1; r < N; r++)
+            {
+                bool isEntrance = r >= layout.entrance.from && r <= layout.entrance.to;
+                if (!isEntrance) solid.SetTile(ToCell(N, r), tWallLow);
+            }
+
+            // Panggung + patung
+            for (int c = layout.dais.c0; c <= layout.dais.c1; c++)
+                for (int r = layout.dais.r0; r <= layout.dais.r1; r++)
+                    solid.SetTile(ToCell(c, r), tDais);
+            foreach (var s in layout.dais.statues)
+                solid.SetTile(ToCell(s.c, s.r), tDaisStatue);
+
+            // Anak tangga di sisi panggung yang menghadap ruangan (seperti di sketsa).
+            for (int r = layout.dais.r0; r <= layout.dais.r1; r++)
+                if (IsStep(layout.dais, layout.dais.c1 + 1, r))
+                    solid.SetTile(ToCell(layout.dais.c1 + 1, r), tStep);
+
+            // Pilar dan puing
+            foreach (var p in layout.pillars)
+                solid.SetTile(ToCell(p.c, p.r), p.tall ? tPillarTall : tPillarShort);
+            foreach (var d in layout.decor)
+                solid.SetTile(ToCell(d.c, d.r), tDecor);
+
+            // Pintu
+            var exitDoor = BuildDoor(root.transform, "ExitDoor", layout.exitDoor, true, sDoorExit, true);
+            var entranceDoor = BuildDoor(root.transform, "EntranceDoor", layout.entrance, false, sDoorGate, false);
+
+            // Titik-titik
+            var pointsRoot = new GameObject("Points").transform;
+            pointsRoot.SetParent(root.transform, false);
+
+            var playerSpawn = MakePoint(pointsRoot, "PlayerSpawn", "P", StagePointKind.PlayerSpawn,
+                CellCenter(layout.playerSpawn.c, layout.playerSpawn.r), true);
+
+            var enemyList = new List<Transform>();
+            for (int i = 0; i < layout.enemySpawns.Length; i++)
+            {
+                var e = layout.enemySpawns[i];
+                enemyList.Add(MakePoint(pointsRoot, "EnemySpawn_" + (i + 1), (i + 1).ToString(),
+                    StagePointKind.EnemySpawn, CellCenter(e.c, e.r), true));
+            }
+
+            var chestList = new List<Transform>();
+            foreach (var ch in layout.chestSpots)
+            {
+                chestList.Add(MakePoint(pointsRoot, "ChestSpot_" + ch.id, ch.id,
+                    StagePointKind.ChestSpot, CellCenter(ch.c, ch.r), ch.fromSketch));
+            }
+
+            // Obor dan cahaya
+            BuildTorches(root.transform, layout.torches);
+
+            // Controller
+            var ctrlGO = new GameObject("StageController");
+            ctrlGO.transform.SetParent(root.transform, false);
+            var sc = ctrlGO.AddComponent<StageController>();
+            sc.enemySpawns = enemyList.ToArray();
+            sc.chestSpots = chestList.ToArray();
+            sc.playerSpawn = playerSpawn;
+            sc.entranceDoor = entranceDoor;
+            sc.exitDoor = exitDoor;
+            sc.minEnemies = layout.minEnemies;
+            sc.maxEnemies = layout.maxEnemies;
+            sc.chestsActive = layout.chestsActive;
+            sc.enemyPlaceholder = sEnemy;
+            sc.chestPlaceholder = sChest;
+            sc.keyPlaceholder = sKey;
+            EditorUtility.SetDirty(sc);
+
+            SetupCamera();
+
+            EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+            Selection.activeGameObject = root;
+            Debug.Log("Stage 1 selesai dibangun. Tambahkan pemain (tag Player) dan isi field 'Player' di StageController.");
+        }
+
+        // ---------- Tilemap & tile ----------
+
+        static Tilemap MakeTilemap(Transform parent, string name, int order, bool individual, bool collider)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            var tm = go.AddComponent<Tilemap>();
+            var tr = go.AddComponent<TilemapRenderer>();
+            tr.sortingOrder = order;
+            if (individual) tr.mode = TilemapRenderer.Mode.Individual;
+            if (litMat != null) tr.sharedMaterial = litMat;
+            if (collider) go.AddComponent<TilemapCollider2D>();
+            return tm;
+        }
+
+        static Tile MakeTile(string name, Sprite sprite, bool solid)
+        {
+            var t = ScriptableObject.CreateInstance<Tile>();
+            t.sprite = sprite;
+            t.colliderType = solid ? Tile.ColliderType.Grid : Tile.ColliderType.None;
+            AssetDatabase.CreateAsset(t, GenDir + "/Tile_" + name + ".asset");
+            return t;
+        }
+
+        // ---------- Pintu ----------
+
+        static RoomDoor BuildDoor(Transform parent, string name, DoorDto dto, bool startLocked, Sprite sprite, bool withTrigger)
+        {
+            var doorGO = new GameObject(name);
+            doorGO.transform.SetParent(parent, false);
+            var door = doorGO.AddComponent<RoomDoor>();
+            door.startLocked = startLocked;
+
+            var visuals = new List<SpriteRenderer>();
+            var blockers = new List<Collider2D>();
+
+            // Pintu keluar di dinding timur laut (r = -1, c = from..to). Pintu masuk di dinding tenggara (c = N, r = from..to).
+            bool ne = dto.wall == "NE";
+            for (int i = dto.from; i <= dto.to; i++)
+            {
+                int c = ne ? i : N;
+                int r = ne ? -1 : i;
+
+                var cell = new GameObject(name + "_cell" + i);
+                cell.transform.SetParent(doorGO.transform, false);
+                cell.transform.position = CellCenter(c, r);
+
+                var sr = cell.AddComponent<SpriteRenderer>();
+                sr.sprite = sprite;
+                sr.sortingOrder = 1;
+                if (litMat != null) sr.sharedMaterial = litMat;
+                visuals.Add(sr);
+
+                var pc = cell.AddComponent<PolygonCollider2D>();
+                pc.points = DiamondPoints(cell.transform.position, c, r, 1, 1);
+                blockers.Add(pc);
+            }
+
+            if (withTrigger)
+            {
+                // Zona "lewat" menutupi seluruh bukaan pintu; hanya aktif saat pintu terbuka.
+                var trig = doorGO.AddComponent<PolygonCollider2D>();
+                trig.isTrigger = true;
+                int span = dto.to - dto.from + 1;
+                trig.points = ne
+                    ? DiamondPoints(Vector3.zero, dto.from, -1, span, 1)
+                    : DiamondPoints(Vector3.zero, N, dto.from, 1, span);
+                door.passTrigger = trig;
+            }
+
+            door.visuals = visuals.ToArray();
+            door.blockers = blockers.ToArray();
+            return door;
+        }
+
+        // Titik sudut (relatif terhadap origin) dari persegi lantai c..c+w, r..r+d.
+        static Vector2[] DiamondPoints(Vector3 origin, int c, int r, int w, int d)
+        {
+            Vector3 a = FloorToWorld(c, r) - origin;
+            Vector3 b = FloorToWorld(c + w, r) - origin;
+            Vector3 cc = FloorToWorld(c + w, r + d) - origin;
+            Vector3 dd = FloorToWorld(c, r + d) - origin;
+            return new Vector2[] { a, b, cc, dd };
+        }
+
+        // ---------- Titik ----------
+
+        static Transform MakePoint(Transform parent, string name, string label, StagePointKind kind, Vector3 pos, bool fromSketch)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.transform.position = pos;
+            var sp = go.AddComponent<StagePoint>();
+            sp.kind = kind;
+            sp.label = label;
+            sp.fromSketch = fromSketch;
+            return go.transform;
+        }
+
+        // ---------- Obor & cahaya ----------
+
+        static void BuildTorches(Transform parent, TorchDto[] torches)
+        {
+            var torchRoot = new GameObject("Torches").transform;
+            torchRoot.SetParent(parent, false);
+
+            for (int i = 0; i < torches.Length; i++)
+            {
+                var t = torches[i];
+                Vector3 floorPos = (t.wall == "NW") ? FloorToWorld(0f, t.pos) : FloorToWorld(t.pos, 0f);
+                var go = new GameObject("Torch_" + (i + 1));
+                go.transform.SetParent(torchRoot, false);
+                go.transform.position = floorPos + new Vector3(0f, 0.8f, 0f);
+
+                var sr = go.AddComponent<SpriteRenderer>();
+                sr.sprite = sTorch;
+                sr.sortingOrder = 2;
+                if (litMat != null) sr.sharedMaterial = litMat;
+
+                AddLight2D(go, "Point", 1.4f, 4.5f, new Color(1f, 0.62f, 0.25f));
+            }
+
+            var globalGO = new GameObject("GlobalLight");
+            globalGO.transform.SetParent(parent, false);
+            AddLight2D(globalGO, "Global", 0.3f, 0f, new Color(0.55f, 0.6f, 0.85f));
+        }
+
+        // Light2D hanya ada di URP. Dipanggil lewat refleksi supaya skrip ini tetap bisa dikompilasi tanpa URP.
+        static void AddLight2D(GameObject go, string lightType, float intensity, float outerRadius, Color color)
+        {
+            var t = Type.GetType("UnityEngine.Rendering.Universal.Light2D, Unity.RenderPipelines.Universal.Runtime");
+            if (t == null)
+            {
+                Debug.LogWarning("Light2D (URP) tidak ditemukan. Obor dibuat tanpa cahaya. Pakai template 2D (URP) untuk efek cahaya.");
+                return;
+            }
+            try
+            {
+                var l = go.AddComponent(t);
+                var enumType = t.GetNestedType("LightType");
+                if (enumType != null) SetProp(l, "lightType", Enum.Parse(enumType, lightType));
+                SetProp(l, "intensity", intensity);
+                SetProp(l, "color", color);
+                if (lightType == "Point")
+                {
+                    SetProp(l, "pointLightOuterRadius", outerRadius);
+                    SetProp(l, "pointLightInnerRadius", outerRadius * 0.2f);
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning("Gagal mengatur Light2D: " + ex.Message);
+            }
+        }
+
+        static void SetProp(object o, string name, object value)
+        {
+            var p = o.GetType().GetProperty(name);
+            if (p != null && p.CanWrite) p.SetValue(o, value);
+        }
+
+        // ---------- Kamera ----------
+
+        static void SetupCamera()
+        {
+            var cam = Camera.main;
+            if (cam == null)
+            {
+                var camGO = new GameObject("Main Camera");
+                camGO.tag = "MainCamera";
+                cam = camGO.AddComponent<Camera>();
+            }
+            Vector3 center = FloorToWorld(N * 0.5f, N * 0.5f);
+            cam.orthographic = true;
+            cam.orthographicSize = 5f;
+            cam.transform.position = new Vector3(center.x, center.y + 0.4f, -10f);
+            cam.backgroundColor = new Color(0.078f, 0.067f, 0.059f);
+            cam.clearFlags = CameraClearFlags.SolidColor;
+
+            // Urutan gambar isometric: semakin ke bawah layar, semakin di depan.
+            cam.transparencySortMode = TransparencySortMode.CustomAxis;
+            cam.transparencySortAxis = new Vector3(0f, 1f, 0f);
+            UnityEngine.Rendering.GraphicsSettings.transparencySortMode = TransparencySortMode.CustomAxis;
+            UnityEngine.Rendering.GraphicsSettings.transparencySortAxis = new Vector3(0f, 1f, 0f);
+        }
+
+        // ---------- Generate sprite placeholder ----------
+
+        static void GenerateSprites()
+        {
+            Color32 edge = Hex("#2b2822");
+
+            sFloorA = BlockSprite("floorA", 32, 0, 0, 1f, Hex("#8f887a"), Hex("#8f887a"), Hex("#8f887a"), Hex("#7a7366"));
+            sFloorB = BlockSprite("floorB", 32, 0, 0, 1f, Hex("#878071"), Hex("#878071"), Hex("#878071"), Hex("#7a7366"));
+            sRitual = BlockSprite("ritual", 32, 0, 0, 1f, Hex("#5d4a78"), Hex("#5d4a78"), Hex("#5d4a78"), Hex("#b8a2d8"));
+
+            sWallTall = BlockSprite("wallTall", 80, 0, 48, 1f, Hex("#6a655c"), Hex("#4f4b44"), Hex("#5d5850"), edge);
+            sWallAlcove = BlockSprite("wallAlcove", 80, 0, 48, 1f, Hex("#4a463f"), Hex("#2a2723"), Hex("#33302b"), edge);
+            sWallGate = BlockSprite("wallGate", 80, 0, 48, 1f, Hex("#566271"), Hex("#3a4350"), Hex("#445060"), edge);
+            sWallLow = BlockSprite("wallLow", 48, 0, 16, 1f, Hex("#6a655c"), Hex("#4f4b44"), Hex("#5d5850"), edge);
+
+            // Panggung: dibuat lebih tinggi dan sisinya lebih gelap dari lantai supaya tidak terlihat mengambang.
+            sDais = BlockSprite("dais", 52, 0, 20, 1f, Hex("#b3aa95"), Hex("#6f6858"), Hex("#7f7766"), edge);
+            sStep = BlockSprite("step", 42, 0, 10, 1f, Hex("#a39a86"), Hex("#6f6858"), Hex("#7f7766"), edge);
+            sFloorShadowA = BlockSprite("floorShadowA", 32, 0, 0, 1f, Hex("#6b665b"), Hex("#6b665b"), Hex("#6b665b"), Hex("#5f5a50"));
+            sFloorShadowB = BlockSprite("floorShadowB", 32, 0, 0, 1f, Hex("#656055"), Hex("#656055"), Hex("#656055"), Hex("#5f5a50"));
+
+            // Panggung + patung: dua blok ditumpuk dalam satu sprite.
+            {
+                int h = 80;
+                var px = new Color32[PxW * h];
+                DrawBlock(px, h, 0, 20, 1f, Hex("#b3aa95"), Hex("#6f6858"), Hex("#7f7766"), edge);
+                DrawBlock(px, h, 20, 34, 0.45f, Hex("#c2baa6"), Hex("#8f8774"), Hex("#a39b88"), edge);
+                sDaisStatue = SaveSprite("daisStatue", px, h, new Vector2(0.5f, 16f / h));
+            }
+
+            sPillarShort = BlockSprite("pillarShort", 64, 0, 30, 0.55f, Hex("#c2baa6"), Hex("#8f8774"), Hex("#a39b88"), edge);
+            sPillarTall = BlockSprite("pillarTall", 80, 0, 46, 0.55f, Hex("#c2baa6"), Hex("#8f8774"), Hex("#a39b88"), edge);
+            sDecor = BlockSprite("decor", 40, 0, 8, 0.4f, Hex("#a79f8d"), Hex("#76705f"), Hex("#857e6c"), edge);
+
+            sDoorExit = BlockSprite("doorExit", 80, 0, 48, 1f, Hex("#d2ad5c"), Hex("#8a6a2c"), Hex("#9d7a34"), Hex("#4a3710"));
+            sDoorGate = BlockSprite("doorGate", 56, 0, 24, 1f, Hex("#6f7b88"), Hex("#4f5a66"), Hex("#5a6672"), edge);
+
+            sEnemy = ShapeSprite("markerEnemy", 28, 28, Hex("#c0392b"), Hex("#ffffff"), true, new Vector2(0.5f, 0.15f));
+            sChest = ShapeSprite("markerChest", 32, 24, Hex("#e0a82e"), Hex("#5a3d05"), false, new Vector2(0.5f, 0.2f));
+            sKey = ShapeSprite("markerKey", 20, 20, Hex("#f6d84a"), Hex("#7a5f00"), true, new Vector2(0.5f, 0.2f));
+            sTorch = ShapeSprite("markerTorch", 16, 16, Hex("#f2a623"), Hex("#e85d24"), true, new Vector2(0.5f, 0.5f));
+
+            AssetDatabase.Refresh();
+        }
+
+        // Anak tangga: sisi panggung yang menghadap ruangan (tenggara), dua di dekat tiap patung.
+        static bool IsStep(DaisDto d, int c, int r)
+        {
+            if (c != d.c1 + 1) return false;
+            return r == d.r0 + 1 || r == d.r0 + 2 || r == d.r1 - 1 || r == d.r1;
+        }
+
+        // Petak lantai yang digelapkan sebagai bayangan di kaki panggung.
+        static bool IsDaisShadow(DaisDto d, int c, int r)
+        {
+            if (IsStep(d, c, r)) return false;
+            bool se = c == d.c1 + 1 && r >= d.r0 && r <= d.r1;
+            bool sw = r == d.r1 + 1 && c >= d.c0 && c <= d.c1 + 1;
+            return se || sw;
+        }
+
+        static Color32 Shade(Color32 c, float k)
+        {
+            return new Color32((byte)(c.r * k), (byte)(c.g * k), (byte)(c.b * k), c.a);
+        }
+
+        static Color32 Hex(string hex)
+        {
+            Color c;
+            ColorUtility.TryParseHtmlString(hex, out c);
+            return c;
+        }
+
+        // Menggambar blok isometric (diamond + dua sisi) ke array piksel.
+        // pad = jarak dasar blok dari tepi bawah sprite, height = tinggi blok, s = skala jejak (1 = satu petak penuh).
+        static void DrawBlock(Color32[] px, int texH, int pad, int height, float s,
+                              Color32 top, Color32 left, Color32 right, Color32 edge)
+        {
+            float cx = 32f;
+            float cyB = pad + 16f;
+            float cyT = cyB + height;
+
+            for (int y = 0; y < texH; y++)
+            {
+                for (int x = 0; x < PxW; x++)
+                {
+                    float fx = x + 0.5f;
+                    float fy = y + 0.5f;
+                    float dx = fx - cx;
+
+                    // Sisi atas
+                    float ft = Mathf.Abs(dx) / (32f * s) + Mathf.Abs(fy - cyT) / (16f * s);
+                    if (ft <= 1f)
+                    {
+                        px[y * PxW + x] = ft > 0.9f ? edge : top;
+                        continue;
+                    }
+
+                    // Sisi kiri / kanan
+                    if (height > 0 && Mathf.Abs(dx) <= 32f * s)
+                    {
+                        float low = cyB - 16f * s * (1f - Mathf.Abs(dx) / (32f * s));
+                        float up = low + height;
+                        if (fy >= low && fy <= up)
+                        {
+                            bool isEdge = (fy - low) < 1.2f || Mathf.Abs(dx) < 0.8f || Mathf.Abs(dx) > 32f * s - 1.2f;
+                            float shade = 0.72f + 0.28f * Mathf.Clamp01((fy - low) / height);
+                            px[y * PxW + x] = isEdge ? edge : Shade(dx < 0 ? left : right, shade);
+                        }
+                    }
+                }
+            }
+        }
+
+        static Sprite BlockSprite(string name, int texH, int pad, int height, float s,
+                                  Color32 top, Color32 left, Color32 right, Color32 edge)
+        {
+            var px = new Color32[PxW * texH];
+            DrawBlock(px, texH, pad, height, s, top, left, right, edge);
+            // Pivot = pusat diamond dasar, supaya sprite pas di tengah petak.
+            return SaveSprite(name, px, texH, new Vector2(0.5f, (pad + 16f) / texH));
+        }
+
+        static Sprite ShapeSprite(string name, int w, int h, Color32 fill, Color32 border, bool circle, Vector2 pivot)
+        {
+            // Lebar penuh PxW supaya konsisten dengan SaveSprite; bentuk digambar di tengah.
+            var px = new Color32[PxW * h];
+            float cx = PxW * 0.5f;
+            for (int y = 0; y < h; y++)
+            {
+                for (int x = 0; x < PxW; x++)
+                {
+                    float dx = x + 0.5f - cx;
+                    float dy = y + 0.5f - h * 0.5f;
+                    bool inside, onEdge;
+                    if (circle)
+                    {
+                        float rr = Mathf.Min(w, h) * 0.5f;
+                        float d = Mathf.Sqrt(dx * dx + dy * dy);
+                        inside = d <= rr;
+                        onEdge = d > rr - 1.6f;
+                    }
+                    else
+                    {
+                        inside = Mathf.Abs(dx) <= w * 0.5f && Mathf.Abs(dy) <= h * 0.5f;
+                        onEdge = Mathf.Abs(dx) > w * 0.5f - 1.6f || Mathf.Abs(dy) > h * 0.5f - 1.6f;
+                    }
+                    if (inside) px[y * PxW + x] = onEdge ? border : fill;
+                }
+            }
+            return SaveSprite(name, px, h, pivot);
+        }
+
+        static Sprite SaveSprite(string name, Color32[] px, int h, Vector2 pivot)
+        {
+            var tex = new Texture2D(PxW, h, TextureFormat.RGBA32, false);
+            tex.SetPixels32(px);
+            tex.Apply();
+            string path = GenDir + "/" + name + ".png";
+            File.WriteAllBytes(path, tex.EncodeToPNG());
+            UnityEngine.Object.DestroyImmediate(tex);
+            AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
+
+            var imp = (TextureImporter)AssetImporter.GetAtPath(path);
+            imp.textureType = TextureImporterType.Sprite;
+            imp.spriteImportMode = SpriteImportMode.Single;
+            imp.spritePixelsPerUnit = PxW;
+            imp.filterMode = FilterMode.Point;
+            imp.mipmapEnabled = false;
+            imp.alphaIsTransparency = true;
+            imp.textureCompression = TextureImporterCompression.Uncompressed;
+
+            var settings = new TextureImporterSettings();
+            imp.ReadTextureSettings(settings);
+            settings.spriteAlignment = (int)SpriteAlignment.Custom;
+            imp.SetTextureSettings(settings);
+            imp.spritePivot = pivot;
+            imp.SaveAndReimport();
+
+            return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+        }
+    }
+}
