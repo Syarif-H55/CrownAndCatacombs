@@ -93,8 +93,9 @@ namespace CrownCatacombs.EditorTools
             Directory.CreateDirectory(GenDir);
             AssetDatabase.Refresh();
 
-            litMat = AssetDatabase.LoadAssetAtPath<Material>(
-                "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat");
+            litMat = FindLitMaterial();
+            if (litMat == null)
+                Debug.LogWarning("Material Sprite-Lit-Default tidak ditemukan. URP kemungkinan belum terpasang, jadi cahaya 2D tidak akan bekerja.");
 
             GenerateSprites();
 
@@ -368,7 +369,7 @@ namespace CrownCatacombs.EditorTools
         // Light2D hanya ada di URP. Dipanggil lewat refleksi supaya skrip ini tetap bisa dikompilasi tanpa URP.
         static void AddLight2D(GameObject go, string lightType, float intensity, float outerRadius, Color color)
         {
-            var t = Type.GetType("UnityEngine.Rendering.Universal.Light2D, Unity.RenderPipelines.Universal.Runtime");
+            var t = FindType("UnityEngine.Rendering.Universal.Light2D");
             if (t == null)
             {
                 Debug.LogWarning("Light2D (URP) tidak ditemukan. Obor dibuat tanpa cahaya. Pakai template 2D (URP) untuk efek cahaya.");
@@ -391,6 +392,28 @@ namespace CrownCatacombs.EditorTools
             {
                 Debug.LogWarning("Gagal mengatur Light2D: " + ex.Message);
             }
+        }
+
+        // Mencari tipe di semua assembly, karena nama assembly URP berbeda antar versi Unity.
+        static Type FindType(string fullName)
+        {
+            foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
+            {
+                var t = asm.GetType(fullName);
+                if (t != null) return t;
+            }
+            return null;
+        }
+
+        static Material FindLitMaterial()
+        {
+            foreach (var guid in AssetDatabase.FindAssets("Sprite-Lit-Default t:Material"))
+            {
+                var path = AssetDatabase.GUIDToAssetPath(guid);
+                if (path.EndsWith("Sprite-Lit-Default.mat"))
+                    return AssetDatabase.LoadAssetAtPath<Material>(path);
+            }
+            return null;
         }
 
         static void SetProp(object o, string name, object value)

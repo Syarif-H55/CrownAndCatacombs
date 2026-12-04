@@ -36,8 +36,11 @@ namespace CrownCatacombs.Stage
 
         void OnTriggerEnter2D(Collider2D other)
         {
-            if (!Locked && other.CompareTag(playerTag))
-                onPlayerPassed.Invoke();
+            if (Locked) return;
+            bool isPlayer = other.CompareTag(playerTag);
+            if (!isPlayer && other.attachedRigidbody != null)
+                isPlayer = other.attachedRigidbody.CompareTag(playerTag);
+            if (isPlayer) onPlayerPassed.Invoke();
         }
     }
 }

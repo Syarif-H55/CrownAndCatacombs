@@ -37,6 +37,10 @@ namespace CrownCatacombs.Stage
         public float startDelay = 1f;
         public bool requireKey = true;
 
+        [Header("Debug")]
+        [Tooltip("Tampilkan tombol uji di tab Game (hanya di Editor atau development build).")]
+        public bool showDebugButtons = true;
+
         [Header("Event")]
         public UnityEvent onStageStarted;
         public UnityEvent onStageCleared;
@@ -249,5 +253,20 @@ namespace CrownCatacombs.Stage
         {
             foreach (var e in enemies) if (e != null) Destroy(e);
         }
+
+        [ContextMenu("Debug: ulang stage")]
+        void DebugRestart()
+        {
+            RestartStage();
+        }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        void OnGUI()
+        {
+            if (!showDebugButtons) return;
+            if (GUI.Button(new Rect(10, 10, 190, 32), "Debug: ulang stage")) RestartStage();
+            if (GUI.Button(new Rect(10, 48, 190, 32), "Debug: kalahkan musuh")) DebugKillAll();
+        }
+#endif
     }
 }

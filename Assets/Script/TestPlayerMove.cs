@@ -28,7 +28,7 @@ public class TestPlayerMove : MonoBehaviour
         x = Input.GetAxisRaw("Horizontal");
         y = Input.GetAxisRaw("Vertical");
 #endif
-        input = new Vector2(x, y * 0.5f).normalized;   // 0.5 supaya terasa isometric
+        input = new Vector2(x, y * 0.5f).normalized;   
     }
 
     void FixedUpdate()
