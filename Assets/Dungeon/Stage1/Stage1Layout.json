@@ -1,54 +1,66 @@
 {
-  "gridSize": 14,
-  "minEnemies": 5,
-  "maxEnemies": 8,
-  "chestsActive": 1,
+  "gridSize": 28,
+  "minEnemies": 10,
+  "maxEnemies": 16,
+  "chestsActive": 2,
   "dais": {
-    "c0": 0, "c1": 2, "r0": 3, "r1": 9,
-    "statues": [ { "c": 2, "r": 4 }, { "c": 1, "r": 9 } ]
+    "c0": 0, "c1": 5, "r0": 6, "r1": 19,
+    "statues": [ { "c": 5, "r": 8 }, { "c": 3, "r": 19 } ]
   },
-  "ritual": { "cx": 7, "cy": 7, "radius": 2.2 },
+  "ritual": { "cx": 14, "cy": 14, "radius": 5.0, "size": 8 },
   "pillars": [
-    { "c": 5,  "r": 5,  "tall": false },
-    { "c": 9,  "r": 4,  "tall": true },
-    { "c": 4,  "r": 9,  "tall": true },
-    { "c": 10, "r": 10, "tall": true }
+    { "c": 10, "r": 10, "tall": false },
+    { "c": 18, "r": 8,  "tall": true },
+    { "c": 8,  "r": 18, "tall": true },
+    { "c": 20, "r": 20, "tall": true },
+    { "c": 24, "r": 8,  "tall": true },
+    { "c": 8,  "r": 25, "tall": false },
+    { "c": 22, "r": 25, "tall": false }
   ],
   "decor": [
-    { "c": 3,  "r": 12 },
-    { "c": 8,  "r": 12 },
-    { "c": 13, "r": 3 },
-    { "c": 1,  "r": 0 }
+    { "c": 6,  "r": 24 },
+    { "c": 16, "r": 24 },
+    { "c": 26, "r": 6 },
+    { "c": 2,  "r": 0 },
+    { "c": 12, "r": 3 },
+    { "c": 22, "r": 10 },
+    { "c": 25, "r": 20 },
+    { "c": 3,  "r": 26 },
+    { "c": 20, "r": 26 },
+    { "c": 9,  "r": 5 }
   ],
-  "alcoveRows": [ 2, 12 ],
-  "gateRows": [ 6, 7 ],
-  "exitDoor": { "wall": "NE", "from": 9, "to": 10 },
-  "entrance": { "wall": "SE", "from": 6, "to": 7 },
-  "playerSpawn": { "c": 12, "r": 7 },
+  "alcoveRows": [ 3, 9, 18, 23 ],
+  "gateRows": [ 13, 14 ],
+  "exitDoor": { "wall": "NE", "from": 19, "to": 20 },
+  "entrance": { "wall": "SE", "from": 13, "to": 14 },
+  "playerSpawn": { "c": 26, "r": 14 },
   "enemySpawns": [
-    { "c": 5,  "r": 2 },
-    { "c": 7,  "r": 2 },
-    { "c": 11, "r": 3 },
-    { "c": 7,  "r": 4 },
-    { "c": 4,  "r": 6 },
-    { "c": 3,  "r": 10 },
-    { "c": 7,  "r": 10 },
-    { "c": 6,  "r": 7 },
-    { "c": 10, "r": 12 }
+    { "c": 10, "r": 4 },  { "c": 14, "r": 4 },  { "c": 22, "r": 6 },  { "c": 14, "r": 8 },
+    { "c": 8,  "r": 12 }, { "c": 6,  "r": 21 }, { "c": 14, "r": 20 }, { "c": 13, "r": 14 },
+    { "c": 20, "r": 24 }, { "c": 8,  "r": 5 },  { "c": 24, "r": 11 }, { "c": 20, "r": 13 },
+    { "c": 4,  "r": 3 },  { "c": 4,  "r": 24 }, { "c": 24, "r": 18 }, { "c": 26, "r": 24 },
+    { "c": 12, "r": 26 }, { "c": 18, "r": 16 }, { "c": 22, "r": 15 }, { "c": 16, "r": 22 }
   ],
   "chestSpots": [
-    { "id": "A", "c": 1,  "r": 12, "fromSketch": true },
-    { "id": "B", "c": 1,  "r": 2,  "fromSketch": true },
-    { "id": "C", "c": 3,  "r": 1,  "fromSketch": true },
-    { "id": "D", "c": 12, "r": 1,  "fromSketch": false },
-    { "id": "E", "c": 12, "r": 12, "fromSketch": false },
-    { "id": "F", "c": 6,  "r": 12, "fromSketch": false }
+    { "id": "A", "c": 2,  "r": 24, "fromSketch": true },
+    { "id": "B", "c": 2,  "r": 4,  "fromSketch": true },
+    { "id": "C", "c": 6,  "r": 2,  "fromSketch": true },
+    { "id": "D", "c": 24, "r": 2,  "fromSketch": false },
+    { "id": "E", "c": 24, "r": 24, "fromSketch": false },
+    { "id": "F", "c": 12, "r": 24, "fromSketch": false },
+    { "id": "G", "c": 26, "r": 11, "fromSketch": false },
+    { "id": "H", "c": 18, "r": 26, "fromSketch": false }
   ],
   "torches": [
-    { "wall": "NW", "pos": 5.0 },
+    { "wall": "NW", "pos": 4.0 },
     { "wall": "NW", "pos": 10.0 },
-    { "wall": "NE", "pos": 4.5 },
-    { "wall": "NE", "pos": 8.4 },
-    { "wall": "NE", "pos": 11.6 }
+    { "wall": "NW", "pos": 16.0 },
+    { "wall": "NW", "pos": 22.0 },
+    { "wall": "NE", "pos": 5.0 },
+    { "wall": "NE", "pos": 10.0 },
+    { "wall": "NE", "pos": 14.5 },
+    { "wall": "NE", "pos": 18.4 },
+    { "wall": "NE", "pos": 21.6 },
+    { "wall": "NE", "pos": 25.0 }
   ]
 }

@@ -15,7 +15,7 @@ namespace CrownCatacombs.EditorTools
     [Serializable] public class ChestDto { public string id; public int c; public int r; public bool fromSketch; }
     [Serializable] public class TorchDto { public string wall; public float pos; }
     [Serializable] public class DaisDto { public int c0; public int c1; public int r0; public int r1; public CellDto[] statues; }
-    [Serializable] public class RitualDto { public float cx; public float cy; public float radius; }
+    [Serializable] public class RitualDto { public float cx; public float cy; public float radius; public int size; }
     [Serializable] public class DoorDto { public string wall; public int from; public int to; }
     [Serializable]
     public class LayoutDto
@@ -58,6 +58,7 @@ namespace CrownCatacombs.EditorTools
 
         // Sprite dari art (null = pakai placeholder)
         static bool artTorchLoaded;
+        static int ritualN = 4;
         static Sprite[] artFloors, artDecor;
         static Sprite[,] artRitual;
         static Sprite artWallBroken;
@@ -107,6 +108,7 @@ namespace CrownCatacombs.EditorTools
                 Debug.LogWarning("Material Sprite-Lit-Default tidak ditemukan. URP kemungkinan belum terpasang, jadi cahaya 2D tidak akan bekerja.");
 
             GenerateSprites();
+            ritualN = layout.ritual.size > 0 ? layout.ritual.size : 4;
             LoadArt();
 
             var old = GameObject.Find(RootName);
@@ -153,7 +155,7 @@ namespace CrownCatacombs.EditorTools
                 {
                     float dx = (c + 0.5f) - layout.ritual.cx;
                     float dy = (r + 0.5f) - layout.ritual.cy;
-                    bool inRitual = Mathf.Sqrt(dx * dx + dy * dy) <= layout.ritual.radius;
+                    bool inRitual = InRitual(layout.ritual, dx, dy);
                     TileBase t;
                     if (inRitual) t = RitualTile(c, r, ritualMin, tRitual);
                     else if (IsDaisShadow(layout.dais, c, r)) t = ((c + r) % 2 == 0) ? tShadowA : tShadowB;
@@ -376,7 +378,7 @@ namespace CrownCatacombs.EditorTools
                 Vector3 floorPos = (t.wall == "NW") ? FloorToWorld(0f, t.pos) : FloorToWorld(t.pos, 0f);
                 var go = new GameObject("Torch_" + (i + 1));
                 go.transform.SetParent(torchRoot, false);
-                go.transform.position = floorPos + new Vector3(0f, artTorchLoaded ? 0.55f : 0.8f, 0f);
+                go.transform.position = floorPos + new Vector3(0f, artTorchLoaded ? 1.05f : 1.3f, 0f);
 
                 var sr = go.AddComponent<SpriteRenderer>();
                 sr.sprite = sTorch;
@@ -464,6 +466,9 @@ namespace CrownCatacombs.EditorTools
             cam.transform.position = new Vector3(center.x, center.y + 0.4f, -10f);
             cam.backgroundColor = new Color(0.078f, 0.067f, 0.059f);
             cam.clearFlags = CameraClearFlags.SolidColor;
+
+            if (cam.GetComponent<CrownCatacombs.Stage.CameraFollow>() == null)
+                cam.gameObject.AddComponent<CrownCatacombs.Stage.CameraFollow>();
 
             // Urutan gambar isometric: semakin ke bawah layar, semakin di depan.
             cam.transparencySortMode = TransparencySortMode.CustomAxis;
@@ -579,9 +584,9 @@ namespace CrownCatacombs.EditorTools
             sStep = Art("step", sStep, 0);
             sDaisStatue = Art("dais_statue", sDaisStatue, 0);
 
-            artRitual = new Sprite[4, 4];
-            for (int i = 0; i < 4; i++)
-                for (int j = 0; j < 4; j++)
+            artRitual = new Sprite[ritualN, ritualN];
+            for (int i = 0; i < ritualN; i++)
+                for (int j = 0; j < ritualN; j++)
                     artRitual[i, j] = Art("ritual_" + i + "_" + j, null, 1);
 
             var dc = new List<Sprite>();
@@ -608,6 +613,13 @@ namespace CrownCatacombs.EditorTools
             else artTorchLoaded = false;
         }
 
+        // size > 0: blok persegi size x size di sekitar pusat; selain itu lingkaran berdasarkan radius.
+        static bool InRitual(RitualDto rt, float dx, float dy)
+        {
+            if (rt.size > 0) return Mathf.Abs(dx) <= rt.size * 0.5f && Mathf.Abs(dy) <= rt.size * 0.5f;
+            return Mathf.Sqrt(dx * dx + dy * dy) <= rt.radius;
+        }
+
         static Vector2Int RitualMin(RitualDto rt)
         {
             int minC = int.MaxValue, minR = int.MaxValue;
@@ -615,7 +627,7 @@ namespace CrownCatacombs.EditorTools
                 for (int r = 0; r < N; r++)
                 {
                     float dx = (c + 0.5f) - rt.cx, dy = (r + 0.5f) - rt.cy;
-                    if (Mathf.Sqrt(dx * dx + dy * dy) <= rt.radius) { minC = Mathf.Min(minC, c); minR = Mathf.Min(minR, r); }
+                    if (InRitual(rt, dx, dy)) { minC = Mathf.Min(minC, c); minR = Mathf.Min(minR, r); }
                 }
             return new Vector2Int(minC, minR);
         }
@@ -624,7 +636,7 @@ namespace CrownCatacombs.EditorTools
         {
             if (artRitual == null) return fallback;
             int i = c - min.x, j = r - min.y;
-            if (i < 0 || j < 0 || i > 3 || j > 3 || artRitual[i, j] == null) return fallback;
+            if (i < 0 || j < 0 || i >= ritualN || j >= ritualN || artRitual[i, j] == null) return fallback;
             var key = "Ritual_" + i + "_" + j;
             return MakeTile(key, artRitual[i, j], false);
         }
@@ -657,9 +669,9 @@ namespace CrownCatacombs.EditorTools
             sFloorB = BlockSprite("floorB", 32, 0, 0, 1f, Hex("#878071"), Hex("#878071"), Hex("#878071"), Hex("#7a7366"));
             sRitual = BlockSprite("ritual", 32, 0, 0, 1f, Hex("#5d4a78"), Hex("#5d4a78"), Hex("#5d4a78"), Hex("#b8a2d8"));
 
-            sWallTall = BlockSprite("wallTall", 80, 0, 48, 1f, Hex("#6a655c"), Hex("#4f4b44"), Hex("#5d5850"), edge);
-            sWallAlcove = BlockSprite("wallAlcove", 80, 0, 48, 1f, Hex("#4a463f"), Hex("#2a2723"), Hex("#33302b"), edge);
-            sWallGate = BlockSprite("wallGate", 80, 0, 48, 1f, Hex("#566271"), Hex("#3a4350"), Hex("#445060"), edge);
+            sWallTall = BlockSprite("wallTall", 128, 0, 96, 1f, Hex("#6a655c"), Hex("#4f4b44"), Hex("#5d5850"), edge);
+            sWallAlcove = BlockSprite("wallAlcove", 128, 0, 96, 1f, Hex("#4a463f"), Hex("#2a2723"), Hex("#33302b"), edge);
+            sWallGate = BlockSprite("wallGate", 128, 0, 96, 1f, Hex("#566271"), Hex("#3a4350"), Hex("#445060"), edge);
             sWallLow = BlockSprite("wallLow", 48, 0, 16, 1f, Hex("#6a655c"), Hex("#4f4b44"), Hex("#5d5850"), edge);
 
             // Panggung: dibuat lebih tinggi dan sisinya lebih gelap dari lantai supaya tidak terlihat mengambang.
@@ -681,7 +693,7 @@ namespace CrownCatacombs.EditorTools
             sPillarTall = BlockSprite("pillarTall", 80, 0, 46, 0.55f, Hex("#c2baa6"), Hex("#8f8774"), Hex("#a39b88"), edge);
             sDecor = BlockSprite("decor", 40, 0, 8, 0.4f, Hex("#a79f8d"), Hex("#76705f"), Hex("#857e6c"), edge);
 
-            sDoorExit = BlockSprite("doorExit", 80, 0, 48, 1f, Hex("#d2ad5c"), Hex("#8a6a2c"), Hex("#9d7a34"), Hex("#4a3710"));
+            sDoorExit = BlockSprite("doorExit", 128, 0, 96, 1f, Hex("#d2ad5c"), Hex("#8a6a2c"), Hex("#9d7a34"), Hex("#4a3710"));
             sDoorGate = BlockSprite("doorGate", 56, 0, 24, 1f, Hex("#6f7b88"), Hex("#4f5a66"), Hex("#5a6672"), edge);
 
             sEnemy = ShapeSprite("markerEnemy", 28, 28, Hex("#c0392b"), Hex("#ffffff"), true, new Vector2(0.5f, 0.15f));
@@ -696,7 +708,7 @@ namespace CrownCatacombs.EditorTools
         static bool IsStep(DaisDto d, int c, int r)
         {
             if (c != d.c1 + 1) return false;
-            return r == d.r0 + 1 || r == d.r0 + 2 || r == d.r1 - 1 || r == d.r1;
+            return (r >= d.r0 + 1 && r <= d.r0 + 4) || (r >= d.r1 - 3 && r <= d.r1);
         }
 
         // Petak lantai yang digelapkan sebagai bayangan di kaki panggung.

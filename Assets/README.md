@@ -54,3 +54,8 @@ Dinding barat laut ada di sisi kiri-atas, dinding timur laut di kanan-atas.
 - Lingkaran ritual memakai 16 petak ritual_{i}_{j} (blok 4x4).
 - Pintu keluar memakai door_exit_L/R_closed dan _open (sprite diganti saat kunci dipakai); gerbang masuk memakai gate_low.
 - Setelah menyalin folder: jalankan Tools > Dungeon > Build Stage 1 lagi.
+
+## Map 28x28
+- Stage1Layout.json sekarang 28x28 (layout lama 14x14 disimpan sebagai Stage1Layout_14x14_lama.json.txt).
+- "ritual.size": 8 membuat blok ritual persegi 8x8 (art ritual_{i}_{j}, i dan j 0..7).
+- CameraFollow dipasang otomatis ke Main Camera; kamera mengikuti objek bertag Player.
