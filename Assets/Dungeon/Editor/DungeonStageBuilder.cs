@@ -44,6 +44,7 @@ namespace CrownCatacombs.EditorTools
     {
         const string LayoutPath = "Assets/Dungeon/Stage1/Stage1Layout.json";
         const string GenDir = "Assets/Dungeon/Generated";
+        const string ArtDir = "Assets/Dungeon/Art/Stage1";   // taruh PNG hasil gambar di sini; kalau kosong dipakai placeholder
         const string RootName = "Stage1_AncientTemple";
         const int PxW = 64;                         // lebar sprite satu petak (px) = 1 unit
         static int N;
@@ -54,6 +55,14 @@ namespace CrownCatacombs.EditorTools
         static Sprite sStep, sFloorShadowA, sFloorShadowB;
         static Sprite sEnemy, sChest, sKey, sTorch;
         static Material litMat;
+
+        // Sprite dari art (null = pakai placeholder)
+        static bool artTorchLoaded;
+        static Sprite[] artFloors, artDecor;
+        static Sprite[,] artRitual;
+        static Sprite artWallBroken;
+        static Sprite artDoorClosedL, artDoorClosedR, artDoorOpenL, artDoorOpenR;
+        static readonly float[] FloorWeights = { 0.38f, 0.32f, 0.14f, 0.10f, 0.06f };
 
         // ---------- Konversi koordinat ----------
 
@@ -98,6 +107,7 @@ namespace CrownCatacombs.EditorTools
                 Debug.LogWarning("Material Sprite-Lit-Default tidak ditemukan. URP kemungkinan belum terpasang, jadi cahaya 2D tidak akan bekerja.");
 
             GenerateSprites();
+            LoadArt();
 
             var old = GameObject.Find(RootName);
             if (old != null) UnityEngine.Object.DestroyImmediate(old);
@@ -129,6 +139,12 @@ namespace CrownCatacombs.EditorTools
             var tStep = MakeTile("Step", sStep, true);
             var tShadowA = MakeTile("FloorShadowA", sFloorShadowA, false);
             var tShadowB = MakeTile("FloorShadowB", sFloorShadowB, false);
+            var tWallBroken = artWallBroken != null ? MakeTile("WallBroken", artWallBroken, true) : tWallTall;
+            var tFloorVar = new Tile[artFloors.Length];
+            for (int i = 0; i < artFloors.Length; i++) tFloorVar[i] = MakeTile("FloorVar" + i, artFloors[i], false);
+            var tDecorVar = new Tile[artDecor.Length];
+            for (int i = 0; i < artDecor.Length; i++) tDecorVar[i] = MakeTile("DecorVar" + i, artDecor[i], true);
+            var ritualMin = RitualMin(layout.ritual);
 
             // Lantai (+ lingkaran ritual)
             for (int c = 0; c < N; c++)
@@ -139,9 +155,9 @@ namespace CrownCatacombs.EditorTools
                     float dy = (r + 0.5f) - layout.ritual.cy;
                     bool inRitual = Mathf.Sqrt(dx * dx + dy * dy) <= layout.ritual.radius;
                     TileBase t;
-                    if (inRitual) t = tRitual;
+                    if (inRitual) t = RitualTile(c, r, ritualMin, tRitual);
                     else if (IsDaisShadow(layout.dais, c, r)) t = ((c + r) % 2 == 0) ? tShadowA : tShadowB;
-                    else t = ((c + r) % 2 == 0) ? tFloorA : tFloorB;
+                    else t = PickFloor(c, r, tFloorA, tFloorB, tFloorVar);
                     floor.SetTile(ToCell(c, r), t);
                 }
             }
@@ -150,6 +166,7 @@ namespace CrownCatacombs.EditorTools
             for (int r = -1; r < N; r++)
             {
                 TileBase t = tWallTall;
+                if (r >= 0 && Hash(-1, r, 5) % 100 < 14) t = tWallBroken;
                 if (Array.IndexOf(layout.alcoveRows, r) >= 0) t = tWallAlcove;
                 if (Array.IndexOf(layout.gateRows, r) >= 0) t = tWallGate;
                 solid.SetTile(ToCell(-1, r), t);
@@ -157,7 +174,7 @@ namespace CrownCatacombs.EditorTools
             for (int c = 0; c < N; c++)
             {
                 bool isExitDoor = c >= layout.exitDoor.from && c <= layout.exitDoor.to;
-                if (!isExitDoor) solid.SetTile(ToCell(c, -1), tWallTall);
+                if (!isExitDoor) solid.SetTile(ToCell(c, -1), Hash(c, -1, 6) % 100 < 14 ? tWallBroken : tWallTall);
             }
 
             // Dinding depan (rendah): barat daya di r = N, tenggara di c = N
@@ -184,11 +201,11 @@ namespace CrownCatacombs.EditorTools
             foreach (var p in layout.pillars)
                 solid.SetTile(ToCell(p.c, p.r), p.tall ? tPillarTall : tPillarShort);
             foreach (var d in layout.decor)
-                solid.SetTile(ToCell(d.c, d.r), tDecor);
+                solid.SetTile(ToCell(d.c, d.r), PickDecor(d.c, d.r, tDecor, tDecorVar));
 
             // Pintu
-            var exitDoor = BuildDoor(root.transform, "ExitDoor", layout.exitDoor, true, sDoorExit, true);
-            var entranceDoor = BuildDoor(root.transform, "EntranceDoor", layout.entrance, false, sDoorGate, false);
+            var exitDoor = BuildDoor(root.transform, solid, "ExitDoor", layout.exitDoor, true, sDoorExit, true);
+            var entranceDoor = BuildDoor(root.transform, solid, "EntranceDoor", layout.entrance, false, sDoorGate, false);
 
             // Titik-titik
             var pointsRoot = new GameObject("Points").transform;
@@ -265,15 +282,17 @@ namespace CrownCatacombs.EditorTools
 
         // ---------- Pintu ----------
 
-        static RoomDoor BuildDoor(Transform parent, string name, DoorDto dto, bool startLocked, Sprite sprite, bool withTrigger)
+        static RoomDoor BuildDoor(Transform parent, Tilemap solid, string name, DoorDto dto, bool startLocked, Sprite sprite, bool withTrigger)
         {
             var doorGO = new GameObject(name);
             doorGO.transform.SetParent(parent, false);
             var door = doorGO.AddComponent<RoomDoor>();
             door.startLocked = startLocked;
 
-            var visuals = new List<SpriteRenderer>();
             var blockers = new List<Collider2D>();
+            var cellList = new List<Vector3Int>();
+            var closedTiles = new List<TileBase>();
+            var openTiles = new List<TileBase>();
 
             // Pintu keluar di dinding timur laut (r = -1, c = from..to). Pintu masuk di dinding tenggara (c = N, r = from..to).
             bool ne = dto.wall == "NE";
@@ -286,11 +305,13 @@ namespace CrownCatacombs.EditorTools
                 cell.transform.SetParent(doorGO.transform, false);
                 cell.transform.position = CellCenter(c, r);
 
-                var sr = cell.AddComponent<SpriteRenderer>();
-                sr.sprite = sprite;
-                sr.sortingOrder = 1;
-                if (litMat != null) sr.sharedMaterial = litMat;
-                visuals.Add(sr);
+                // Visual pintu berupa petak di Tilemap yang sama dengan dinding, supaya urutan gambarnya konsisten.
+                bool useArt = ne && artDoorClosedL != null;
+                bool leftCell = i == dto.from;
+                var closedSprite = useArt ? (leftCell ? artDoorClosedL : artDoorClosedR) : sprite;
+                cellList.Add(ToCell(c, r));
+                closedTiles.Add(MakeTile(name + "_closed" + i, closedSprite, false));
+                openTiles.Add(useArt ? MakeTile(name + "_open" + i, leftCell ? artDoorOpenL : artDoorOpenR, false) : null);
 
                 var pc = cell.AddComponent<PolygonCollider2D>();
                 pc.points = DiamondPoints(cell.transform.position, c, r, 1, 1);
@@ -309,8 +330,12 @@ namespace CrownCatacombs.EditorTools
                 door.passTrigger = trig;
             }
 
-            door.visuals = visuals.ToArray();
+            door.tilemap = solid;
+            door.cells = cellList.ToArray();
+            door.closedTiles = closedTiles.ToArray();
+            door.openTiles = openTiles.ToArray();
             door.blockers = blockers.ToArray();
+            door.SetLocked(startLocked);   // tampilkan petak pintu sesuai keadaan awal
             return door;
         }
 
@@ -351,7 +376,7 @@ namespace CrownCatacombs.EditorTools
                 Vector3 floorPos = (t.wall == "NW") ? FloorToWorld(0f, t.pos) : FloorToWorld(t.pos, 0f);
                 var go = new GameObject("Torch_" + (i + 1));
                 go.transform.SetParent(torchRoot, false);
-                go.transform.position = floorPos + new Vector3(0f, 0.8f, 0f);
+                go.transform.position = floorPos + new Vector3(0f, artTorchLoaded ? 0.55f : 0.8f, 0f);
 
                 var sr = go.AddComponent<SpriteRenderer>();
                 sr.sprite = sTorch;
@@ -445,6 +470,181 @@ namespace CrownCatacombs.EditorTools
             cam.transparencySortAxis = new Vector3(0f, 1f, 0f);
             UnityEngine.Rendering.GraphicsSettings.transparencySortMode = TransparencySortMode.CustomAxis;
             UnityEngine.Rendering.GraphicsSettings.transparencySortAxis = new Vector3(0f, 1f, 0f);
+
+            SetupRenderer2DSort();
+        }
+
+        // URP 2D Renderer mengabaikan pengaturan urutan gambar kamera dan memakai pengaturan di asset
+        // "2D Renderer Data". Tanpa ini, petak yang bersebelahan bisa tergambar dengan urutan salah
+        // (panggung terlihat seperti kubus bertumpuk). Di sini diset ke Custom Axis (0,1,0).
+        static void SetupRenderer2DSort()
+        {
+            foreach (var guid in AssetDatabase.FindAssets("t:Renderer2DData"))
+            {
+                var path = AssetDatabase.GUIDToAssetPath(guid);
+                var obj = AssetDatabase.LoadMainAssetAtPath(path);
+                if (obj == null) continue;
+                var so = new SerializedObject(obj);
+                var mode = so.FindProperty("m_TransparencySortMode");
+                var axis = so.FindProperty("m_TransparencySortAxis");
+                if (mode == null || axis == null)
+                {
+                    Debug.LogWarning("Atur manual: " + path + " > Transparency Sort Mode = Custom Axis, Axis = (0, 1, 0).");
+                    continue;
+                }
+                mode.intValue = 3; // CustomAxis
+                axis.vector3Value = new Vector3(0f, 1f, 0f);
+                so.ApplyModifiedProperties();
+                EditorUtility.SetDirty(obj);
+            }
+            AssetDatabase.SaveAssets();
+        }
+
+
+        // ---------- Art loader ----------
+
+        static uint Hash(int a, int b, int salt)
+        {
+            uint h = 2166136261u;
+            h = (h ^ (uint)(a + 100)) * 16777619u;
+            h = (h ^ (uint)(b + 100)) * 16777619u;
+            h = (h ^ (uint)salt) * 16777619u;
+            h ^= h >> 15; h *= 2246822519u; h ^= h >> 13;
+            return h;
+        }
+
+        // mode: 0 = pivot dasar petak (blok), 1 = tengah, 2 = custom py
+        static Sprite Art(string file, Sprite fallback, int mode, float py = 0.5f)
+        {
+            string path = ArtDir + "/" + file + ".png";
+            if (!File.Exists(path)) return fallback;
+            AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
+            var bytes = File.ReadAllBytes(path);
+            var probe = new Texture2D(2, 2);
+            probe.LoadImage(bytes);
+            int h = probe.height;
+            UnityEngine.Object.DestroyImmediate(probe);
+
+            var imp = (TextureImporter)AssetImporter.GetAtPath(path);
+            imp.textureType = TextureImporterType.Sprite;
+            imp.spriteImportMode = SpriteImportMode.Single;
+            imp.spritePixelsPerUnit = PxW;
+            imp.filterMode = FilterMode.Point;
+            imp.mipmapEnabled = false;
+            imp.alphaIsTransparency = true;
+            imp.textureCompression = TextureImporterCompression.Uncompressed;
+            var settings = new TextureImporterSettings();
+            imp.ReadTextureSettings(settings);
+            settings.spriteAlignment = (int)SpriteAlignment.Custom;
+            imp.SetTextureSettings(settings);
+            imp.spritePivot = new Vector2(0.5f, mode == 0 ? 16f / h : (mode == 1 ? 0.5f : py));
+            imp.SaveAndReimport();
+            var sp = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            return sp != null ? sp : fallback;
+        }
+
+        static void LoadArt()
+        {
+            if (!Directory.Exists(ArtDir))
+            {
+                Debug.LogWarning("Folder art tidak ada (" + ArtDir + "), memakai placeholder.");
+                artFloors = new[] { sFloorA, sFloorB };
+                artDecor = new[] { sDecor };
+                artRitual = null;
+                artTorchLoaded = false;
+                return;
+            }
+
+            sFloorA = Art("floor_a", sFloorA, 1);
+            sFloorB = Art("floor_b", sFloorB, 1);
+            var fl = new List<Sprite> { sFloorA, sFloorB };
+            foreach (var n in new[] { "floor_c", "floor_d", "floor_e" })
+            {
+                var sp = Art(n, null, 1);
+                if (sp != null) fl.Add(sp);
+            }
+            artFloors = fl.ToArray();
+            sFloorShadowA = Art("floor_shadow_a", sFloorShadowA, 1);
+            sFloorShadowB = Art("floor_shadow_b", sFloorShadowB, 1);
+
+            sWallTall = Art("wall_tall", sWallTall, 0);
+            artWallBroken = Art("wall_broken", null, 0);
+            sWallAlcove = Art("wall_alcove", sWallAlcove, 0);
+            sWallGate = Art("wall_gate", sWallGate, 0);
+            sWallLow = Art("wall_low", sWallLow, 0);
+            sPillarTall = Art("pillar_tall", sPillarTall, 0);
+            sPillarShort = Art("pillar_short", sPillarShort, 0);
+
+            sDais = Art("dais", sDais, 0);
+            sStep = Art("step", sStep, 0);
+            sDaisStatue = Art("dais_statue", sDaisStatue, 0);
+
+            artRitual = new Sprite[4, 4];
+            for (int i = 0; i < 4; i++)
+                for (int j = 0; j < 4; j++)
+                    artRitual[i, j] = Art("ritual_" + i + "_" + j, null, 1);
+
+            var dc = new List<Sprite>();
+            foreach (var n in new[] { "urn_a", "urn_b", "rubble_a", "rubble_b" })
+            {
+                var sp = Art(n, null, 0);
+                if (sp != null) dc.Add(sp);
+            }
+            if (dc.Count == 0) dc.Add(sDecor);
+            artDecor = dc.ToArray();
+
+            sDoorGate = Art("gate_low", sDoorGate, 0);
+            artDoorClosedL = Art("door_exit_L_closed", null, 0);
+            artDoorClosedR = Art("door_exit_R_closed", null, 0);
+            artDoorOpenL = Art("door_exit_L_open", null, 0);
+            artDoorOpenR = Art("door_exit_R_open", null, 0);
+            if (artDoorClosedL == null || artDoorClosedR == null || artDoorOpenL == null || artDoorOpenR == null)
+                artDoorClosedL = artDoorClosedR = artDoorOpenL = artDoorOpenR = null;
+
+            sChest = Art("chest", sChest, 0);
+            sKey = Art("key", sKey, 2, 0.2f);
+            var torch = Art("torch", null, 1);
+            if (torch != null) { sTorch = torch; artTorchLoaded = true; }
+            else artTorchLoaded = false;
+        }
+
+        static Vector2Int RitualMin(RitualDto rt)
+        {
+            int minC = int.MaxValue, minR = int.MaxValue;
+            for (int c = 0; c < N; c++)
+                for (int r = 0; r < N; r++)
+                {
+                    float dx = (c + 0.5f) - rt.cx, dy = (r + 0.5f) - rt.cy;
+                    if (Mathf.Sqrt(dx * dx + dy * dy) <= rt.radius) { minC = Mathf.Min(minC, c); minR = Mathf.Min(minR, r); }
+                }
+            return new Vector2Int(minC, minR);
+        }
+
+        static TileBase RitualTile(int c, int r, Vector2Int min, Tile fallback)
+        {
+            if (artRitual == null) return fallback;
+            int i = c - min.x, j = r - min.y;
+            if (i < 0 || j < 0 || i > 3 || j > 3 || artRitual[i, j] == null) return fallback;
+            var key = "Ritual_" + i + "_" + j;
+            return MakeTile(key, artRitual[i, j], false);
+        }
+
+        static TileBase PickFloor(int c, int r, Tile a, Tile b, Tile[] vars)
+        {
+            if (vars == null || vars.Length < 3) return ((c + r) % 2 == 0) ? a : b;
+            float x = (Hash(c, r, 1) % 1000) / 1000f, acc = 0f;
+            for (int i = 0; i < vars.Length; i++)
+            {
+                acc += i < FloorWeights.Length ? FloorWeights[i] : 0.05f;
+                if (x < acc) return vars[i];
+            }
+            return vars[0];
+        }
+
+        static TileBase PickDecor(int c, int r, Tile fallback, Tile[] vars)
+        {
+            if (vars == null || vars.Length == 0) return fallback;
+            return vars[Hash(c, r, 3) % (uint)vars.Length];
         }
 
         // ---------- Generate sprite placeholder ----------
