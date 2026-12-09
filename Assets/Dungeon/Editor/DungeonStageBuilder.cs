@@ -474,12 +474,9 @@ namespace CrownCatacombs.EditorTools
         // Mencari tipe di semua assembly, karena nama assembly URP berbeda antar versi Unity.
         static Type FindType(string fullName)
         {
-            foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
-            {
-                var t = asm.GetType(fullName);
-                if (t != null) return t;
-            }
-            return null;
+            foreach (var t in TypeCache.GetTypesDerivedFrom<MonoBehaviour>())
+                if (t.FullName == fullName) return t;
+            return Type.GetType(fullName + ", Unity.RenderPipelines.Universal.Runtime");
         }
 
         static Material FindLitMaterial()

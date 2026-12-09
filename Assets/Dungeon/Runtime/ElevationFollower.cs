@@ -26,7 +26,7 @@ namespace CrownCatacombs.Stage
 
         void Start()
         {
-            if (map == null) map = FindFirstObjectByType<ElevationMap>();
+            if (map == null) map = FindAnyObjectByType<ElevationMap>();
             group = GetComponent<SortingGroup>();
             if (group == null) group = gameObject.AddComponent<SortingGroup>();
             group.sortingOrder = groundOrder;
