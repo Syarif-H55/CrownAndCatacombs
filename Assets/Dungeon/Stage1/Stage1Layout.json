@@ -4,8 +4,17 @@
   "maxEnemies": 16,
   "chestsActive": 2,
   "dais": {
-    "c0": 0, "c1": 5, "r0": 6, "r1": 19,
-    "statues": [ { "c": 5, "r": 8 }, { "c": 3, "r": 19 } ]
+    "c0": 0, "c1": 5, "r0": 6, "r1": 19, "hiC1": 3, "midC1": 4,
+    "statues": [ { "c": 3, "r": 8 }, { "c": 3, "r": 17 } ],
+    "props": [
+      { "type": "altar_l", "c": 1, "r": 12 },
+      { "type": "altar_r", "c": 1, "r": 13 },
+      { "type": "candles", "c": 1, "r": 10 },
+      { "type": "candles", "c": 1, "r": 15 },
+      { "type": "urn_a",   "c": 0, "r": 6 },
+      { "type": "urn_b",   "c": 0, "r": 18 }
+    ],
+    "banners": [ 7.5, 12.5, 17.5 ]
   },
   "ritual": { "cx": 14, "cy": 14, "radius": 5.0, "size": 8 },
   "pillars": [
@@ -49,7 +58,8 @@
     { "id": "E", "c": 24, "r": 24, "fromSketch": false },
     { "id": "F", "c": 12, "r": 24, "fromSketch": false },
     { "id": "G", "c": 26, "r": 11, "fromSketch": false },
-    { "id": "H", "c": 18, "r": 26, "fromSketch": false }
+    { "id": "H", "c": 18, "r": 26, "fromSketch": false },
+    { "id": "I", "c": 0,  "r": 16, "fromSketch": false }
   ],
   "torches": [
     { "wall": "NW", "pos": 4.0 },

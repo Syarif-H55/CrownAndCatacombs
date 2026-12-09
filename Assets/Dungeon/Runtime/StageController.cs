@@ -13,6 +13,7 @@ namespace CrownCatacombs.Stage
         public Transform playerSpawn;
         public RoomDoor entranceDoor;
         public RoomDoor exitDoor;
+        public ElevationMap elevation;          // peta ketinggian panggung
 
         [Header("Pengacakan")]
         public int minEnemies = 5;
@@ -36,6 +37,10 @@ namespace CrownCatacombs.Stage
         public bool autoStart = true;
         public float startDelay = 1f;
         public bool requireKey = true;
+        [Tooltip("Pasang ElevationFollower ke Player otomatis supaya ia terlihat naik ke panggung.")]
+        public bool autoElevatePlayer = true;
+        [Tooltip("Pasang ElevationFollower ke musuh dan kunci yang di-spawn, supaya ikut terlihat naik saat mengejar ke panggung.")]
+        public bool autoElevateSpawned = true;
 
         [Header("Debug")]
         [Tooltip("Tampilkan tombol uji di tab Game (hanya di Editor atau development build).")]
@@ -58,9 +63,30 @@ namespace CrownCatacombs.Stage
         {
             if (exitDoor != null) exitDoor.onPlayerPassed.AddListener(HandleExitReached);
             if (player != null && playerSpawn != null) player.transform.position = playerSpawn.position;
+            SetupPlayerElevation();
 
             RandomizeChests();
             if (autoStart) Invoke(nameof(BeginStage), startDelay);
+        }
+
+        void SetupPlayerElevation()
+        {
+            if (!autoElevatePlayer || player == null) return;
+            var f = player.GetComponent<ElevationFollower>();
+            if (f == null) f = player.AddComponent<ElevationFollower>();
+            if (f.map == null) f.map = elevation;
+            if (player.GetComponent<SpriteRenderer>() != null)
+                Debug.LogWarning("Player punya SpriteRenderer di objek induk. Supaya terlihat naik ke panggung, pindahkan sprite ke objek anak.");
+        }
+
+        void AddElevation(GameObject go)
+        {
+            if (!autoElevateSpawned) return;
+            if (go.GetComponent<SpriteRenderer>() != null && go.transform.childCount == 0)
+                Debug.LogWarning(go.name + ": sprite ada di objek induk, jadi tidak bisa terlihat naik ke panggung. Pindahkan sprite ke objek anak di prefab.");
+            var f = go.GetComponent<ElevationFollower>();
+            if (f == null) f = go.AddComponent<ElevationFollower>();
+            f.map = elevation;
         }
 
         void HandleExitReached()
@@ -130,7 +156,12 @@ namespace CrownCatacombs.Stage
 
             if (entranceDoor != null) entranceDoor.Unlock();
             if (exitDoor != null) exitDoor.Lock();
-            if (player != null && playerSpawn != null) player.transform.position = playerSpawn.position;
+            if (player != null && playerSpawn != null)
+            {
+                player.transform.position = playerSpawn.position;
+                var f = player.GetComponent<ElevationFollower>();
+                if (f != null) f.Snap();
+            }
 
             RandomizeChests();
             Invoke(nameof(BeginStage), startDelay);
@@ -179,9 +210,12 @@ namespace CrownCatacombs.Stage
             }
             else
             {
+                // Induk di lantai (collider), sprite di objek anak supaya bisa diangkat saat chest ada di panggung.
                 go = new GameObject("Chest_" + spot.name);
                 go.transform.position = spot.position;
-                var sr = go.AddComponent<SpriteRenderer>();
+                var visual = new GameObject("Visual");
+                visual.transform.SetParent(go.transform, false);
+                var sr = visual.AddComponent<SpriteRenderer>();
                 sr.sprite = chestPlaceholder;
                 sr.sortingOrder = 1;
 
@@ -190,6 +224,7 @@ namespace CrownCatacombs.Stage
                 box.size = new Vector2(0.5f, 0.25f);
                 box.offset = new Vector2(0f, 0.05f);
             }
+            AddElevation(go);
             return go;
         }
 
@@ -215,10 +250,13 @@ namespace CrownCatacombs.Stage
                 {
                     go = new GameObject("EnemyPlaceholder_" + i);
                     go.transform.position = pool[i].position;
-                    var sr = go.AddComponent<SpriteRenderer>();
+                    var visual = new GameObject("Visual");
+                    visual.transform.SetParent(go.transform, false);
+                    var sr = visual.AddComponent<SpriteRenderer>();
                     sr.sprite = enemyPlaceholder;
                     sr.sortingOrder = 1;
                 }
+                AddElevation(go);
                 enemies.Add(go);
                 lastEnemyPos = go.transform.position;
             }
@@ -231,12 +269,16 @@ namespace CrownCatacombs.Stage
                 keyObject = Instantiate(keyPrefab, pos, Quaternion.identity);
                 var pickup = keyObject.GetComponent<KeyPickup>();
                 if (pickup != null) pickup.stage = this;
+                AddElevation(keyObject);
                 return;
             }
 
+            // Posisi kunci = posisi lantai musuh terakhir (induk di lantai, sprite di anak).
             keyObject = new GameObject("Key");
             keyObject.transform.position = pos;
-            var sr = keyObject.AddComponent<SpriteRenderer>();
+            var visual = new GameObject("Visual");
+            visual.transform.SetParent(keyObject.transform, false);
+            var sr = visual.AddComponent<SpriteRenderer>();
             sr.sprite = keyPlaceholder;
             sr.sortingOrder = 2;
             var col = keyObject.AddComponent<CircleCollider2D>();
@@ -244,6 +286,7 @@ namespace CrownCatacombs.Stage
             col.radius = 0.35f;
             var kp = keyObject.AddComponent<KeyPickup>();
             kp.stage = this;
+            AddElevation(keyObject);
         }
 
         // ---------- Alat testing ----------

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: Tile_WallBroken
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
-  m_Sprite: {fileID: 21300000, guid: e4aba8fcb7a2cf147a8dea0d5b1f3b5d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 808fa7c115cd2d64c908f0ae8105a375, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1

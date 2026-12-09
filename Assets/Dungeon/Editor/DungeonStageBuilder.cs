@@ -14,7 +14,8 @@ namespace CrownCatacombs.EditorTools
     [Serializable] public class PillarDto { public int c; public int r; public bool tall; }
     [Serializable] public class ChestDto { public string id; public int c; public int r; public bool fromSketch; }
     [Serializable] public class TorchDto { public string wall; public float pos; }
-    [Serializable] public class DaisDto { public int c0; public int c1; public int r0; public int r1; public CellDto[] statues; }
+    [Serializable] public class PropDto { public string type; public int c; public int r; }
+    [Serializable] public class DaisDto { public int hiC1; public int midC1; public int c0; public int c1; public int r0; public int r1; public CellDto[] statues; public PropDto[] props; public float[] banners; }
     [Serializable] public class RitualDto { public float cx; public float cy; public float radius; public int size; }
     [Serializable] public class DoorDto { public string wall; public int from; public int to; }
     [Serializable]
@@ -53,6 +54,7 @@ namespace CrownCatacombs.EditorTools
         static Sprite sFloorA, sFloorB, sRitual, sWallTall, sWallAlcove, sWallGate, sWallLow;
         static Sprite sDais, sDaisStatue, sPillarShort, sPillarTall, sDecor, sDoorExit, sDoorGate;
         static Sprite sStep, sFloorShadowA, sFloorShadowB;
+        static Sprite sDaisHi, sDaisMid, sDaisLow, sDaisStatueHi;
         static Sprite sEnemy, sChest, sKey, sTorch;
         static Material litMat;
 
@@ -60,6 +62,8 @@ namespace CrownCatacombs.EditorTools
         static bool artTorchLoaded;
         static int ritualN = 4;
         static Sprite[] artFloors, artDecor;
+        static Sprite artBanner;
+        static readonly Dictionary<string, Sprite> propSprites = new Dictionary<string, Sprite>();
         static Sprite[,] artRitual;
         static Sprite artWallBroken;
         static Sprite artDoorClosedL, artDoorClosedR, artDoorOpenL, artDoorOpenR;
@@ -133,8 +137,17 @@ namespace CrownCatacombs.EditorTools
             var tWallAlcove = MakeTile("WallAlcove", sWallAlcove, true);
             var tWallGate = MakeTile("WallGate", sWallGate, true);
             var tWallLow = MakeTile("WallLow", sWallLow, true);
-            var tDais = MakeTile("Dais", sDais, true);
+            var tDais = MakeTile("Dais", sDais, false);
+            var tDaisSolid = MakeTile("DaisSolid", sDais, true);
             var tDaisStatue = MakeTile("DaisStatue", sDaisStatue, true);
+            // Panggung bisa diinjak: tile tanpa collider. Versi "Solid" dipakai di bawah patung/altar.
+            var tDaisHi = MakeTile("DaisHi", sDaisHi, false);
+            var tDaisMid = MakeTile("DaisMid", sDaisMid, false);
+            var tDaisLow = MakeTile("DaisLow", sDaisLow, false);
+            var tDaisHiSolid = MakeTile("DaisHiSolid", sDaisHi, true);
+            var tDaisMidSolid = MakeTile("DaisMidSolid", sDaisMid, true);
+            var tDaisLowSolid = MakeTile("DaisLowSolid", sDaisLow, true);
+            var tDaisStatueHi = MakeTile("DaisStatueHi", sDaisStatueHi, true);
             var tPillarShort = MakeTile("PillarShort", sPillarShort, true);
             var tPillarTall = MakeTile("PillarTall", sPillarTall, true);
             var tDecor = MakeTile("Decor", sDecor, true);
@@ -187,12 +200,48 @@ namespace CrownCatacombs.EditorTools
                 if (!isEntrance) solid.SetTile(ToCell(N, r), tWallLow);
             }
 
-            // Panggung + patung
-            for (int c = layout.dais.c0; c <= layout.dais.c1; c++)
-                for (int r = layout.dais.r0; r <= layout.dais.r1; r++)
-                    solid.SetTile(ToCell(c, r), tDais);
-            foreach (var s in layout.dais.statues)
-                solid.SetTile(ToCell(s.c, s.r), tDaisStatue);
+            // Panggung (bisa dinaiki) + patung dan properti di atasnya
+            var dais = layout.dais;
+            bool tiered = dais.hiC1 > 0;
+            for (int c = dais.c0; c <= dais.c1; c++)
+                for (int r = dais.r0; r <= dais.r1; r++)
+                {
+                    TileBase dt = tDais;
+                    if (tiered) dt = c <= dais.hiC1 ? tDaisHi : (c <= dais.midC1 ? tDaisMid : tDaisLow);
+                    solid.SetTile(ToCell(c, r), dt);
+                }
+
+            var allProps = new List<PropDto>();
+            if (dais.statues != null) foreach (var st in dais.statues) allProps.Add(new PropDto { type = "statue", c = st.c, r = st.r });
+            if (dais.props != null) allProps.AddRange(dais.props);
+
+            var daisRoot = new GameObject("Dais");
+            daisRoot.transform.SetParent(root.transform, false);
+            var propsRoot = new GameObject("Props").transform;
+            propsRoot.SetParent(daisRoot.transform, false);
+
+            float hiH = BlockHeight(tiered ? sDaisHi : sDais);
+            foreach (var p in allProps)
+            {
+                // Petak di bawah properti diberi collider supaya pemain tidak menembus patung/altar.
+                TileBase under = tDaisSolid;
+                if (tiered) under = p.c <= dais.hiC1 ? tDaisHiSolid : (p.c <= dais.midC1 ? tDaisMidSolid : tDaisLowSolid);
+                Sprite ps;
+                propSprites.TryGetValue(p.type, out ps);
+                if (ps == null)
+                {
+                    // Tanpa art: patung memakai sprite gabungan lama, properti lain dilewati.
+                    if (p.type == "statue") solid.SetTile(ToCell(p.c, p.r), tiered ? tDaisStatueHi : tDaisStatue);
+                    else Debug.LogWarning("Sprite properti tidak ditemukan: prop_" + p.type + ".png");
+                    continue;
+                }
+                solid.SetTile(ToCell(p.c, p.r), under);
+                float cellH = TierHeight(dais, p.c, tiered);
+                BuildProp(propsRoot, p, ps, cellH - hiH);
+            }
+
+            BuildDaisElevation(daisRoot, root.transform, dais, tiered);
+            if (dais.banners != null) BuildBanners(daisRoot.transform, dais.banners);
 
             // Anak tangga di sisi panggung yang menghadap ruangan (seperti di sketsa).
             for (int r = layout.dais.r0; r <= layout.dais.r1; r++)
@@ -243,6 +292,7 @@ namespace CrownCatacombs.EditorTools
             sc.playerSpawn = playerSpawn;
             sc.entranceDoor = entranceDoor;
             sc.exitDoor = exitDoor;
+            sc.elevation = daisRoot.GetComponent<ElevationMap>();
             sc.minEnemies = layout.minEnemies;
             sc.maxEnemies = layout.maxEnemies;
             sc.chestsActive = layout.chestsActive;
@@ -557,6 +607,10 @@ namespace CrownCatacombs.EditorTools
                 artDecor = new[] { sDecor };
                 artRitual = null;
                 artTorchLoaded = false;
+                sDaisHi = sDaisMid = sDaisLow = sDais;
+                sDaisStatueHi = sDaisStatue;
+                propSprites.Clear();
+                artBanner = null;
                 return;
             }
 
@@ -583,6 +637,18 @@ namespace CrownCatacombs.EditorTools
             sDais = Art("dais", sDais, 0);
             sStep = Art("step", sStep, 0);
             sDaisStatue = Art("dais_statue", sDaisStatue, 0);
+            sDaisHi = Art("dais_hi", sDais, 0);
+            sDaisMid = Art("dais_mid", sDais, 0);
+            sDaisLow = Art("dais_low", sDais, 0);
+            sDaisStatueHi = Art("dais_statue_hi", sDaisStatue, 0);
+
+            propSprites.Clear();
+            foreach (var n in new[] { "statue", "altar_l", "altar_r", "candles", "urn_a", "urn_b" })
+            {
+                var sp = Art("prop_" + n, null, 0);
+                if (sp != null) propSprites[n] = sp;
+            }
+            artBanner = Art("banner", null, 2, 1f);   // pivot di gantungan (atas)
 
             artRitual = new Sprite[ritualN, ritualN];
             for (int i = 0; i < ritualN; i++)
@@ -704,9 +770,97 @@ namespace CrownCatacombs.EditorTools
             AssetDatabase.Refresh();
         }
 
+        // ---------- Panggung yang bisa dinaiki ----------
+
+        // Tinggi blok (dalam unit) dari sprite blok: tinggi tekstur - 32 px diamond, dibagi 64 px/unit.
+        static float BlockHeight(Sprite s)
+        {
+            if (s == null) return 0f;
+            return Mathf.Max(0f, (s.rect.height - 32f) / PxW);
+        }
+
+        static float TierHeight(DaisDto d, int c, bool tiered)
+        {
+            if (!tiered) return BlockHeight(sDais);
+            if (c <= d.hiC1) return BlockHeight(sDaisHi);
+            if (c <= d.midC1) return BlockHeight(sDaisMid);
+            return BlockHeight(sDaisLow);
+        }
+
+        // Properti di atas panggung: SpriteRenderer terpisah (order 2) yang diurutkan dari titik pivot di lantai,
+        // supaya pemain yang berdiri di panggung bisa tampil di depan atau di belakangnya dengan benar.
+        // Sprite prop_*.png digambar seolah berdiri di tingkat atas; yOffset menyesuaikan kalau ditaruh di tingkat lain.
+        static void BuildProp(Transform parent, PropDto p, Sprite sprite, float yOffset)
+        {
+            var go = new GameObject("Prop_" + p.type + "_" + p.c + "_" + p.r);
+            go.transform.SetParent(parent, false);
+            go.transform.position = CellCenter(p.c, p.r) + new Vector3(0f, yOffset, 0f);
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = sprite;
+            sr.sortingOrder = 2;
+            sr.spriteSortPoint = SpriteSortPoint.Pivot;
+            if (litMat != null) sr.sharedMaterial = litMat;
+
+            if (p.type == "candles")
+            {
+                var l = new GameObject("CandleLight");
+                l.transform.SetParent(go.transform, false);
+                l.transform.localPosition = new Vector3(0f, BlockHeight(sDaisHi) + 0.45f, 0f);
+                AddLight2D(l, "Point", 0.9f, 1.8f, new Color(1f, 0.72f, 0.4f));
+            }
+            else if (p.type == "altar_r")
+            {
+                var l = new GameObject("RitualGlow");
+                l.transform.SetParent(go.transform, false);
+                l.transform.localPosition = new Vector3(0f, BlockHeight(sDaisHi) + 0.3f, 0f);
+                AddLight2D(l, "Point", 0.6f, 1.2f, new Color(0.65f, 0.45f, 0.95f));
+            }
+        }
+
+        // ElevationMap + batas samping panggung. Sisi depan (tenggara) seluruhnya tangga, jadi dibiarkan terbuka.
+        // Sisi timur laut dan barat daya diberi EdgeCollider2D supaya pemain hanya naik lewat tangga.
+        static void BuildDaisElevation(GameObject daisRoot, Transform stageRoot, DaisDto d, bool tiered)
+        {
+            var em = daisRoot.AddComponent<ElevationMap>();
+            em.origin = stageRoot;
+            em.gridSize = N;
+            em.c0 = d.c0; em.c1 = d.c1; em.r0 = d.r0; em.r1 = d.r1;
+            em.hiC1 = tiered ? d.hiC1 : -1;
+            em.midC1 = tiered ? d.midC1 : -1;
+            em.hiHeight = BlockHeight(tiered ? sDaisHi : sDais);
+            em.midHeight = BlockHeight(tiered ? sDaisMid : sDais);
+            em.lowHeight = BlockHeight(tiered ? sDaisLow : sDais);
+
+            var edges = new GameObject("DaisEdges");
+            edges.transform.SetParent(daisRoot.transform, false);
+            var ne = edges.AddComponent<EdgeCollider2D>();
+            ne.points = new Vector2[] { FloorToWorld(d.c0, d.r0), FloorToWorld(d.c1 + 1, d.r0) };
+            var sw = edges.AddComponent<EdgeCollider2D>();
+            sw.points = new Vector2[] { FloorToWorld(d.c0, d.r1 + 1), FloorToWorld(d.c1 + 1, d.r1 + 1) };
+        }
+
+        // Bendera kerajaan yang sobek, tergantung di dinding barat laut di belakang panggung.
+        static void BuildBanners(Transform parent, float[] positions)
+        {
+            if (artBanner == null) { Debug.LogWarning("banner.png tidak ditemukan, bendera dilewati."); return; }
+            var bannerRoot = new GameObject("Banners").transform;
+            bannerRoot.SetParent(parent, false);
+            for (int i = 0; i < positions.Length; i++)
+            {
+                var go = new GameObject("Banner_" + (i + 1));
+                go.transform.SetParent(bannerRoot, false);
+                go.transform.position = FloorToWorld(0f, positions[i]) + new Vector3(0f, 1.45f, 0f);
+                var sr = go.AddComponent<SpriteRenderer>();
+                sr.sprite = artBanner;
+                sr.sortingOrder = 2;
+                if (litMat != null) sr.sharedMaterial = litMat;
+            }
+        }
+
         // Anak tangga: sisi panggung yang menghadap ruangan (tenggara), dua di dekat tiap patung.
         static bool IsStep(DaisDto d, int c, int r)
         {
+            if (d.hiC1 > 0) return false;    // panggung bertingkat: tangga ada di tingkat panggung itu sendiri
             if (c != d.c1 + 1) return false;
             return (r >= d.r0 + 1 && r <= d.r0 + 4) || (r >= d.r1 - 3 && r <= d.r1);
         }

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: a61f01ed6f6e3b14ba58962f9913d81c
+guid: 42f0c5b8f6809a7428e2832d609f73f4
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -121,7 +121,7 @@ TextureImporter:
         x: 0
         y: 0
         width: 64
-        height: 80
+        height: 128
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
