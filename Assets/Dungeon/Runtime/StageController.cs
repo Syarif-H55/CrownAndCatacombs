@@ -303,7 +303,7 @@ namespace CrownCatacombs.Stage
             RestartStage();
         }
 
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+#if UNITY_EDITOR || DEBUG
         void OnGUI()
         {
             if (!showDebugButtons) return;
