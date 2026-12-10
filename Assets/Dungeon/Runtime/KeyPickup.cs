@@ -9,6 +9,11 @@ namespace CrownCatacombs.Stage
         public StageController stage;
         public string playerTag = "Player";
 
+        // Dipanggil saat kunci diambil. Dipakai Gameplay UI untuk memasukkan kunci ke Inventory.
+        public static event System.Action<StageController> Collected;
+
+        bool taken;
+
         // Tag boleh ada di objek yang memegang collider atau di objek induk yang memegang Rigidbody2D.
         bool IsPlayer(Collider2D other)
         {
@@ -19,8 +24,10 @@ namespace CrownCatacombs.Stage
 
         void OnTriggerEnter2D(Collider2D other)
         {
-            if (!IsPlayer(other)) return;
+            if (taken || !IsPlayer(other)) return;
+            taken = true;
             if (stage != null) stage.CollectKey();
+            Collected?.Invoke(stage);
             Destroy(gameObject);
         }
     }
