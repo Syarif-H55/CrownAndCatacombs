@@ -16532,7 +16532,7 @@ MonoBehaviour:
   enemyPlaceholder: {fileID: 21300000, guid: ee348e3dbaf1b774cb8c0b9c5edfa127, type: 3}
   chestPlaceholder: {fileID: 21300000, guid: c7e816e553ed78540b0c2e4e78ae0b83, type: 3}
   keyPlaceholder: {fileID: 21300000, guid: 7dbf8fabea019bc4a8b30f6df4fa0ed8, type: 3}
-  player: {fileID: 0}
+  player: {fileID: 1112670745}
   autoStart: 1
   startDelay: 1
   requireKey: 1
