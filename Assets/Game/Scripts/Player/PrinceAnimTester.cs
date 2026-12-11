@@ -6,7 +6,8 @@ using UnityEngine.InputSystem;
 namespace CrownCatacombs.Player
 {
     // Hanya untuk mencoba animasi sebelum sistem combat tim selesai. Pasang di objek Player.
-    // Klik kiri = attack (menghadap mouse), Spasi = dodge, H = hurt, K = death, R = bangkit lagi.
+    // Klik kiri = attack (menghadap mouse), Spasi = dodge, H = hurt, X = death (animasi saja), R = bangkit lagi.
+    // K tidak dipakai karena K membuka panel Skills milik tim.
     public class PrinceAnimTester : MonoBehaviour
     {
         public CharacterSpriteAnimator anim;
@@ -49,14 +50,14 @@ namespace CrownCatacombs.Player
 #endif
         }
 
-        // 1 = Space, 2 = H, 3 = K, 4 = R
+        // 1 = Space, 2 = H, 3 = X, 4 = R
         static bool Key(int k)
         {
 #if ENABLE_INPUT_SYSTEM
             var kb = Keyboard.current; if (kb == null) return false;
-            switch (k) { case 1: return kb.spaceKey.wasPressedThisFrame; case 2: return kb.hKey.wasPressedThisFrame; case 3: return kb.kKey.wasPressedThisFrame; default: return kb.rKey.wasPressedThisFrame; }
+            switch (k) { case 1: return kb.spaceKey.wasPressedThisFrame; case 2: return kb.hKey.wasPressedThisFrame; case 3: return kb.xKey.wasPressedThisFrame; default: return kb.rKey.wasPressedThisFrame; }
 #else
-            switch (k) { case 1: return Input.GetKeyDown(KeyCode.Space); case 2: return Input.GetKeyDown(KeyCode.H); case 3: return Input.GetKeyDown(KeyCode.K); default: return Input.GetKeyDown(KeyCode.R); }
+            switch (k) { case 1: return Input.GetKeyDown(KeyCode.Space); case 2: return Input.GetKeyDown(KeyCode.H); case 3: return Input.GetKeyDown(KeyCode.X); default: return Input.GetKeyDown(KeyCode.R); }
 #endif
         }
     }
