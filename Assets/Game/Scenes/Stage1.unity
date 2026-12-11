@@ -623,6 +623,7 @@ GameObject:
   m_Component:
   - component: {fileID: 423189926}
   - component: {fileID: 423189927}
+  - component: {fileID: 423189928}
   m_Layer: 0
   m_Name: StageController
   m_TagString: Untagged
@@ -718,6 +719,27 @@ MonoBehaviour:
   onExitReached:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &423189928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 423189925}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3881378b04640ec41b40c38089d0b82d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CrownCatacombs.Core.StageFlow
+  stageLabel: Stage 1
+  stageName: Ancient Temple
+  nextScene: Stage2
+  nextLabel: Stage 2
+  nextName: Shadow Fortress
+  menuScene: MainMenu
+  deathDelay: 1.6
+  titleFont: {fileID: 12800000, guid: 6be9ac36558223a49b0a0472ce8f0bda, type: 3}
+  enableSkipKey: 1
 --- !u!1 &425109732
 GameObject:
   m_ObjectHideFlags: 0
