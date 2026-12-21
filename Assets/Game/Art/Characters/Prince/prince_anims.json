@@ -1,0 +1,49 @@
+{
+ "pivotY": 0.078125,
+ "pixelsPerUnit": 64,
+ "dirs": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N"
+ ],
+ "anims": [
+  {
+   "name": "idle",
+   "frames": 8,
+   "fps": 6,
+   "loop": true
+  },
+  {
+   "name": "walk",
+   "frames": 6,
+   "fps": 10,
+   "loop": true
+  },
+  {
+   "name": "attack",
+   "frames": 4,
+   "fps": 14,
+   "loop": false
+  },
+  {
+   "name": "dodge",
+   "frames": 4,
+   "fps": 16,
+   "loop": false
+  },
+  {
+   "name": "hurt",
+   "frames": 3,
+   "fps": 12,
+   "loop": false
+  },
+  {
+   "name": "death",
+   "frames": 5,
+   "fps": 8,
+   "loop": false
+  }
+ ]
+}
