@@ -150,8 +150,16 @@ namespace CrownCatacombs.Enemies
         }
 
         // Tahan satu frame tertentu (dipakai fase serangan: 0 = ancang-ancang, 1 = pukul, 2 = pulih).
+        // Kalau EnemySpriteSet punya animasi fase (attack_windup / attack_strike / attack_recover),
+        // fase itu diputar penuh sekali lalu berhenti di frame terakhir. Kalau tidak ada, pakai satu frame diam.
+        static readonly string[] AttackPhases = { "attack_windup", "attack_strike", "attack_recover" };
         protected void ShowFrame(string name, int index)
         {
+            if (name == "attack" && sprites != null && index >= 0 && index < AttackPhases.Length)
+            {
+                var phase = sprites.Get(AttackPhases[index]);
+                if (phase != null && phase.frames != null && phase.frames.Length > 0) { PlayAnim(AttackPhases[index]); return; }
+            }
             anim = name; frame = index; frameLocked = true;
             ApplyFrame();
         }

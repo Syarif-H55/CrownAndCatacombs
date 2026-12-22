@@ -14,35 +14,62 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CrownCatacombs.Enemies.EnemySpriteSet
   anims:
   - name: idle
-    fps: 3
+    fps: 5
     loop: 1
     frames:
-    - {fileID: 21300000, guid: a4c177a44c203124ba7f3bd1ef881bc5, type: 3}
-    - {fileID: 21300000, guid: 726f737c77290ba46aceb6be50787b2b, type: 3}
+    - {fileID: 21300000, guid: e75e272fe79975d4fbc87c1dd68a6b59, type: 3}
+    - {fileID: 21300000, guid: b2f9c7a5e070aba43a1520c4c64d3a1d, type: 3}
+    - {fileID: 21300000, guid: 0df72d95672797241bbd185e0dd9d4c0, type: 3}
+    - {fileID: 21300000, guid: ec12277e793dfe042be1e45626d71b87, type: 3}
   - name: walk
-    fps: 8
+    fps: 10
     loop: 1
     frames:
-    - {fileID: 21300000, guid: 51e3d9850d51d644ead74b0bf22a2e73, type: 3}
-    - {fileID: 21300000, guid: 99cbae6f47e169e4f973e28665de312c, type: 3}
-    - {fileID: 21300000, guid: 93b1488e356a1714a8eb47e353002c4c, type: 3}
-    - {fileID: 21300000, guid: 414a10e1af1d4e047880dc1747096c41, type: 3}
+    - {fileID: 21300000, guid: 0107634e7510a9c459ff70a99bef9fa3, type: 3}
+    - {fileID: 21300000, guid: 70c1dabc64260414f97d8ef470cdf024, type: 3}
+    - {fileID: 21300000, guid: e27e51cec783d8444b8df7559546527c, type: 3}
+    - {fileID: 21300000, guid: 5e0e4d7d242f30d42a951fa664a91988, type: 3}
+    - {fileID: 21300000, guid: b2f3761af15fedb4283a80e86c980e48, type: 3}
+    - {fileID: 21300000, guid: bd6163b3bc4e68743b7449ff9766439b, type: 3}
   - name: attack
     fps: 1
     loop: 0
     frames:
-    - {fileID: 21300000, guid: 934ee50ea848ec341a6d634cde1ee1e9, type: 3}
-    - {fileID: 21300000, guid: 3b47d24e5efd8a6438729609bd49d693, type: 3}
-    - {fileID: 21300000, guid: 3f843f27e113ed247a23cd81f505d148, type: 3}
-  - name: hurt
-    fps: 1
-    loop: 1
-    frames:
-    - {fileID: 21300000, guid: fdc04391b802dc24ca9fd2a6679cfe3c, type: 3}
-  - name: death
-    fps: 6
+    - {fileID: 21300000, guid: 4313437923a1bf5419b52a35e28e1c47, type: 3}
+    - {fileID: 21300000, guid: 09d96dd4f8d8beb4b932a3676649fac5, type: 3}
+    - {fileID: 21300000, guid: 65a2171df21235148bd9e6c8400ed0b0, type: 3}
+  - name: attack_windup
+    fps: 8
     loop: 0
     frames:
-    - {fileID: 21300000, guid: 29a0e12f568413e4e9e052d9dced268a, type: 3}
-    - {fileID: 21300000, guid: 1ada90306c3350048b2752b225730edf, type: 3}
-    - {fileID: 21300000, guid: 0e26a93345bc87b41b7f7a0cb7b7cf4f, type: 3}
+    - {fileID: 21300000, guid: 18d8ae8ca9e8f654fa33bc0714c4eeba, type: 3}
+    - {fileID: 21300000, guid: 4313437923a1bf5419b52a35e28e1c47, type: 3}
+  - name: attack_strike
+    fps: 14
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 09d96dd4f8d8beb4b932a3676649fac5, type: 3}
+    - {fileID: 21300000, guid: 30e814028775f8d4a9162777adb3eee8, type: 3}
+  - name: attack_recover
+    fps: 8
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 65a2171df21235148bd9e6c8400ed0b0, type: 3}
+  - name: hurt
+    fps: 6
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: dfaa3136918069f41a9fd908a5534fe2, type: 3}
+    - {fileID: 21300000, guid: e4dfbf3916821ef47b5ebf07a7d9f284, type: 3}
+  - name: death
+    fps: 10
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 87a9bdee0f2498848bdbdf18894bf601, type: 3}
+    - {fileID: 21300000, guid: 706b4dd913c0553448dc8a88717b1f49, type: 3}
+    - {fileID: 21300000, guid: b64551af0773c8646bff72bfccaf7992, type: 3}
+    - {fileID: 21300000, guid: 88a21155ddb28894998672bf249ba8a5, type: 3}
+    - {fileID: 21300000, guid: e2565ee8c600f374e87afd27627df617, type: 3}
+    - {fileID: 21300000, guid: 0603dbe3aba221547bb98726fea34f91, type: 3}
+    - {fileID: 21300000, guid: 5c8691dc1035bb942ac511e4d8863331, type: 3}
+    - {fileID: 21300000, guid: de752aac287e5cc48a9d6286eeb84182, type: 3}
