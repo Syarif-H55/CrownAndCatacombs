@@ -890,118 +890,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -48, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &425451902
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 425451906}
-  - component: {fileID: 425451905}
-  - component: {fileID: 425451904}
-  - component: {fileID: 425451903}
-  m_Layer: 0
-  m_Name: PlayerData (UI Demo)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &425451903
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 425451902}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f9b1ea30b800d49408f2d64688fc00ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CrownCatacombs.Gameplay.SkillBook
-  basicSkills:
-  - {fileID: 11400000, guid: 269c133bb997a4875ab71ec7c73592d5, type: 2}
-  - {fileID: 11400000, guid: 1389320ee93ad4673871e7ee42b9ab4a, type: 2}
-  - {fileID: 11400000, guid: 596d63b6fd74a4cd8aa005aede33536e, type: 2}
-  ownedCards:
-  - {fileID: 11400000, guid: ec17aed87f4864fcfa711ead22010657, type: 2}
-  equippedCards:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  unlockedCardSlots: 3
-  passives:
-  - card: {fileID: 0}
-    tier: 1
-  - card: {fileID: 0}
-    tier: 1
-  - card: {fileID: 0}
-    tier: 1
-  lockedSlotsShown: 3
---- !u!114 &425451904
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 425451902}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d834bc3fc2f9d49c297c49c7fb5c56a7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CrownCatacombs.Gameplay.Inventory
-  capacity: 40
-  gold: 0
-  startingItems:
-  - item: {fileID: 11400000, guid: b33dbf349c177431888408d2459210c4, type: 2}
-    count: 1
-  - item: {fileID: 11400000, guid: c829c2b3bc51d48f3b54de2f07c21140, type: 2}
-    count: 1
-  - item: {fileID: 11400000, guid: f5d2fdf1ebbb64756ab65879700533c0, type: 2}
-    count: 2
---- !u!114 &425451905
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 425451902}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ea85885a60700482f82551e94230428c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CrownCatacombs.Gameplay.CharacterStats
-  characterName: Prince Alaric
-  level: 1
-  currentXP: 0
-  baseXPToNext: 100
-  xpGrowthPerLevel: 100
-  pointsPerLevel: 3
-  strength: 5
-  agility: 5
-  defense: 5
-  vitality: 5
-  unspentPoints: 0
-  baseMaxHP: 50
-  hpPerVitality: 10
-  currentHP: -1
---- !u!4 &425451906
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 425451902}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &485990163
 GameObject:
   m_ObjectHideFlags: 0
@@ -1483,6 +1371,118 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 591470233}
   m_CullTransparentMesh: 1
+--- !u!1 &641912159
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 641912163}
+  - component: {fileID: 641912162}
+  - component: {fileID: 641912161}
+  - component: {fileID: 641912160}
+  m_Layer: 0
+  m_Name: PlayerData (UI Demo)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &641912160
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 641912159}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9b1ea30b800d49408f2d64688fc00ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CrownCatacombs.Gameplay.SkillBook
+  basicSkills:
+  - {fileID: 11400000, guid: 269c133bb997a4875ab71ec7c73592d5, type: 2}
+  - {fileID: 11400000, guid: 1389320ee93ad4673871e7ee42b9ab4a, type: 2}
+  - {fileID: 11400000, guid: 596d63b6fd74a4cd8aa005aede33536e, type: 2}
+  ownedCards:
+  - {fileID: 11400000, guid: ec17aed87f4864fcfa711ead22010657, type: 2}
+  equippedCards:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  unlockedCardSlots: 3
+  passives:
+  - card: {fileID: 0}
+    tier: 1
+  - card: {fileID: 0}
+    tier: 1
+  - card: {fileID: 0}
+    tier: 1
+  lockedSlotsShown: 3
+--- !u!114 &641912161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 641912159}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d834bc3fc2f9d49c297c49c7fb5c56a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CrownCatacombs.Gameplay.Inventory
+  capacity: 40
+  gold: 0
+  startingItems:
+  - item: {fileID: 11400000, guid: b33dbf349c177431888408d2459210c4, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: c829c2b3bc51d48f3b54de2f07c21140, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: f5d2fdf1ebbb64756ab65879700533c0, type: 2}
+    count: 2
+--- !u!114 &641912162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 641912159}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea85885a60700482f82551e94230428c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CrownCatacombs.Gameplay.CharacterStats
+  characterName: Prince Alaric
+  level: 1
+  currentXP: 0
+  baseXPToNext: 100
+  xpGrowthPerLevel: 100
+  pointsPerLevel: 3
+  strength: 5
+  agility: 5
+  defense: 5
+  vitality: 5
+  unspentPoints: 0
+  baseMaxHP: 50
+  hpPerVitality: 10
+  currentHP: -1
+--- !u!4 &641912163
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 641912159}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &643853594
 GameObject:
   m_ObjectHideFlags: 0
@@ -3695,7 +3695,7 @@ RectTransform:
   m_GameObject: {fileID: 1382514434}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.0005907, y: 1.0005907, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1899807024}
@@ -5769,4 +5769,4 @@ SceneRoots:
   - {fileID: 1060192440}
   - {fileID: 692534902}
   - {fileID: 1577885514}
-  - {fileID: 425451906}
+  - {fileID: 641912163}

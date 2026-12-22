@@ -4887,7 +4887,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17351939fa677c64fb94aba8cbf83f0d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CrownCatacombs.Combat.PlayerCombat
-  slashDamage: 20
+  comboDamage: 14000000140000001800000022000000i
+  comboKnockback:
+  - 2
+  - 2
+  - 2.5
+  - 4.5
+  comboRecovery:
+  - 0.26
+  - 0.26
+  - 0.3
+  - 0.5
+  comboWindow: 0.6
+  holdThreshold: 0.3
+  chargeTime: 0.55
+  heavyDamage: 55
+  heavyRadius: 0.85
+  heavyRange: 0.55
+  heavyKnockback: 6
+  heavyCooldown: 0.9
+  chargeMoveSlow: 0.35
   slashCooldown: 0.38
   slashHitDelay: 0.07
   slashRange: 0.5
@@ -4897,7 +4916,9 @@ MonoBehaviour:
   dodgeTiles: 1
   dodgeDuration: 0.18
   dodgeInvulnerable: 0.28
-  dodgeCooldown: 0.75
+  dodgeCharges: 3
+  dodgeRecharge: 5
+  dodgeMinInterval: 0.25
   parryWindow: 0.22
   parryCooldown: 0.9
   parryStunRadius: 1.4
