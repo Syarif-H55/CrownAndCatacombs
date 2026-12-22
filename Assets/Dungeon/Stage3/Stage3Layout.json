@@ -1,0 +1,84 @@
+{
+  "gridSize": 16,
+  "minEnemies": 1,
+  "maxEnemies": 1,
+  "chestsActive": 2,
+  "dais": {"c0": 4, "c1": 8, "r0": 0, "r1": 2, "hiC1": 0, "midC1": 0, "statues": [], "props": [], "banners": []},
+  "ritual": {"cx": 8.0, "cy": 8.0, "radius": 4.0, "size": 8},
+  "pillars": [],
+  "decor": [
+    {"c": 5, "r": 14},
+    {"c": 10, "r": 15},
+    {"c": 13, "r": 14},
+    {"c": 14, "r": 13},
+    {"c": 15, "r": 7},
+    {"c": 0, "r": 17},
+    {"c": 0, "r": 21},
+    {"c": 5, "r": 17}
+  ],
+  "alcoveRows": [],
+  "gateRows": [],
+  "exitDoor": null,
+  "entrance": {"wall": "NW", "from": 7, "to": 8},
+  "playerSpawn": {"c": 1, "r": 7},
+  "enemySpawns": [],
+  "chestSpots": [
+    {"id": "A", "c": 2, "r": 5, "fromSketch": false},
+    {"id": "B", "c": 13, "r": 4, "fromSketch": false},
+    {"id": "C", "c": 4, "r": 12, "fromSketch": false},
+    {"id": "D", "c": 1, "r": 20, "fromSketch": true}
+  ],
+  "torches": [
+    {"wall": "NW", "pos": 5.8},
+    {"wall": "NW", "pos": 10.2},
+    {"wall": "NE", "pos": 3.6},
+    {"wall": "NE", "pos": 9.4},
+    {"wall": "NE", "pos": 14.2},
+    {"wall": "NW", "pos": 18.0},
+    {"wall": "NW", "pos": 20.8}
+  ],
+  "props": [
+    {"type": "coffin", "c": 0, "r": 2},
+    {"type": "coffin", "c": 0, "r": 11},
+    {"type": "coffin", "c": 1, "r": 0},
+    {"type": "coffin", "c": 12, "r": 0},
+    {"type": "crystal", "c": 0, "r": 0},
+    {"type": "crystal", "c": 0, "r": 15},
+    {"type": "crystal", "c": 15, "r": 0},
+    {"type": "crystal", "c": 15, "r": 11},
+    {"type": "crystal", "c": 5, "r": 21}
+  ],
+  "windows": [
+    {"wall": "NW", "pos": 3.5},
+    {"wall": "NW", "pos": 12.5},
+    {"wall": "NE", "pos": 2.4},
+    {"wall": "NE", "pos": 11.6},
+    {"wall": "NW", "pos": 19.4}
+  ],
+  "cliffGaps": [
+    {"wall": "SE", "from": 13, "to": 14}
+  ],
+  "subRoom": {"c0": 0, "c1": 5, "r0": 17, "r1": 21, "bridgeFrom": 2, "bridgeTo": 4},
+  "wallCrystals": [
+    {"wall": "NW", "pos": -0.4, "kind": "spire"},
+    {"wall": "NW", "pos": 0.7, "kind": "spire"},
+    {"wall": "NW", "pos": 1.7, "kind": "small"},
+    {"wall": "NW", "pos": 14.6, "kind": "cluster"},
+    {"wall": "NW", "pos": 15.6, "kind": "spire"},
+    {"wall": "NE", "pos": 0.9, "kind": "small"},
+    {"wall": "NE", "pos": 10.4, "kind": "spire"},
+    {"wall": "NE", "pos": 14.4, "kind": "cluster"},
+    {"wall": "NE", "pos": 15.5, "kind": "spire"},
+    {"wall": "SW", "pos": 6.0, "kind": "small"},
+    {"wall": "SW", "pos": 12.5, "kind": "small"},
+    {"wall": "SE", "pos": 2.5, "kind": "small"},
+    {"wall": "SE", "pos": 10.4, "kind": "cluster"},
+    {"wall": "NW", "pos": 21.8, "kind": "spire"},
+    {"wall": "SW", "pos": 0.4, "line": 22.5, "kind": "cluster"},
+    {"wall": "SW", "pos": 4.5, "line": 22.5, "kind": "small"},
+    {"wall": "SE", "pos": 19.5, "line": 6.5, "kind": "small"}
+  ],
+  "daisStairs": {"from": 5, "to": 7},
+  "boss": {"cx": 8.0, "cy": 8.0, "hp": 300, "awakenRadius": 2.6, "awakenOnStart": false},
+  "cage": {"c": 6, "r": 1, "openRadius": 1.5}
+}
