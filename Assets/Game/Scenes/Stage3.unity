@@ -5341,7 +5341,7 @@ MonoBehaviour:
   chestsActive: 0
   seed: 0
   enemyPrefabs:
-  - {fileID: 782898893853174244, guid: 254ce627df654a649ab93486fc04e2d2, type: 3}
+  - {fileID: 317538339197221703, guid: 14c17bea947267047a5a657256018b08, type: 3}
   chestPrefab: {fileID: 0}
   keyPrefab: {fileID: 0}
   enemyPlaceholder: {fileID: 21300000, guid: 086e01aa3cd279d4bbd29bb1e8bf3ba5, type: 3}

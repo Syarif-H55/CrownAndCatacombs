@@ -1,0 +1,646 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79013338118d3d8429751145d07f6a19, type: 3}
+  m_Name: DemonKingSprites
+  m_EditorClassIdentifier: Assembly-CSharp::CrownCatacombs.Enemies.EnemySpriteSet
+  anims:
+  - name: idle_down
+    fps: 4
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 3b1a793b02d43e444938ba0cf5193f3f, type: 3}
+    - {fileID: 21300000, guid: d32ca549b97a7aa41825fe787adc8991, type: 3}
+    - {fileID: 21300000, guid: 4aa6e7a30a8d09145a73f7887167b5df, type: 3}
+    - {fileID: 21300000, guid: d3b5ad62345b54944a42dc8117947fa2, type: 3}
+  - name: walk_down
+    fps: 8
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: d5e286eeb5e54f0498c4cfa61e0d0654, type: 3}
+    - {fileID: 21300000, guid: 8fab626a083399e4f83bdb33da8409cd, type: 3}
+    - {fileID: 21300000, guid: bb2a58f6357b5514199a7332948390a0, type: 3}
+    - {fileID: 21300000, guid: fc5b36c3dd2cc1448b0278d40e4ed4c8, type: 3}
+    - {fileID: 21300000, guid: 23040b3063db50b44b6e96d22f2a355a, type: 3}
+    - {fileID: 21300000, guid: 36da531506d176f4dba8c2c888d4f22e, type: 3}
+  - name: attack_down
+    fps: 1
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 64339dede96dc214b9cc478562e17843, type: 3}
+    - {fileID: 21300000, guid: 6b361c59b7f8e5b42afeb3c0040a3a75, type: 3}
+    - {fileID: 21300000, guid: 8a1459fe6d074024a9eba929c0853fc4, type: 3}
+  - name: attack_windup_down
+    fps: 5
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 24ad5ea83db34ea48a4051987cc5b2de, type: 3}
+    - {fileID: 21300000, guid: d2878e1115a796b45ba407db28736663, type: 3}
+    - {fileID: 21300000, guid: 64339dede96dc214b9cc478562e17843, type: 3}
+  - name: attack_strike_down
+    fps: 12
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 6b361c59b7f8e5b42afeb3c0040a3a75, type: 3}
+    - {fileID: 21300000, guid: 2e6189eb3819b314690ef43e5583fcb7, type: 3}
+  - name: attack_recover_down
+    fps: 6
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 488dd08d223fa01458260247ab6246bf, type: 3}
+    - {fileID: 21300000, guid: 8a1459fe6d074024a9eba929c0853fc4, type: 3}
+  - name: hurt_down
+    fps: 8
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 9183f0e124fe6694c83a182b84487ee4, type: 3}
+    - {fileID: 21300000, guid: a1a41364f250a974d81d6b7cd78c7336, type: 3}
+    - {fileID: 21300000, guid: b825ee6a1cea15b44b1aa150cedc6867, type: 3}
+  - name: dodge_down
+    fps: 14
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 2c559b1525fc99745bcddb649082a109, type: 3}
+    - {fileID: 21300000, guid: 04474d345eb6d5d408b8379490b3edd0, type: 3}
+    - {fileID: 21300000, guid: f493db3de20f3ab438d03325cba7c3d8, type: 3}
+    - {fileID: 21300000, guid: c2c21a55c95c7e049835a91c012473a1, type: 3}
+    - {fileID: 21300000, guid: 7c39a26c696a96740b3ad4bbc4e6c163, type: 3}
+  - name: death_down
+    fps: 8
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 3149c07889b43b244a4776e5298d78ed, type: 3}
+    - {fileID: 21300000, guid: 55979f2cfb442014a8aeccc7b48e559b, type: 3}
+    - {fileID: 21300000, guid: 7f6d7b7b902eb0640b4678d8d4fe0c28, type: 3}
+    - {fileID: 21300000, guid: b4acd5b84d6a99b49b67bbc579223f96, type: 3}
+    - {fileID: 21300000, guid: 866b619eb274d054da53a795a367c469, type: 3}
+    - {fileID: 21300000, guid: d788c6dbdbb1b02429c9394820261077, type: 3}
+    - {fileID: 21300000, guid: d4e8280fb3218a14fb4a47f787182eb9, type: 3}
+    - {fileID: 21300000, guid: 8d2c6c4adc3eb6b4681619e2c435a7a0, type: 3}
+    - {fileID: 21300000, guid: a1fa0285ca4cecd4ba1860156fe24258, type: 3}
+  - name: idle_down_left
+    fps: 4
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 35e9074927c4426499e9cb94a0da913a, type: 3}
+    - {fileID: 21300000, guid: 148590b852ec34f45a80ade2fc049a10, type: 3}
+    - {fileID: 21300000, guid: 11645166a8bcd3c44b24bf2cfd7c28f2, type: 3}
+    - {fileID: 21300000, guid: da920e142c8881540b5bbe419849b010, type: 3}
+  - name: walk_down_left
+    fps: 8
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 9083dfe9c9d2d9946bb2855249c98f6e, type: 3}
+    - {fileID: 21300000, guid: eee84639da6fbd54f8ab2a430ecc7ea2, type: 3}
+    - {fileID: 21300000, guid: 92e884e27ea157b46a8f1797fb18196c, type: 3}
+    - {fileID: 21300000, guid: 79cab5beb92e2814586fd909523823c6, type: 3}
+    - {fileID: 21300000, guid: 525805f34b540bb4ea24d2f8bf55540e, type: 3}
+    - {fileID: 21300000, guid: 478ef9df6d95fa74a953c4ce5f5f5c47, type: 3}
+  - name: attack_down_left
+    fps: 1
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 91bfc1474dac43f48ac4906eb81a71e7, type: 3}
+    - {fileID: 21300000, guid: 227efe391788df443942973bb268b296, type: 3}
+    - {fileID: 21300000, guid: e36c135ba7acfc34288bedd490dbe404, type: 3}
+  - name: attack_windup_down_left
+    fps: 5
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 92cd457ee7a058340abff3fd0b565f34, type: 3}
+    - {fileID: 21300000, guid: a216f2a82c1a0634bb0d152bb63b0277, type: 3}
+    - {fileID: 21300000, guid: 91bfc1474dac43f48ac4906eb81a71e7, type: 3}
+  - name: attack_strike_down_left
+    fps: 12
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 227efe391788df443942973bb268b296, type: 3}
+    - {fileID: 21300000, guid: b4ee61a58b5a033458d446d415d2171a, type: 3}
+  - name: attack_recover_down_left
+    fps: 6
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: c721be134d971ea4b9e6f01feb1f233f, type: 3}
+    - {fileID: 21300000, guid: e36c135ba7acfc34288bedd490dbe404, type: 3}
+  - name: hurt_down_left
+    fps: 8
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 1402d6bcd9a170c44af950b7c7edef43, type: 3}
+    - {fileID: 21300000, guid: 558a03d8cd7b8574384e619401a3b89f, type: 3}
+    - {fileID: 21300000, guid: 832dae07009a5804f96bee1900fea953, type: 3}
+  - name: dodge_down_left
+    fps: 14
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 1eb9de1f0386fd043b1faaa21b80b253, type: 3}
+    - {fileID: 21300000, guid: c02374fbe3d290e498ab30f39622d08d, type: 3}
+    - {fileID: 21300000, guid: cea8c7d2d0fe84149be95f79be113e7a, type: 3}
+    - {fileID: 21300000, guid: 5c6f3da0c257d0d44834be1e3734ce0c, type: 3}
+    - {fileID: 21300000, guid: 7b6c34464c0a0fa4884d1f663bcaa4b8, type: 3}
+  - name: death_down_left
+    fps: 8
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 6a475a7f650414248bb2bdd489974b59, type: 3}
+    - {fileID: 21300000, guid: 76a1adc370352bb42a7c57e31d5be639, type: 3}
+    - {fileID: 21300000, guid: 7b8f3518793d9eb46aed2d99cb0d57d3, type: 3}
+    - {fileID: 21300000, guid: 1e8c0ffc145fc0e489fa7b502f826d6a, type: 3}
+    - {fileID: 21300000, guid: ca08af57c77045041ac45f140865a5be, type: 3}
+    - {fileID: 21300000, guid: 7025c84bfb2ed8242a913d32f2380660, type: 3}
+    - {fileID: 21300000, guid: a5a6ce64408ef4943b0a5c48ce3a8e4a, type: 3}
+    - {fileID: 21300000, guid: e2da81b30f03fad45bc09ced6a639cc3, type: 3}
+    - {fileID: 21300000, guid: 78f6eade39ac348479fcc0de899721af, type: 3}
+  - name: idle_left
+    fps: 4
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 1b25858cf7f8cbd4c8d6f6e90ee26846, type: 3}
+    - {fileID: 21300000, guid: 4b0b40b2d03fe1b4bb57258975694914, type: 3}
+    - {fileID: 21300000, guid: 51d5e7fb24576a84b8d17e137ea08623, type: 3}
+    - {fileID: 21300000, guid: e14cd81f59839e045a5ff5ba1e088051, type: 3}
+  - name: walk_left
+    fps: 8
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: f839cb4a6cc8029479e0ec8e1974cb5e, type: 3}
+    - {fileID: 21300000, guid: 41932574ee9430c41b16ba52d1cdc9c0, type: 3}
+    - {fileID: 21300000, guid: 4bc0d90672deb1641ab3295cf20302c1, type: 3}
+    - {fileID: 21300000, guid: f88317be907b81a4eabe339872297bda, type: 3}
+    - {fileID: 21300000, guid: 1aa4603075602404b9eb85b4a5a7a2ac, type: 3}
+    - {fileID: 21300000, guid: c4c0bff267e895f438988bb3290ed070, type: 3}
+  - name: attack_left
+    fps: 1
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 47448e09fce44e54e998d7e237a39e3f, type: 3}
+    - {fileID: 21300000, guid: 353b127a22b35754da90e545d146e70b, type: 3}
+    - {fileID: 21300000, guid: 48de0075a5932be4993a95efe671395f, type: 3}
+  - name: attack_windup_left
+    fps: 5
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 9af4087ea0756774fbc7ddf6b37e37e8, type: 3}
+    - {fileID: 21300000, guid: 84f557fe2c5b99940bd1a68944c80d89, type: 3}
+    - {fileID: 21300000, guid: 47448e09fce44e54e998d7e237a39e3f, type: 3}
+  - name: attack_strike_left
+    fps: 12
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 353b127a22b35754da90e545d146e70b, type: 3}
+    - {fileID: 21300000, guid: 34d3c2761e3c74246adda00532913185, type: 3}
+  - name: attack_recover_left
+    fps: 6
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 436e838fe3baca646823542fa272b273, type: 3}
+    - {fileID: 21300000, guid: 48de0075a5932be4993a95efe671395f, type: 3}
+  - name: hurt_left
+    fps: 8
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 12b38050f8da3b0449f67782ad08b8ba, type: 3}
+    - {fileID: 21300000, guid: 6b03e67bc4cf92449a6feaa6984669fe, type: 3}
+    - {fileID: 21300000, guid: bca9ee54f4f92ba44828938de35e4807, type: 3}
+  - name: dodge_left
+    fps: 14
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: cc1e103a93beb1c49862a939ad2f1cff, type: 3}
+    - {fileID: 21300000, guid: 071be8c5eec1dd9468618e85657127d6, type: 3}
+    - {fileID: 21300000, guid: dde0d86d9de9fa748a6a5152ed89baf8, type: 3}
+    - {fileID: 21300000, guid: 9814c1641c47f28479c14d831eb6a20c, type: 3}
+    - {fileID: 21300000, guid: 468eb8f999f530641a7834a08f93f9c1, type: 3}
+  - name: death_left
+    fps: 8
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 9c74ec07979b9de4daf2a8fe95d3715d, type: 3}
+    - {fileID: 21300000, guid: 17768c5844f7932419f51d890876b68f, type: 3}
+    - {fileID: 21300000, guid: 1d1d1e4168f46ce4094dad22f34fde0e, type: 3}
+    - {fileID: 21300000, guid: a1acc14be007e4f4aab1159fef42c042, type: 3}
+    - {fileID: 21300000, guid: 0895b09370b740042890925be4b31b3e, type: 3}
+    - {fileID: 21300000, guid: d3076c673133afc4b87d9d6eda827db7, type: 3}
+    - {fileID: 21300000, guid: 30496d41995bc6148b10e53a6c28ca4b, type: 3}
+    - {fileID: 21300000, guid: a70ce76af257c254483086e4e6a8ca8e, type: 3}
+    - {fileID: 21300000, guid: 7b70c29d4dab4164fba0ec7a200fc752, type: 3}
+  - name: idle_up_left
+    fps: 4
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: daca8675a627721479bfe17ac223c3b1, type: 3}
+    - {fileID: 21300000, guid: 8f7d407ae54b4174e9c0e6f3746789cc, type: 3}
+    - {fileID: 21300000, guid: b8a46e15ee4410c479003169541eed63, type: 3}
+    - {fileID: 21300000, guid: 408a74cd483fcf347ade8d41dc8f536a, type: 3}
+  - name: walk_up_left
+    fps: 8
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: edaec4770233bea428dd15776b376e67, type: 3}
+    - {fileID: 21300000, guid: 3f559e66ef0911641999bd07648d643e, type: 3}
+    - {fileID: 21300000, guid: c66772e957e6a9c459a9c59553f3cff4, type: 3}
+    - {fileID: 21300000, guid: d44df2e7aca6b0a489835d5944dab8f7, type: 3}
+    - {fileID: 21300000, guid: 90c3ff85a78266c449d4cfbd40ff36cf, type: 3}
+    - {fileID: 21300000, guid: 5747d50158167bf42ac17fabb6ea6988, type: 3}
+  - name: attack_up_left
+    fps: 1
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 0e634d434a3f94a4caad815dd2d5f273, type: 3}
+    - {fileID: 21300000, guid: 71996c7798676c04685db7e47ccfe426, type: 3}
+    - {fileID: 21300000, guid: 9f52cfe3da539ce459e2bafa4709774e, type: 3}
+  - name: attack_windup_up_left
+    fps: 5
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 37f8cc7fbbd952c42a2607d01b76e11b, type: 3}
+    - {fileID: 21300000, guid: 22d9cb1e02dc5de4baade16c594dafe0, type: 3}
+    - {fileID: 21300000, guid: 0e634d434a3f94a4caad815dd2d5f273, type: 3}
+  - name: attack_strike_up_left
+    fps: 12
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 71996c7798676c04685db7e47ccfe426, type: 3}
+    - {fileID: 21300000, guid: 1092738eb70fa2847bd072a74ded4c56, type: 3}
+  - name: attack_recover_up_left
+    fps: 6
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 010c6a9cb9b53a347b5182dad5924064, type: 3}
+    - {fileID: 21300000, guid: 9f52cfe3da539ce459e2bafa4709774e, type: 3}
+  - name: hurt_up_left
+    fps: 8
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 5fc83744cffbc554a9d7747ebe112177, type: 3}
+    - {fileID: 21300000, guid: ae9cc6d2005759a40b2d2f1004fadf86, type: 3}
+    - {fileID: 21300000, guid: a6a4ba1cf28663e4ca4b1b5fb7b8e049, type: 3}
+  - name: dodge_up_left
+    fps: 14
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 3152227d1bd2f074784f00cd17072233, type: 3}
+    - {fileID: 21300000, guid: 430f5a26139279c48b6ba8f0e1146f6d, type: 3}
+    - {fileID: 21300000, guid: c321aa35a2ebeac409f3d58dce88c273, type: 3}
+    - {fileID: 21300000, guid: 1d2512a64202581498b878754665913b, type: 3}
+    - {fileID: 21300000, guid: 91f9dab0563bd6d40a014216dcc656a3, type: 3}
+  - name: death_up_left
+    fps: 8
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 99031e7a630171b4a829a246c1bba9a4, type: 3}
+    - {fileID: 21300000, guid: 8083dff6c8247a249a5e28552f83d087, type: 3}
+    - {fileID: 21300000, guid: 03ed038ff040b5f459d692f53a551399, type: 3}
+    - {fileID: 21300000, guid: 2231cd1287108c14bb40754e0cc89245, type: 3}
+    - {fileID: 21300000, guid: d22881f43c56a77449b70b1fac38b039, type: 3}
+    - {fileID: 21300000, guid: b8be70184cf0c7c4db56b123e333a09d, type: 3}
+    - {fileID: 21300000, guid: 33142a5cd30c4a840a7a47658788a240, type: 3}
+    - {fileID: 21300000, guid: 154dff9760e5a9f41af806013efae943, type: 3}
+    - {fileID: 21300000, guid: 81384f7164392944995125376444671b, type: 3}
+  - name: idle_up
+    fps: 4
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 06a5c380014fff849ad85cd60469a8d7, type: 3}
+    - {fileID: 21300000, guid: 22ee6a7ff0b081b42b99fbf8afc38aa5, type: 3}
+    - {fileID: 21300000, guid: 35fa48e5e5d0c294b98e7c2a8ccbd16c, type: 3}
+    - {fileID: 21300000, guid: f9b9f0099d396284fae74086c4e7e989, type: 3}
+  - name: walk_up
+    fps: 8
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 7df4ca0ea5bf78540ad754ab956fd267, type: 3}
+    - {fileID: 21300000, guid: b2fca607b3c388149a98edd3a48b7524, type: 3}
+    - {fileID: 21300000, guid: 45903da4c37678d40a67b3f3fd4759be, type: 3}
+    - {fileID: 21300000, guid: 1ee569a721c628a4fb426d6393a682f9, type: 3}
+    - {fileID: 21300000, guid: 0435187e1ec7b61478104a93b154f466, type: 3}
+    - {fileID: 21300000, guid: 923ff8cb0d5ab454eb87f0b51ab54096, type: 3}
+  - name: attack_up
+    fps: 1
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: cae9512b1a0a7c14eb86d68864689bb1, type: 3}
+    - {fileID: 21300000, guid: b3b30efb70524f44da72ca07d41e0820, type: 3}
+    - {fileID: 21300000, guid: eb2d2bad5f569424eac90fc27183f5ac, type: 3}
+  - name: attack_windup_up
+    fps: 5
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: d23b311704f20ef4789d93e3f9c1001f, type: 3}
+    - {fileID: 21300000, guid: d59433cbdb366a8428768261e20f6410, type: 3}
+    - {fileID: 21300000, guid: cae9512b1a0a7c14eb86d68864689bb1, type: 3}
+  - name: attack_strike_up
+    fps: 12
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: b3b30efb70524f44da72ca07d41e0820, type: 3}
+    - {fileID: 21300000, guid: 6f8b7176084d6114bbe9e083339367d0, type: 3}
+  - name: attack_recover_up
+    fps: 6
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 7d32142c3c6b1ec4c8af7acc04e66f71, type: 3}
+    - {fileID: 21300000, guid: eb2d2bad5f569424eac90fc27183f5ac, type: 3}
+  - name: hurt_up
+    fps: 8
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 431228ae467f731469a6f729693f8497, type: 3}
+    - {fileID: 21300000, guid: d1db55d32c336ea47bdf342a294992d9, type: 3}
+    - {fileID: 21300000, guid: df4d985a87cca8145a1966e009561903, type: 3}
+  - name: dodge_up
+    fps: 14
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 1c87df6710a5ed948b9bd98e6e643d91, type: 3}
+    - {fileID: 21300000, guid: 8a5e217bd0971544d817b4bfb3e9bb4c, type: 3}
+    - {fileID: 21300000, guid: 124a90b965214a248be86053cd0a8ad1, type: 3}
+    - {fileID: 21300000, guid: 18c0424edd8d73149a095ebcab9270cf, type: 3}
+    - {fileID: 21300000, guid: 0141fe75f36b4934196903958d157514, type: 3}
+  - name: death_up
+    fps: 8
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: bd4b447ee321eda46aec5d608b29f382, type: 3}
+    - {fileID: 21300000, guid: 723b38879f2d19543983fb973824e439, type: 3}
+    - {fileID: 21300000, guid: 55f96f9476fb4d8449e551c79e93f7c2, type: 3}
+    - {fileID: 21300000, guid: cdcf18689770622419cc4bd5e632a6ce, type: 3}
+    - {fileID: 21300000, guid: 7ad48c77355cc8e47a39cada0da373f2, type: 3}
+    - {fileID: 21300000, guid: d34826f519693f944b3e3eb63239e379, type: 3}
+    - {fileID: 21300000, guid: 145df7e827267fa4d96ac7079888c368, type: 3}
+    - {fileID: 21300000, guid: 4493bf1c1cdd371498a77a5985be8ab0, type: 3}
+    - {fileID: 21300000, guid: 10ca5903f2b89a0419c6b4bdb1b249f6, type: 3}
+  - name: idle_up_right
+    fps: 4
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 331ba75aae956b04388dd79a4e6aa095, type: 3}
+    - {fileID: 21300000, guid: d1edf24c04e830a4884b33b13d05870d, type: 3}
+    - {fileID: 21300000, guid: 4bef6dd708a79e046a576a078213bf07, type: 3}
+    - {fileID: 21300000, guid: d1cfec07fe5c4644fbdbecca3334baf4, type: 3}
+  - name: walk_up_right
+    fps: 8
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 7ec5da898d1927b478dd437fb90e29d7, type: 3}
+    - {fileID: 21300000, guid: 0d29153fd9bf1684bb6f7bf52616efa8, type: 3}
+    - {fileID: 21300000, guid: 3caea7e50cad12c4284477614df95bdf, type: 3}
+    - {fileID: 21300000, guid: 93d6a380be9b8954c9baaa7aaf4b822b, type: 3}
+    - {fileID: 21300000, guid: 18b01ba2d19650947915db5f1e1ec590, type: 3}
+    - {fileID: 21300000, guid: 9365d630f410dd7409c8fb2fe6b045f4, type: 3}
+  - name: attack_up_right
+    fps: 1
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 5eb3d32408db3534b9a6c297eaad107f, type: 3}
+    - {fileID: 21300000, guid: 06bf1a65d3945564590d8e9f735e7845, type: 3}
+    - {fileID: 21300000, guid: ea4c0fe6f7eb64b44aec4bbd7d849f4b, type: 3}
+  - name: attack_windup_up_right
+    fps: 5
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 4418d7a65c5abd04084a87f54b67fafa, type: 3}
+    - {fileID: 21300000, guid: 861130a60e792c646ba901301155d104, type: 3}
+    - {fileID: 21300000, guid: 5eb3d32408db3534b9a6c297eaad107f, type: 3}
+  - name: attack_strike_up_right
+    fps: 12
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 06bf1a65d3945564590d8e9f735e7845, type: 3}
+    - {fileID: 21300000, guid: 6a3cee54ce5b67344ab22937a4cfa0fd, type: 3}
+  - name: attack_recover_up_right
+    fps: 6
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 8d62455f5ef6d064982593dfb720eb75, type: 3}
+    - {fileID: 21300000, guid: ea4c0fe6f7eb64b44aec4bbd7d849f4b, type: 3}
+  - name: hurt_up_right
+    fps: 8
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 5af455fb6ba4d204d9520af00170f51e, type: 3}
+    - {fileID: 21300000, guid: 36666aa5dbad6ed4fa57a38d0318a041, type: 3}
+    - {fileID: 21300000, guid: 76c3c5ac48ded584f9376b7d599fa0ab, type: 3}
+  - name: dodge_up_right
+    fps: 14
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: f89120368ce0c5049a1bbc53905e18af, type: 3}
+    - {fileID: 21300000, guid: e42191dd186e4874993b2a8fd70b3667, type: 3}
+    - {fileID: 21300000, guid: 2b3adc5c423651a4d963edc1c7185758, type: 3}
+    - {fileID: 21300000, guid: c12fbd483644ded4aabff535362ae746, type: 3}
+    - {fileID: 21300000, guid: 7253fb1287996b6478a9b37f650f3e67, type: 3}
+  - name: death_up_right
+    fps: 8
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 1a6192efe6ff9bb409475e1b27b5fca2, type: 3}
+    - {fileID: 21300000, guid: d4121d948506949448f2f18395150feb, type: 3}
+    - {fileID: 21300000, guid: 373d9090ebbc74340a2e2a50f19d949d, type: 3}
+    - {fileID: 21300000, guid: 92d2278acdcdd3647ab6907a55c18970, type: 3}
+    - {fileID: 21300000, guid: 202f5ffcb6e3f534e8ad0017e1d8a728, type: 3}
+    - {fileID: 21300000, guid: 1a64e9499eed22749b0e51a79d476cac, type: 3}
+    - {fileID: 21300000, guid: cd14143ee8eab634c9475454f07f73f0, type: 3}
+    - {fileID: 21300000, guid: 953dac5f2442ed446833674951a8658d, type: 3}
+    - {fileID: 21300000, guid: c5b8b26ee58c9694cb90f40ab006f8f6, type: 3}
+  - name: idle_right
+    fps: 4
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: b64e95e80b3f03b408a4bb9e0ab409bf, type: 3}
+    - {fileID: 21300000, guid: 7752355f912c3fa41bd3904bce8ad1e7, type: 3}
+    - {fileID: 21300000, guid: 5c0617db8c0429444a65b52f1a56395a, type: 3}
+    - {fileID: 21300000, guid: ae66fffcd18ca844989eb3a9da303768, type: 3}
+  - name: walk_right
+    fps: 8
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: bd31b9d3c434a324fa10f1e190411e44, type: 3}
+    - {fileID: 21300000, guid: 96fe799e9dc23a646a2d5ecdda73456a, type: 3}
+    - {fileID: 21300000, guid: ab5fb0bd8ccb1264ebc2302ebd417c8c, type: 3}
+    - {fileID: 21300000, guid: f37940fd0ba78a14a896d0d56a1464f9, type: 3}
+    - {fileID: 21300000, guid: 261e9331fac6e894fb191062fb008dca, type: 3}
+    - {fileID: 21300000, guid: a4a1b54abe245e24c88e0dc56249eb58, type: 3}
+  - name: attack_right
+    fps: 1
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 1eb9c0335a912764b9adf23d4b47dba8, type: 3}
+    - {fileID: 21300000, guid: 119e275fc71fa3a419dfd7a39b0e2b6f, type: 3}
+    - {fileID: 21300000, guid: a03ffc301fee8a147bbdf0b03a190b6d, type: 3}
+  - name: attack_windup_right
+    fps: 5
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 5476102c7f409c94799b6812d7fd8a0d, type: 3}
+    - {fileID: 21300000, guid: 8a279109e1b7fc946b2c81ff2ee62bdb, type: 3}
+    - {fileID: 21300000, guid: 1eb9c0335a912764b9adf23d4b47dba8, type: 3}
+  - name: attack_strike_right
+    fps: 12
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 119e275fc71fa3a419dfd7a39b0e2b6f, type: 3}
+    - {fileID: 21300000, guid: d1171e58e570573419c4a6d2bd8a280a, type: 3}
+  - name: attack_recover_right
+    fps: 6
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 8d6f17e298876d84a913aabc2d3ae371, type: 3}
+    - {fileID: 21300000, guid: a03ffc301fee8a147bbdf0b03a190b6d, type: 3}
+  - name: hurt_right
+    fps: 8
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 66a39a747a74f5e479ad4c99b6845216, type: 3}
+    - {fileID: 21300000, guid: a605275eb0ed1b44fa7837a6d4c1d8eb, type: 3}
+    - {fileID: 21300000, guid: 1bbb1f3613e0538418399749cb54e93f, type: 3}
+  - name: dodge_right
+    fps: 14
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: fb8c77423cc9b224fa31d1b18ee58b83, type: 3}
+    - {fileID: 21300000, guid: 4e8d71dfcec93f149b0d285e053de0e9, type: 3}
+    - {fileID: 21300000, guid: 7bd495ba8106be341a464234aaee0843, type: 3}
+    - {fileID: 21300000, guid: 4126bf74b4e299f43acd13a303a26973, type: 3}
+    - {fileID: 21300000, guid: 205c24df61b19444495753026dab5460, type: 3}
+  - name: death_right
+    fps: 8
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: d1d26ea9294aaa84f80d392264c18256, type: 3}
+    - {fileID: 21300000, guid: d9e7bf31613f6de4bb6649d7cc162854, type: 3}
+    - {fileID: 21300000, guid: a2a31220a2ebbb54aa8dc286a192608b, type: 3}
+    - {fileID: 21300000, guid: 63304e8effc44d948a09f3a1fdd72522, type: 3}
+    - {fileID: 21300000, guid: 56a1a77910ab4f841b815749290b240b, type: 3}
+    - {fileID: 21300000, guid: ee8337a2ed8f3c549a629007ec14c1e8, type: 3}
+    - {fileID: 21300000, guid: 5d3e51bcd0409304993e64cb5da6d81b, type: 3}
+    - {fileID: 21300000, guid: 049ac92f441073e4a8880015f84147a7, type: 3}
+    - {fileID: 21300000, guid: aee8f6d11dc26344ca4cf0e0084bbafd, type: 3}
+  - name: idle_down_right
+    fps: 4
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 137f39dd4ff5091439ecfbb4e3d29dd2, type: 3}
+    - {fileID: 21300000, guid: 63eb90f900cee584b912318562fa5eff, type: 3}
+    - {fileID: 21300000, guid: 2fc46348df9d60e458813ab05fea0b2f, type: 3}
+    - {fileID: 21300000, guid: 60f9effc303a61b4cbdfde9a8728c73d, type: 3}
+  - name: walk_down_right
+    fps: 8
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: fdb64a17deea08546a7da1b71493c592, type: 3}
+    - {fileID: 21300000, guid: 4eb16d0e433c9f34e97fcfd668dff8bc, type: 3}
+    - {fileID: 21300000, guid: 8e011d0ab9f3e7840a3be726bfb21c28, type: 3}
+    - {fileID: 21300000, guid: 48cf57d5d7b2bc14996595731165af17, type: 3}
+    - {fileID: 21300000, guid: 9afd13e10b0c7ae46b46e6f82e759eca, type: 3}
+    - {fileID: 21300000, guid: f842e6d7280eb6f4fa5c8412946fa2e3, type: 3}
+  - name: attack_down_right
+    fps: 1
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 218ba7408b6913b4087bcc7dba8cf13d, type: 3}
+    - {fileID: 21300000, guid: 06de418e098ebeb4e8667293addb35e1, type: 3}
+    - {fileID: 21300000, guid: bb553ab47fac6494ab58613c21394389, type: 3}
+  - name: attack_windup_down_right
+    fps: 5
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 6e6ab21633df832458c1e80795b60c06, type: 3}
+    - {fileID: 21300000, guid: 67ff6a594d4da3240b6519921bc189e8, type: 3}
+    - {fileID: 21300000, guid: 218ba7408b6913b4087bcc7dba8cf13d, type: 3}
+  - name: attack_strike_down_right
+    fps: 12
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 06de418e098ebeb4e8667293addb35e1, type: 3}
+    - {fileID: 21300000, guid: a93c2bb615cbcd241b7892d123ccd6a4, type: 3}
+  - name: attack_recover_down_right
+    fps: 6
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 375bf2fbea8ba3d4f95761af053ac75d, type: 3}
+    - {fileID: 21300000, guid: bb553ab47fac6494ab58613c21394389, type: 3}
+  - name: hurt_down_right
+    fps: 8
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 45c1a70430d9020438408dd5b114d325, type: 3}
+    - {fileID: 21300000, guid: b8642ab7cb1e53e4aa2df7e8a2c45b3a, type: 3}
+    - {fileID: 21300000, guid: e3f4f59746495f449a77572d7425f663, type: 3}
+  - name: dodge_down_right
+    fps: 14
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: adc4b21e064739c4b86de5dfdc139ecd, type: 3}
+    - {fileID: 21300000, guid: 668259629bc7bfe4dba27a4cf49b9b87, type: 3}
+    - {fileID: 21300000, guid: 0e569becc0c45ed489dfc980f2c62db5, type: 3}
+    - {fileID: 21300000, guid: 2e3528befe2f6644399d3f30c04ee1ba, type: 3}
+    - {fileID: 21300000, guid: 2fda79f6021ba8442b9f74a428f47b93, type: 3}
+  - name: death_down_right
+    fps: 8
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 87881743a6b52234c9ac0884e6af0b51, type: 3}
+    - {fileID: 21300000, guid: 3f7593e366257e745bd4cf156b39a37f, type: 3}
+    - {fileID: 21300000, guid: f633f619f85365d4bba87f29d19679e4, type: 3}
+    - {fileID: 21300000, guid: 027814fcc0db4bd4186455fcf7865e76, type: 3}
+    - {fileID: 21300000, guid: f773552a027caa044b9950dd8208320e, type: 3}
+    - {fileID: 21300000, guid: 9eac2cf935671b846beee985d947569a, type: 3}
+    - {fileID: 21300000, guid: 73c57cb4eda58c1428dfb6bd6ef5f11f, type: 3}
+    - {fileID: 21300000, guid: 9d3b340c39e8b4e4a8c799d14e9d7b4b, type: 3}
+    - {fileID: 21300000, guid: 631d31c0110027d4bb49f8fb33e22fc0, type: 3}
+  - name: idle
+    fps: 4
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 3b1a793b02d43e444938ba0cf5193f3f, type: 3}
+    - {fileID: 21300000, guid: d32ca549b97a7aa41825fe787adc8991, type: 3}
+    - {fileID: 21300000, guid: 4aa6e7a30a8d09145a73f7887167b5df, type: 3}
+    - {fileID: 21300000, guid: d3b5ad62345b54944a42dc8117947fa2, type: 3}
+  - name: walk
+    fps: 8
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: d5e286eeb5e54f0498c4cfa61e0d0654, type: 3}
+    - {fileID: 21300000, guid: 8fab626a083399e4f83bdb33da8409cd, type: 3}
+    - {fileID: 21300000, guid: bb2a58f6357b5514199a7332948390a0, type: 3}
+    - {fileID: 21300000, guid: fc5b36c3dd2cc1448b0278d40e4ed4c8, type: 3}
+    - {fileID: 21300000, guid: 23040b3063db50b44b6e96d22f2a355a, type: 3}
+    - {fileID: 21300000, guid: 36da531506d176f4dba8c2c888d4f22e, type: 3}
+  - name: hurt
+    fps: 8
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 9183f0e124fe6694c83a182b84487ee4, type: 3}
+    - {fileID: 21300000, guid: a1a41364f250a974d81d6b7cd78c7336, type: 3}
+    - {fileID: 21300000, guid: b825ee6a1cea15b44b1aa150cedc6867, type: 3}
+  - name: dodge
+    fps: 14
+    loop: 1
+    frames:
+    - {fileID: 21300000, guid: 2c559b1525fc99745bcddb649082a109, type: 3}
+    - {fileID: 21300000, guid: 04474d345eb6d5d408b8379490b3edd0, type: 3}
+    - {fileID: 21300000, guid: f493db3de20f3ab438d03325cba7c3d8, type: 3}
+    - {fileID: 21300000, guid: c2c21a55c95c7e049835a91c012473a1, type: 3}
+    - {fileID: 21300000, guid: 7c39a26c696a96740b3ad4bbc4e6c163, type: 3}
+  - name: death
+    fps: 8
+    loop: 0
+    frames:
+    - {fileID: 21300000, guid: 3149c07889b43b244a4776e5298d78ed, type: 3}
+    - {fileID: 21300000, guid: 55979f2cfb442014a8aeccc7b48e559b, type: 3}
+    - {fileID: 21300000, guid: 7f6d7b7b902eb0640b4678d8d4fe0c28, type: 3}
+    - {fileID: 21300000, guid: b4acd5b84d6a99b49b67bbc579223f96, type: 3}
+    - {fileID: 21300000, guid: 866b619eb274d054da53a795a367c469, type: 3}
+    - {fileID: 21300000, guid: d788c6dbdbb1b02429c9394820261077, type: 3}
+    - {fileID: 21300000, guid: d4e8280fb3218a14fb4a47f787182eb9, type: 3}
+    - {fileID: 21300000, guid: 8d2c6c4adc3eb6b4681619e2c435a7a0, type: 3}
+    - {fileID: 21300000, guid: a1fa0285ca4cecd4ba1860156fe24258, type: 3}

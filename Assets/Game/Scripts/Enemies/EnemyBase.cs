@@ -36,6 +36,11 @@ namespace CrownCatacombs.Enemies
         protected Vector2 desiredVelocity;
 
         string anim; int frame; float frameTimer; bool frameLocked;
+
+        // Musuh dengan gambar 8 arah (Raja Iblis): nama animasi diberi akhiran arah, misalnya "walk" -> "walk_down_left".
+        // Kosong = gambar satu arah (menghadap kanan) yang dibalik untuk kiri.
+        protected string directionSuffix;
+        protected bool useFlipX = true;
         float hitFlashUntil;
         static readonly Color WarnColor = new Color(1f, 0.45f, 0.45f);
 
@@ -83,7 +88,7 @@ namespace CrownCatacombs.Enemies
                     if (Time.time < hitFlashUntil) body.color = new Color(1f, 0.55f, 0.55f);
                     else body.color = state == State.Windup && Mathf.Repeat(stateTime * 12f, 1f) < 0.6f ? WarnColor : statusTint;
                 }
-                if (body != null && player != null && state != State.Attack && state != State.Dead)
+                if (useFlipX && body != null && player != null && state != State.Attack && state != State.Dead)
                 {
                     float dx = player.position.x - transform.position.x;
                     if (Mathf.Abs(dx) > 0.05f) body.flipX = dx < 0f;
@@ -157,7 +162,7 @@ namespace CrownCatacombs.Enemies
         {
             if (name == "attack" && sprites != null && index >= 0 && index < AttackPhases.Length)
             {
-                var phase = sprites.Get(AttackPhases[index]);
+                var phase = GetAnim(AttackPhases[index]);
                 if (phase != null && phase.frames != null && phase.frames.Length > 0) { PlayAnim(AttackPhases[index]); return; }
             }
             anim = name; frame = index; frameLocked = true;
@@ -167,7 +172,7 @@ namespace CrownCatacombs.Enemies
         void Animate()
         {
             if (frameLocked || sprites == null) return;
-            var a = sprites.Get(anim);
+            var a = GetAnim(anim);
             if (a == null || a.frames == null || a.frames.Length == 0) return;
             frameTimer += Time.deltaTime;
             float step = 1f / Mathf.Max(1f, a.fps);
@@ -183,9 +188,28 @@ namespace CrownCatacombs.Enemies
         void ApplyFrame()
         {
             if (sprites == null || body == null) return;
-            var a = sprites.Get(anim);
+            var a = GetAnim(anim);
             if (a == null || a.frames == null || a.frames.Length == 0) return;
             body.sprite = a.frames[Mathf.Clamp(frame, 0, a.frames.Length - 1)];
+        }
+
+        protected EnemySpriteSet.Anim GetAnim(string name)
+        {
+            if (sprites == null || name == null) return null;
+            if (!string.IsNullOrEmpty(directionSuffix))
+            {
+                var d = sprites.Get(name + directionSuffix);
+                if (d != null) return d;
+            }
+            return sprites.Get(name);
+        }
+
+        // Ganti arah tanpa mengulang animasi dari awal.
+        protected void SetDirection(string suffix)
+        {
+            if (directionSuffix == suffix) return;
+            directionSuffix = suffix;
+            ApplyFrame();
         }
 
         // ---------- Mati ----------

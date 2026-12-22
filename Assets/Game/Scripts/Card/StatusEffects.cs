@@ -35,7 +35,7 @@ namespace CrownCatacombs.Cards
         {
             if (target == null) return null;
             var d = target.GetComponent<Damageable>();
-            if (d == null || d.IsDead) return null;
+            if (d == null || d.IsDead || d.invulnerable) return null;
             var s = target.GetComponent<StatusEffects>();
             if (s == null) s = target.AddComponent<StatusEffects>();
             return s;

@@ -14,6 +14,8 @@ namespace CrownCatacombs.Combat
         public float destroyDelay = 0.25f;
         [Tooltip("Ketahanan terhadap dorongan (0 = terdorong penuh, 1 = tidak bergeser).")]
         [Range(0f, 1f)] public float knockbackResist = 0f;
+        [Tooltip("Pengali lama pingsan dari Parry (boss: kurang dari 1).")]
+        [Min(0f)] public float stunMultiplier = 1f;
         public bool showDamageNumbers = true;
 
         public int CurrentHp { get; private set; }
@@ -27,6 +29,8 @@ namespace CrownCatacombs.Combat
 
         // Diatur oleh StatusEffects (misalnya Terkutuk = 1.3).
         [NonSerialized] public float damageTakenMultiplier = 1f;
+        // Tidak bisa dilukai (misalnya boss yang belum bangkit).
+        [NonSerialized] public bool invulnerable;
 
         Rigidbody2D rb;
 
@@ -44,7 +48,7 @@ namespace CrownCatacombs.Combat
         // Damage dengan warna angka sendiri, misalnya damage Terbakar (oranye, lebih kecil, tanpa kilat merah).
         public void TakeDamageStyled(int amount, Color popupColor, float popupSize, bool flash)
         {
-            if (IsDead || amount <= 0) return;
+            if (IsDead || amount <= 0 || invulnerable) return;
             amount = Mathf.Max(1, Mathf.RoundToInt(amount * damageTakenMultiplier));
             CurrentHp = Mathf.Max(0, CurrentHp - amount);
             if (showDamageNumbers) CombatFx.Popup(transform.position, amount.ToString(), popupColor, popupSize);
@@ -55,8 +59,8 @@ namespace CrownCatacombs.Combat
 
         public void Stun(float seconds)
         {
-            if (IsDead) return;
-            StunnedUntil = Mathf.Max(StunnedUntil, Time.time + seconds);
+            if (IsDead || invulnerable || stunMultiplier <= 0f) return;
+            StunnedUntil = Mathf.Max(StunnedUntil, Time.time + seconds * stunMultiplier);
             CombatFx.Popup(transform.position + Vector3.up * 0.25f, "STUN", CombatFx.ParryColor, 0.8f);
         }
 
