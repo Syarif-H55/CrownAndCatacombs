@@ -226,7 +226,7 @@ namespace CrownCatacombs.EditorTools
                 var sb = Undo.AddComponent<SkillBook>(host);
                 sb.basicSkills = new List<SkillData> { d.slash, d.dodge, d.parry };
                 sb.ownedCards = new List<SkillData> { d.fire };          // kartu lain didapat dari musuh
-                sb.equippedCards = new[] { d.fire, null, null, null };
+                sb.equippedCards = new SkillData[SkillBook.CardSlotCount];   // diisi sistem kartu saat stage dimulai
             }
         }
 
@@ -324,7 +324,7 @@ namespace CrownCatacombs.EditorTools
             // Bawah tengah: hotbar kartu
             const float cell = 96f, gap = 14f, pad = 22f;
             var hotbar = Place(Node("Hotbar", hud), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 20f),
-                               new Vector2(cell * 4 + gap * 3 + pad * 2, cell + pad * 2));
+                               new Vector2(cell * SkillBook.CardSlotCount + gap * (SkillBook.CardSlotCount - 1) + pad * 2, cell + pad * 2));
             Img(hotbar, Sp("gp_panel"), 1f / (S * 0.5f));
             var hlg = hotbar.gameObject.AddComponent<HorizontalLayoutGroup>();
             hlg.padding = new RectOffset((int)pad, (int)pad, (int)pad, (int)pad);
@@ -363,70 +363,21 @@ namespace CrownCatacombs.EditorTools
 
         static CharacterStatsPanel BuildStatsPanel(RectTransform parent)
         {
+            // Level, XP, dan poin stat sudah dihapus (kekuatan dari kartu). Panel berisi HP + daftar kartu dan efek.
             Button close;
-            var rt = PanelFrame(parent, "CharacterStatsPanel", "Character Stats", 760f, out close);
+            var rt = PanelFrame(parent, "CharacterStatsPanel", "Character Stats", 820f, out close);
             var p = rt.gameObject.AddComponent<CharacterStatsPanel>();
             p.closeButton = close;
 
-            BarRow(rt, "LevelRow", "Level 1", XpGold, "0/100", out p.levelLabel, out p.levelBar, out p.levelValue);
             Text unused;
             BarRow(rt, "HealthRow", "Health", HpRed, "100/100", out unused, out p.healthBar, out p.healthValue);
             Divider(rt);
 
-            var defs = new[]
-            {
-                (StatType.Strength, "Strength", "Weapon attack power", "icon_sword", 5),
-                (StatType.Agility, "Agility", "Move speed and dodge", "icon_dodge", 5),
-                (StatType.Defense, "Defense", "Reduces enemy damage", "icon_parry", 5),
-                (StatType.Vitality, "Vitality", "Maximum HP", "icon_heart", 5),
-            };
-            p.rows = new CharacterStatsPanel.StatRow[defs.Length];
-            for (int i = 0; i < defs.Length; i++)
-            {
-                var d = defs[i];
-                var row = Node(d.Item2 + "Row", rt);
-                LE(row, -1f, 92f);
-                Img(row, Sp("gp_slot"), 1f / S);
-                var h = row.gameObject.AddComponent<HorizontalLayoutGroup>();
-                h.padding = new RectOffset(14, 14, 12, 12); h.spacing = 16f; h.childAlignment = TextAnchor.MiddleLeft;
-                h.childControlWidth = true; h.childControlHeight = true; h.childForceExpandWidth = false; h.childForceExpandHeight = false;
-
-                var iconBox = Node("IconBox", row);
-                LE(iconBox, 68f, 68f);
-                Img(iconBox, Sp("gp_slot"), 1f / S);
-                var ic = Place(Node("Icon", iconBox), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(48f, 48f));
-                Img(ic, Sp(d.Item4), 0f).raycastTarget = false;
-
-                var col = Node("Text", row);
-                LE(col, -1f, 68f, 1f);
-                var v = col.gameObject.AddComponent<VerticalLayoutGroup>();
-                v.childAlignment = TextAnchor.MiddleLeft; v.spacing = 0f;
-                v.childControlWidth = true; v.childControlHeight = true; v.childForceExpandWidth = true; v.childForceExpandHeight = false;
-                var title = Txt(col, "Name", d.Item2.ToUpperInvariant(), bodyFont, 26, Bone, TextAnchor.MiddleLeft, FontStyle.Bold);
-                LE(title, -1f, 34f);
-                var desc = Txt(col, "Description", d.Item3, bodyFont, 20, DimText, TextAnchor.MiddleLeft);
-                LE(desc, -1f, 26f);
-
-                var valBox = Node("Value", row);
-                LE(valBox, 76f, 52f);
-                Img(valBox, Sp("gp_slot"), 1f / S);
-                var val = Txt(valBox, "Text", d.Item5.ToString(), bodyFont, 26, Bone, TextAnchor.MiddleCenter, FontStyle.Bold);
-                Stretch(val.rectTransform);
-
-                var minus = StoneButton(row, "Minus", "-", new Vector2(52f, 52f), 30);
-                LE(minus, 52f, 52f);
-                var plus = StoneButton(row, "Plus", "+", new Vector2(52f, 52f), 30);
-                LE(plus, 52f, 52f);
-
-                p.rows[i] = new CharacterStatsPanel.StatRow { stat = d.Item1, valueText = val, minusButton = minus, plusButton = plus };
-            }
-
-            var footer = Node("Footer", rt);
-            LE(footer, -1f, 56f);
-            p.pointsText = Txt(footer, "PointsLeft", "Points Left: 0", bodyFont, 26, Gold, TextAnchor.MiddleLeft, FontStyle.Bold);
-            Place(p.pointsText.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), Vector2.zero, new Vector2(360f, 44f));
-            p.applyButton = StoneButton(footer, "ApplyButton", "Apply", new Vector2(180f, 56f), 26);
-            Place((RectTransform)p.applyButton.transform, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), Vector2.zero, new Vector2(180f, 56f));
+            p.cardsText = Txt(rt, "CardsText", "", bodyFont, 22, Bone, TextAnchor.UpperLeft);
+            p.cardsText.supportRichText = true;
+            p.cardsText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            p.cardsText.verticalOverflow = VerticalWrapMode.Overflow;
+            LE(p.cardsText, -1f, 420f);
             return p;
         }
 
@@ -468,7 +419,7 @@ namespace CrownCatacombs.EditorTools
             var v = page2.gameObject.AddComponent<VerticalLayoutGroup>();
             v.spacing = 12f; v.childAlignment = TextAnchor.UpperCenter;
             v.childControlWidth = true; v.childControlHeight = true; v.childForceExpandWidth = true; v.childForceExpandHeight = false;
-            LE(Txt(page2, "ActiveLabel", "Active cards  (keys 1, 2, 3, Q)", bodyFont, 22, DimText, TextAnchor.MiddleLeft), -1f, 30f);
+            LE(Txt(page2, "ActiveLabel", "Active cards  (keys 1, 2, 3)", bodyFont, 22, DimText, TextAnchor.MiddleLeft), -1f, 30f);
             var eq = Node("EquippedGrid", page2);
             MakeGrid(eq, 128f, 20f, 4);
             p.equippedGrid = eq;

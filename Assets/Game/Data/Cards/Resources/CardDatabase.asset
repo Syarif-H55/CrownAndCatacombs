@@ -1,0 +1,122 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5840854300a9b74b9f049d93bdb228a, type: 3}
+  m_Name: CardDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::CrownCatacombs.Cards.CardDatabase
+  actives:
+  - {fileID: 11400000, guid: 33ddfb9f390af9444a51da8c0b5fd0af, type: 2}
+  - {fileID: 11400000, guid: b26def4b4c6500f42ac06c026197dd9e, type: 2}
+  - {fileID: 11400000, guid: c96a65b614d0a2740a122de1be57a340, type: 2}
+  - {fileID: 11400000, guid: 6301336e20cdb8e47bfb7b32789c4fc5, type: 2}
+  - {fileID: 11400000, guid: c39add036460936499f8b1203a2185d1, type: 2}
+  - {fileID: 11400000, guid: afe2fde288ab0af41ab2e41d119650bf, type: 2}
+  - {fileID: 11400000, guid: 647d215781027a144b3e763b46c78c26, type: 2}
+  - {fileID: 11400000, guid: f473d8e793465464481cc2d84fc84ba8, type: 2}
+  - {fileID: 11400000, guid: cc26ae9d7f800044a9663bca46887a02, type: 2}
+  - {fileID: 11400000, guid: c496c17aeb329ea4297313f093d5833a, type: 2}
+  - {fileID: 11400000, guid: de772c371321d8447852ee1d013798f8, type: 2}
+  - {fileID: 11400000, guid: 398cc9aa3c5d9df4a8588dc1f445f397, type: 2}
+  passives:
+  - {fileID: 11400000, guid: a9a64614cb14ae14692f2a6929910017, type: 2}
+  - {fileID: 11400000, guid: d0ce4d72d7bd477429f626f6b78d62d2, type: 2}
+  - {fileID: 11400000, guid: 631e5d68741f1f240be645d44c910c6b, type: 2}
+  - {fileID: 11400000, guid: 3ba8f3be9f493274cbf17cd98f31981d, type: 2}
+  - {fileID: 11400000, guid: a61168c836233e84a8de04bcc0f199ac, type: 2}
+  - {fileID: 11400000, guid: bc3bcb394916af340a85c531874c7f37, type: 2}
+  - {fileID: 11400000, guid: ad83f10bb5159b04c83508c06ae58e75, type: 2}
+  - {fileID: 11400000, guid: 5c2a942dfab7e8c4daa92826851aae73, type: 2}
+  - {fileID: 11400000, guid: c509f7a566272bb49b1855130c04a0c5, type: 2}
+  - {fileID: 11400000, guid: 684179fc90d8c54418be8c543e157722, type: 2}
+  - {fileID: 11400000, guid: 54496e5f2dfc89045a1022c34710d6a2, type: 2}
+  - {fileID: 11400000, guid: 13eb6dfcba6dcd34c9fd9aa4d067880b, type: 2}
+  cardBacks:
+  - {fileID: 21300000, guid: ff8c68e3be2654b47abce604a8d85a38, type: 3}
+  - {fileID: 21300000, guid: a4416e3221622714a9aa2d590ac32b11, type: 3}
+  - {fileID: 21300000, guid: d337d09798c6d4d4c88eb68754bd3375, type: 3}
+  - {fileID: 21300000, guid: e07cf9ace9203d941a84c72f7066edb1, type: 3}
+  frames:
+  - {fileID: 21300000, guid: 59156d0d3a66d674db2c69834c087978, type: 3}
+  - {fileID: 21300000, guid: e280787f667b1f74180909455d9ff96d, type: 3}
+  - {fileID: 21300000, guid: b6aaf4234e1fb924ba5f1d8432b58824, type: 3}
+  - {fileID: 21300000, guid: a206adcf3071975449c029a65a52c56d, type: 3}
+  windows:
+  - {fileID: 21300000, guid: 6ffa0cb003b3e4144b73daa86afc2f7c, type: 3}
+  - {fileID: 21300000, guid: 349844e26bf3ac84e9ea07d3d22819ca, type: 3}
+  - {fileID: 21300000, guid: a2d56b84d781d274ab1bef42f1316dfe, type: 3}
+  - {fileID: 21300000, guid: 8849ca03e2562ed41ac97b344ce38b23, type: 3}
+  gems:
+  - {fileID: 21300000, guid: 66673ce2f389ffe4a813fd2c03f889ee, type: 3}
+  - {fileID: 21300000, guid: 30c7cace84f854148ae61fbdb60df49c, type: 3}
+  - {fileID: 21300000, guid: 3879b084978ae5b4fa172d6114f9cd8f, type: 3}
+  elementColors:
+  - {r: 0.95, g: 0.45, b: 0.15, a: 1}
+  - {r: 0.8, g: 0.15, b: 0.2, a: 1}
+  - {r: 0.55, g: 0.35, b: 0.85, a: 1}
+  - {r: 0.95, g: 0.8, b: 0.3, a: 1}
+  titleFont: {fileID: 12800000, guid: 6be9ac36558223a49b0a0472ce8f0bda, type: 3}
+  uiFont: {fileID: 0}
+  vfxMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  fireball:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  flame:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  wisp:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  bloodFlame:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  goldFlame:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  explosion:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  smoke:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  shield:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  rune:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  star:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  spark: {fileID: 0}
+  ember: {fileID: 0}
+  heal: {fileID: 0}
+  blood: {fileID: 0}

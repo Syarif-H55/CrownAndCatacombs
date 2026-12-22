@@ -15,7 +15,10 @@ namespace CrownCatacombs.UI
 
         // Dipakai script lain, misalnya supaya pemain tidak menyerang saat inventory terbuka:
         // if (UIPanelManager.IsAnyPanelOpen) return;
-        public static bool IsAnyPanelOpen => Instance != null && Instance.current != null;
+        public static bool IsAnyPanelOpen => ModalOpen || (Instance != null && Instance.current != null);
+
+        // Layar lain yang menghentikan game (misalnya layar pilih kartu / chest). Panel C/I/K tidak bisa dibuka selama ini true.
+        public static bool ModalOpen;
 
         [Header("Panel")]
         public CharacterStatsPanel statsPanel;
@@ -112,6 +115,7 @@ namespace CrownCatacombs.UI
 
         void Update()
         {
+            if (ModalOpen) return;
             if (UIInput.GetKeyDown(closeKey))
             {
                 if (current != null) Close(current);
@@ -181,7 +185,7 @@ namespace CrownCatacombs.UI
             }
         }
 
-        static void EnsureEventSystem()
+        public static void EnsureEventSystem()
         {
             if (EventSystem.current != null || FindAnyObjectByType<EventSystem>() != null) return;
             var go = new GameObject("EventSystem");

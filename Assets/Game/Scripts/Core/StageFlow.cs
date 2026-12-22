@@ -102,6 +102,20 @@ namespace CrownCatacombs.Core
 
         // ---------- Keluar stage ----------
 
+        // Dipanggil setelah pemain mati dan stage diulang (sebelum HP dipulihkan).
+        public static event System.Action StageRestarted;
+
+        // Nomor stage (1, 2, 3) dari stageLabel, misalnya "Stage 2" -> 2.
+        public int StageNumber
+        {
+            get
+            {
+                string digits = "";
+                foreach (char c in stageLabel ?? "") if (char.IsDigit(c)) digits += c;
+                return int.TryParse(digits, out int n) ? n : 1;
+            }
+        }
+
         public void GoNext()
         {
             if (leaving || dying) return;
@@ -116,6 +130,7 @@ namespace CrownCatacombs.Core
         void HandleHPChanged()
         {
             if (stats == null) return;
+            if (CrownCatacombs.Cards.CardEffects.SilentHpChange) { lastHP = stats.CurrentHP; return; }   // HP dibayar kartu
             if (lastHP >= 0 && stats.CurrentHP < lastHP && stats.CurrentHP > 0 && anim != null && !anim.IsBusy)
                 anim.PlayOnce("hurt");
             lastHP = stats.CurrentHP;
@@ -137,6 +152,7 @@ namespace CrownCatacombs.Core
             SceneFlow.Ensure(titleFont).BlackoutThen(() =>
             {
                 stage.RestartStage();
+                StageRestarted?.Invoke();                    // sistem kartu mengembalikan kartu ke kondisi awal stage
                 if (stats != null) { stats.FullHeal(); lastHP = stats.CurrentHP; }
                 if (anim != null) anim.Revive();
                 if (playerBody != null) playerBody.simulated = true;

@@ -39,12 +39,28 @@ namespace CrownCatacombs.Gameplay
         [Tooltip("-1 = mulai dengan HP penuh.")]
         [SerializeField] int currentHP = -1;
 
+        // Dipasang oleh PlayerCombat: menyaring damage yang masuk (dodge = kebal, parry = dibatalkan, kartu = dikurangi).
+        // Mengembalikan damage akhir; 0 berarti serangan dibatalkan.
+        [NonSerialized] public Func<int, int> incomingDamageFilter;
+
         public event Action OnChanged;
         public event Action OnLevelUp;
         public event Action OnDied;
 
         public int XPToNextLevel => Mathf.Max(1, baseXPToNext + xpGrowthPerLevel * (level - 1));
-        public int MaxHP => Mathf.Max(1, baseMaxHP + vitality * hpPerVitality);
+        public int MaxHP => Mathf.Max(1, baseMaxHP + vitality * hpPerVitality + bonusMaxHP);
+
+        // Tambahan / pengurangan HP maksimal dari kartu (Iron Veins, Oath of the Crown). Diatur oleh CardEffects.
+        [NonSerialized] public int bonusMaxHP;
+
+        public void SetBonusMaxHP(int value)
+        {
+            int oldMax = MaxHP;
+            bonusMaxHP = value;
+            int diff = MaxHP - oldMax;
+            currentHP = Mathf.Clamp(currentHP + Mathf.Max(0, diff), 0, MaxHP);   // naik: HP ikut naik, turun: dipotong
+            Notify();
+        }
         public int CurrentHP => currentHP;
         public bool IsDead => currentHP <= 0;
 
@@ -78,6 +94,8 @@ namespace CrownCatacombs.Gameplay
         public void TakeDamage(int amount)
         {
             if (amount <= 0 || IsDead) return;
+            if (incomingDamageFilter != null) amount = incomingDamageFilter(amount);
+            if (amount <= 0) return;
             currentHP = Mathf.Max(0, currentHP - amount);
             Notify();
             if (currentHP == 0) OnDied?.Invoke();

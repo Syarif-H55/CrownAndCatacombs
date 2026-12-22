@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c3d61fd7515d4919ad20b1b54238512, type: 3}
+  m_Name: Royal Aegis
+  m_EditorClassIdentifier: Assembly-CSharp::CrownCatacombs.Gameplay.SkillData
+  displayName: Royal Aegis
+  description: A shield blocks 40 damage for 6s.
+  icon: {fileID: 21300000, guid: 028e98b76f4807546ba6b02d3da0a7d8, type: 3}
+  kind: 1
+  keyLabel: 
+  cooldown: 10
+  element: 4
+  passive: 0
+  effectId: royal_aegis
+  values: []
+  cardArt: {fileID: 21300000, guid: a1634a1c7e700474ea7e9c8275fe5b01, type: 3}
+  tierFaces: []
+  faceHasText: 0

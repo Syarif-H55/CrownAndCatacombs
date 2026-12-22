@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c3d61fd7515d4919ad20b1b54238512, type: 3}
+  m_Name: Leech Mark
+  m_EditorClassIdentifier: Assembly-CSharp::CrownCatacombs.Gameplay.SkillData
+  displayName: Leech Mark
+  description: Mark the nearest foe. When it dies, heal 15 HP (30 if Burning).
+  icon: {fileID: 21300000, guid: e246e3548ab083a4d92e2481a59fe64b, type: 3}
+  kind: 1
+  keyLabel: 
+  cooldown: 8
+  element: 2
+  passive: 0
+  effectId: leech_mark
+  values: []
+  cardArt: {fileID: 21300000, guid: 55a1c8126a1a21849b77248823b8b271, type: 3}
+  tierFaces: []
+  faceHasText: 0
