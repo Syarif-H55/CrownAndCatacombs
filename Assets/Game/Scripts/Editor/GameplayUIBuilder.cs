@@ -479,16 +479,16 @@ namespace CrownCatacombs.EditorTools
             Place(p.detailName.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(116f, -16f), new Vector2(360f, 34f));
             p.detailDescription = Txt(detail, "Description", "Starter weapon. Main attack with left mouse click.", bodyFont, 20, Bone, TextAnchor.UpperLeft);
             p.detailDescription.horizontalOverflow = HorizontalWrapMode.Wrap;
-            Place(p.detailDescription.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(116f, -52f), new Vector2(360f, 50f));
+            var dr = p.detailDescription.rectTransform;
+            dr.anchorMin = new Vector2(0f, 0f); dr.anchorMax = new Vector2(1f, 1f); dr.pivot = new Vector2(0f, 1f);
+            dr.offsetMin = new Vector2(116f, 10f); dr.offsetMax = new Vector2(-168f, -52f);
+            p.detailDescription.verticalOverflow = VerticalWrapMode.Truncate;
             p.useButton = StoneButton(detail, "UseButton", "Use", new Vector2(130f, 52f), 24);
             Place((RectTransform)p.useButton.transform, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-20f, 0f), new Vector2(130f, 52f));
 
             var footer = Node("Footer", rt);
             LE(footer, -1f, 40f);
-            var coin = Place(Node("Coin", footer), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), Vector2.zero, new Vector2(32f, 32f));
-            Img(coin, Sp("icon_coin"), 0f).raycastTarget = false;
-            p.goldText = Txt(footer, "Gold", "0 Gold", bodyFont, 24, Gold, TextAnchor.MiddleLeft, FontStyle.Bold);
-            Place(p.goldText.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(44f, 0f), new Vector2(300f, 36f));
+            // Gold tidak dipakai di game ini: hanya jumlah slot.
             p.slotsText = Txt(footer, "Slots", "3/40 Slots", bodyFont, 22, Bone, TextAnchor.MiddleRight);
             Place(p.slotsText.rectTransform, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), Vector2.zero, new Vector2(240f, 36f));
             return p;
