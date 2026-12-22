@@ -8,8 +8,9 @@ using UnityEngine;
 
 namespace CrownCatacombs.EditorTools
 {
-    // Tools > Stage > Setup Stage Flow (Stage 1 -> Stage 2 -> Main Menu)
-    // Membuka scene Stage1 dan Stage2 satu per satu, memasang StageFlow di objek StageController, lalu menyimpannya.
+    // Tools > Stage > Setup Stage Flow (Stage 1 -> Stage 2 -> Stage 3 -> Main Menu)
+    // Membuka scene Stage1, Stage2 dan Stage3 satu per satu, memasang StageFlow di objek StageController, lalu menyimpannya.
+    // Stage 3 selesai saat Tuan Putri dibebaskan: PrincessCage memanggil onExitReached, lalu StageFlow kembali ke Main Menu.
     public static class StageFlowSetup
     {
         struct Cfg { public string scene, label, name, next, nextLabel, nextName; }
@@ -17,12 +18,13 @@ namespace CrownCatacombs.EditorTools
         static readonly Cfg[] Stages =
         {
             new Cfg { scene = "Stage1", label = "Stage 1", name = "Ancient Temple",  next = "Stage2", nextLabel = "Stage 2", nextName = "Shadow Fortress" },
-            new Cfg { scene = "Stage2", label = "Stage 2", name = "Shadow Fortress", next = "",       nextLabel = "",        nextName = "" },
+            new Cfg { scene = "Stage2", label = "Stage 2", name = "Shadow Fortress", next = "Stage3", nextLabel = "Stage 3", nextName = "Crystal Sanctum" },
+            new Cfg { scene = "Stage3", label = "Stage 3", name = "Crystal Sanctum", next = "",       nextLabel = "",        nextName = "" },
         };
 
         static readonly string[] TitleFontHints = { "title", "unifraktur", "pirata", "grenze", "gotisch", "fraktur", "blackletter" };
 
-        [MenuItem("Tools/Stage/Setup Stage Flow (Stage 1 > Stage 2 > Main Menu)")]
+        [MenuItem("Tools/Stage/Setup Stage Flow (Stage 1 > 2 > 3 > Main Menu)")]
         public static void Setup()
         {
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
@@ -63,7 +65,7 @@ namespace CrownCatacombs.EditorTools
 
             CheckBuildList();
             if (!string.IsNullOrEmpty(returnTo) && File.Exists(returnTo)) EditorSceneManager.OpenScene(returnTo, OpenSceneMode.Single);
-            if (done == Stages.Length) Debug.Log("Stage 1 dan Stage 2 sudah tersambung. Mainkan dari scene MainMenu untuk mencoba alur lengkap.");
+            if (done == Stages.Length) Debug.Log("Stage 1, 2 dan 3 sudah tersambung. Mainkan dari scene MainMenu untuk mencoba alur lengkap.");
         }
 
         static string FindScene(string name)
@@ -88,7 +90,7 @@ namespace CrownCatacombs.EditorTools
 
         static void CheckBuildList()
         {
-            foreach (var name in new[] { "MainMenu", "Stage1", "Stage2" })
+            foreach (var name in new[] { "MainMenu", "Stage1", "Stage2", "Stage3" })
             {
                 bool listed = EditorBuildSettings.scenes.Any(s => s.enabled && Path.GetFileNameWithoutExtension(s.path) == name);
                 if (!listed) Debug.LogWarning("Scene " + name + " belum ada (atau tidak dicentang) di File > Build Profiles > Scene List.");

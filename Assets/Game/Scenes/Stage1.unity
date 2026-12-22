@@ -693,11 +693,13 @@ MonoBehaviour:
   entranceDoor: {fileID: 1188581876}
   exitDoor: {fileID: 922310749}
   elevation: {fileID: 1214853288}
-  minEnemies: 10
-  maxEnemies: 16
+  minEnemies: 6
+  maxEnemies: 8
   chestsActive: 2
   seed: 0
-  enemyPrefabs: []
+  enemyPrefabs:
+  - {fileID: 7806671637160351508, guid: 4f9e87142fbbe0146a09cd077fd7107b, type: 3}
+  - {fileID: 5846585961968935132, guid: 931ac32ba2ddb474f8d24c42255b44a2, type: 3}
   chestPrefab: {fileID: 0}
   keyPrefab: {fileID: 0}
   enemyPlaceholder: {fileID: 21300000, guid: 39b3f32205497f54a82d577a1cce7513, type: 3}
@@ -5574,6 +5576,8 @@ GameObject:
   - component: {fileID: 1112670752}
   - component: {fileID: 1112670751}
   - component: {fileID: 1112670754}
+  - component: {fileID: 1112670756}
+  - component: {fileID: 1112670755}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -5657,7 +5661,7 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
@@ -5668,7 +5672,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1112670745}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a5b736a132f750f43b8aaeba9d5c8d2a, type: 3}
   m_Name: 
@@ -5752,12 +5756,57 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1112670745}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 572b626353a33f44ca84872608138d22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CrownCatacombs.Player.PrinceAnimTester
   anim: {fileID: 0}
+--- !u!114 &1112670755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1112670745}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17351939fa677c64fb94aba8cbf83f0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CrownCatacombs.Combat.PlayerCombat
+  slashDamage: 20
+  slashCooldown: 0.38
+  slashHitDelay: 0.07
+  slashRange: 0.5
+  slashRadius: 0.55
+  slashKnockback: 2.2
+  slashMoveSlow: 0.4
+  dodgeTiles: 1
+  dodgeDuration: 0.18
+  dodgeInvulnerable: 0.28
+  dodgeCooldown: 0.75
+  parryWindow: 0.22
+  parryCooldown: 0.9
+  parryStunRadius: 1.4
+  parryStun: 1.5
+  parryKnockback: 4
+  damageMultiplier: 1
+  damageTakenMultiplier: 1
+  cooldownMultiplier: 1
+  drawHitbox: 1
+--- !u!114 &1112670756
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1112670745}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13716db8f769c19469e02314523ea7a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CrownCatacombs.Combat.PlayerController
+  moveSpeed: 3
 --- !u!1 &1119863920
 GameObject:
   m_ObjectHideFlags: 0

@@ -51,6 +51,9 @@ namespace CrownCatacombs.Stage
         public UnityEvent onStageCleared;
         public UnityEvent onExitReached;
 
+        // Dipanggil setiap kali chest dibuat (sistem kartu memasang komponen buka-chest di sini).
+        public static event System.Action<GameObject, StageController> ChestCreated;
+
         readonly List<GameObject> enemies = new List<GameObject>();
         readonly List<GameObject> chests = new List<GameObject>();
         GameObject keyObject;
@@ -225,6 +228,7 @@ namespace CrownCatacombs.Stage
                 box.offset = new Vector2(0f, 0.05f);
             }
             AddElevation(go);
+            ChestCreated?.Invoke(go, this);
             return go;
         }
 

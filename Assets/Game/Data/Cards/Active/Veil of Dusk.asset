@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c3d61fd7515d4919ad20b1b54238512, type: 3}
+  m_Name: Veil of Dusk
+  m_EditorClassIdentifier: Assembly-CSharp::CrownCatacombs.Gameplay.SkillData
+  displayName: Veil of Dusk
+  description: Invisible for 3s. Your next hit deals x2 and Curses.
+  icon: {fileID: 21300000, guid: fd05ad5d91691fe4592552aa03ccf47f, type: 3}
+  kind: 1
+  keyLabel: 
+  cooldown: 14
+  element: 3
+  passive: 0
+  effectId: veil_of_dusk
+  values: []
+  cardArt: {fileID: 21300000, guid: 358c3cc5a6d3a764aa7eb3a94b4b153a, type: 3}
+  tierFaces: []
+  faceHasText: 0

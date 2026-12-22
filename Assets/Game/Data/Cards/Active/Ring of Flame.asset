@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c3d61fd7515d4919ad20b1b54238512, type: 3}
+  m_Name: Ring of Flame
+  m_EditorClassIdentifier: Assembly-CSharp::CrownCatacombs.Gameplay.SkillData
+  displayName: Ring of Flame
+  description: Flames circle you for 4s and Burn nearby foes. Foes already Burning take +20.
+  icon: {fileID: 21300000, guid: 72834ce50c1c40346b9bed1fe59788a1, type: 3}
+  kind: 1
+  keyLabel: 
+  cooldown: 10
+  element: 1
+  passive: 0
+  effectId: ring_of_flame
+  values: []
+  cardArt: {fileID: 21300000, guid: 4df4477f0699c2043b6f5eb4dfc6339e, type: 3}
+  tierFaces: []
+  faceHasText: 0

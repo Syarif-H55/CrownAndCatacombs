@@ -1,0 +1,678 @@
+fileFormatVersion: 2
+guid: e9fba0ffb3ba5214eb2b9d837aac41fc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8838755325067906047
+    second: prince_heavy_0
+  - first:
+      213: -1432003293435063026
+    second: prince_heavy_1
+  - first:
+      213: 8676724442206518867
+    second: prince_heavy_2
+  - first:
+      213: 2249679335635511168
+    second: prince_heavy_3
+  - first:
+      213: -6715172226278086503
+    second: prince_heavy_4
+  - first:
+      213: 5826718869077289304
+    second: prince_heavy_5
+  - first:
+      213: 6604791944541197905
+    second: prince_heavy_6
+  - first:
+      213: 7967114634774007450
+    second: prince_heavy_7
+  - first:
+      213: -5229152954859501622
+    second: prince_heavy_8
+  - first:
+      213: 2309696297413405302
+    second: prince_heavy_9
+  - first:
+      213: 2566675547397269644
+    second: prince_heavy_10
+  - first:
+      213: -6639189431506057291
+    second: prince_heavy_11
+  - first:
+      213: 8599177147577896105
+    second: prince_heavy_12
+  - first:
+      213: 7767360020818906948
+    second: prince_heavy_13
+  - first:
+      213: -7423547365810547397
+    second: prince_heavy_14
+  - first:
+      213: 402717910840974614
+    second: prince_heavy_15
+  - first:
+      213: -4525642125859635309
+    second: prince_heavy_16
+  - first:
+      213: 8491106081253522643
+    second: prince_heavy_17
+  - first:
+      213: -2235148542492209944
+    second: prince_heavy_18
+  - first:
+      213: 4269117528372570863
+    second: prince_heavy_19
+  - first:
+      213: -388628618111607460
+    second: prince_heavy_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: prince_heavy_0
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 257
+        width: 31
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1043cb09cde665580800000000000000
+      internalID: -8838755325067906047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_heavy_1
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 257
+        width: 32
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e051d997790802ce0800000000000000
+      internalID: -1432003293435063026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_heavy_2
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 255
+        width: 48
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35e3bafa8eae96870800000000000000
+      internalID: 8676724442206518867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_heavy_3
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 255
+        width: 16
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 087671bbf67783f10800000000000000
+      internalID: 2249679335635511168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_heavy_4
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 257
+        width: 28
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 998202f407aeec2a0800000000000000
+      internalID: -6715172226278086503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_heavy_5
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 193
+        width: 35
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 859ea6da0f9acd050800000000000000
+      internalID: 5826718869077289304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_heavy_6
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 193
+        width: 36
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1565db5a74fe8ab50800000000000000
+      internalID: 6604791944541197905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_heavy_7
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 191
+        width: 43
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9e458a7c80e09e60800000000000000
+      internalID: 7967114634774007450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_heavy_8
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 191
+        width: 32
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac74a61c7115e67b0800000000000000
+      internalID: -5229152954859501622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_heavy_9
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 129
+        width: 32
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67a6c529b80bd0020800000000000000
+      internalID: 2309696297413405302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_heavy_10
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 129
+        width: 33
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c88ab40cfc9ae9320800000000000000
+      internalID: 2566675547397269644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_heavy_11
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 127
+        width: 43
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b7cd82536cdcd3a0800000000000000
+      internalID: -6639189431506057291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_heavy_12
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 127
+        width: 40
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ac890a2e0a665770800000000000000
+      internalID: 8599177147577896105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_heavy_13
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 65
+        width: 32
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44f4b7329c43bcb60800000000000000
+      internalID: 7767360020818906948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_heavy_14
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 65
+        width: 33
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b35539f90034af890800000000000000
+      internalID: -7423547365810547397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_heavy_15
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 65
+        width: 39
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61d1d546ecdb69500800000000000000
+      internalID: 402717910840974614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_heavy_16
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 65
+        width: 39
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39fb793e670b131c0800000000000000
+      internalID: -4525642125859635309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_heavy_17
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 1
+        width: 31
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dc764b3ef776d570800000000000000
+      internalID: 8491106081253522643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_heavy_18
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 1
+        width: 32
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ec05803e382bf0e0800000000000000
+      internalID: -2235148542492209944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_heavy_19
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 1
+        width: 44
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fea6a07f5c3fe3b30800000000000000
+      internalID: 4269117528372570863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_heavy_20
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 1
+        width: 38
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5d18e3b4505b9af0800000000000000
+      internalID: -388628618111607460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      prince_heavy_0: -8838755325067906047
+      prince_heavy_1: -1432003293435063026
+      prince_heavy_10: 2566675547397269644
+      prince_heavy_11: -6639189431506057291
+      prince_heavy_12: 8599177147577896105
+      prince_heavy_13: 7767360020818906948
+      prince_heavy_14: -7423547365810547397
+      prince_heavy_15: 402717910840974614
+      prince_heavy_16: -4525642125859635309
+      prince_heavy_17: 8491106081253522643
+      prince_heavy_18: -2235148542492209944
+      prince_heavy_19: 4269117528372570863
+      prince_heavy_2: 8676724442206518867
+      prince_heavy_20: -388628618111607460
+      prince_heavy_3: 2249679335635511168
+      prince_heavy_4: -6715172226278086503
+      prince_heavy_5: 5826718869077289304
+      prince_heavy_6: 6604791944541197905
+      prince_heavy_7: 7967114634774007450
+      prince_heavy_8: -5229152954859501622
+      prince_heavy_9: 2309696297413405302
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

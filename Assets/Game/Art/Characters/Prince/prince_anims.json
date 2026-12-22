@@ -28,6 +28,18 @@
    "loop": false
   },
   {
+   "name": "combo",
+   "frames": 8,
+   "fps": 16,
+   "loop": false
+  },
+  {
+   "name": "heavy",
+   "frames": 4,
+   "fps": 10,
+   "loop": false
+  },
+  {
    "name": "dodge",
    "frames": 4,
    "fps": 16,

@@ -1,0 +1,1250 @@
+fileFormatVersion: 2
+guid: 26dc238d905629b4da89571878ee6e72
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3277565803321863438
+    second: prince_combo_0
+  - first:
+      213: -7242565904450000205
+    second: prince_combo_1
+  - first:
+      213: -1887727670882231981
+    second: prince_combo_2
+  - first:
+      213: -3623014806425219617
+    second: prince_combo_3
+  - first:
+      213: -6622938586090611062
+    second: prince_combo_4
+  - first:
+      213: 3687929699804667083
+    second: prince_combo_5
+  - first:
+      213: 6701122059329100924
+    second: prince_combo_6
+  - first:
+      213: -2952700859708675174
+    second: prince_combo_7
+  - first:
+      213: -1921844882869875712
+    second: prince_combo_8
+  - first:
+      213: -2023065416483288439
+    second: prince_combo_9
+  - first:
+      213: 8023616573088456035
+    second: prince_combo_10
+  - first:
+      213: 1559793976617957957
+    second: prince_combo_11
+  - first:
+      213: -8647004068359328174
+    second: prince_combo_12
+  - first:
+      213: -418759922935617183
+    second: prince_combo_13
+  - first:
+      213: -4433736040069138467
+    second: prince_combo_14
+  - first:
+      213: -1304668110664399400
+    second: prince_combo_15
+  - first:
+      213: -8267296683321317288
+    second: prince_combo_16
+  - first:
+      213: 3152001227943177395
+    second: prince_combo_17
+  - first:
+      213: -8627668322005107946
+    second: prince_combo_18
+  - first:
+      213: -8778077018830147278
+    second: prince_combo_19
+  - first:
+      213: -1514727309137885123
+    second: prince_combo_20
+  - first:
+      213: -7932351947371058302
+    second: prince_combo_21
+  - first:
+      213: 571506078514647097
+    second: prince_combo_22
+  - first:
+      213: -8416405673011020971
+    second: prince_combo_23
+  - first:
+      213: -215913399877640027
+    second: prince_combo_24
+  - first:
+      213: 4498228267012168399
+    second: prince_combo_25
+  - first:
+      213: 4064568821641689441
+    second: prince_combo_26
+  - first:
+      213: 4313936719732854308
+    second: prince_combo_27
+  - first:
+      213: 1566854316561928439
+    second: prince_combo_28
+  - first:
+      213: -6678533143918370725
+    second: prince_combo_29
+  - first:
+      213: 5108026456834338782
+    second: prince_combo_30
+  - first:
+      213: 3564350983673369019
+    second: prince_combo_31
+  - first:
+      213: 638475166468061693
+    second: prince_combo_32
+  - first:
+      213: 5991425668627937053
+    second: prince_combo_33
+  - first:
+      213: 1458460486323653199
+    second: prince_combo_34
+  - first:
+      213: 9081757435816231756
+    second: prince_combo_35
+  - first:
+      213: -4814024017644689951
+    second: prince_combo_36
+  - first:
+      213: -3223060560523553647
+    second: prince_combo_37
+  - first:
+      213: 7719176945511926576
+    second: prince_combo_38
+  - first:
+      213: -1271004205017443577
+    second: prince_combo_39
+  - first:
+      213: 3064965621069368106
+    second: prince_combo_40
+  - first:
+      213: -5153769172468701696
+    second: prince_combo_41
+  - first:
+      213: 5885249197404579732
+    second: prince_combo_42
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: prince_combo_0
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 255
+        width: 40
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0da7fa9bb04c7d20800000000000000
+      internalID: 3277565803321863438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_1
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 259
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bae6e2ceac3d7b90800000000000000
+      internalID: -7242565904450000205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_2
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 255
+        width: 36
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35993685fa17dc5e0800000000000000
+      internalID: -1887727670882231981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_3
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 255
+        width: 42
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdd4b07aa3778bdc0800000000000000
+      internalID: -3623014806425219617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_4
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 259
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8e57de12789614a0800000000000000
+      internalID: -6622938586090611062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_5
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 255
+        width: 40
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcc5871c5882e2330800000000000000
+      internalID: 3687929699804667083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_6
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 256
+        width: 38
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7c58d6420b2ffc50800000000000000
+      internalID: 6701122059329100924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_7
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 257
+        width: 40
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9be2115636e507d0800000000000000
+      internalID: -2952700859708675174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_8
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 255
+        width: 48
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00c832be24c3455e0800000000000000
+      internalID: -1921844882869875712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_9
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 255
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98ac22de8b0ace3e0800000000000000
+      internalID: -2023065416483288439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_10
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 257
+        width: 28
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36ddfd423cc995f60800000000000000
+      internalID: 8023616573088456035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_11
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 192
+        width: 40
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54a7b1b8b5085a510800000000000000
+      internalID: 1559793976617957957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_12
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 191
+        width: 34
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25ea5161d9baff780800000000000000
+      internalID: -8647004068359328174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_13
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 192
+        width: 40
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 169a04b9114403af0800000000000000
+      internalID: -418759922935617183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_14
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 193
+        width: 41
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd7f4dfff843872c0800000000000000
+      internalID: -4433736040069138467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_15
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 193
+        width: 39
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d5811a0443e4ede0800000000000000
+      internalID: -1304668110664399400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_16
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 193
+        width: 38
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8582ed1f779a44d80800000000000000
+      internalID: -8267296683321317288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_17
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 191
+        width: 43
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bce523ba682ebb20800000000000000
+      internalID: 3152001227943177395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_18
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 191
+        width: 36
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61bbefa5f5d544880800000000000000
+      internalID: -8627668322005107946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_19
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 129
+        width: 40
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 231fb99a5710e2680800000000000000
+      internalID: -8778077018830147278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_20
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 128
+        width: 41
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d38c047a98b9afae0800000000000000
+      internalID: -1514727309137885123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_21
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 129
+        width: 40
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28be1976eef9ae190800000000000000
+      internalID: -7932351947371058302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_22
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 129
+        width: 41
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93097dc10c56ee700800000000000000
+      internalID: 571506078514647097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_23
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 129
+        width: 38
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55b7896e1abe23b80800000000000000
+      internalID: -8416405673011020971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_24
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 129
+        width: 34
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a0eb0228ebe00df0800000000000000
+      internalID: -215913399877640027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_25
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 127
+        width: 43
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fca91e5b6caec6e30800000000000000
+      internalID: 4498228267012168399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_26
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 127
+        width: 44
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 169b41beecf386830800000000000000
+      internalID: 4064568821641689441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_27
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 65
+        width: 39
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42ec033279e2edb30800000000000000
+      internalID: 4313936719732854308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_28
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 65
+        width: 35
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f0167903b59eb510800000000000000
+      internalID: 1566854316561928439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_29
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 65
+        width: 33
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b50a2107d751153a0800000000000000
+      internalID: -6678533143918370725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_30
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 65
+        width: 29
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edf68eebffa53e640800000000000000
+      internalID: 5108026456834338782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_31
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 65
+        width: 31
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb15aacb55e177130800000000000000
+      internalID: 3564350983673369019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_32
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 65
+        width: 28
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df9bc37f7c15cd800800000000000000
+      internalID: 638475166468061693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_33
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 65
+        width: 41
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d17b9b4d6e1d52350800000000000000
+      internalID: 5991425668627937053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_34
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 65
+        width: 40
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4ac346c51e7d3410800000000000000
+      internalID: 1458460486323653199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_35
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 1
+        width: 40
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c43c61a4542e80e70800000000000000
+      internalID: 9081757435816231756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_36
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 1
+        width: 40
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e5e61869a6213db0800000000000000
+      internalID: -4814024017644689951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_37
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 1
+        width: 36
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1941c682f736543d0800000000000000
+      internalID: -3223060560523553647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_38
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 1
+        width: 34
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03b8f93b886002b60800000000000000
+      internalID: 7719176945511926576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_39
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 1
+        width: 31
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70358ebd86c7c5ee0800000000000000
+      internalID: -1271004205017443577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_40
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 1
+        width: 33
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2bcf945ef1f88a20800000000000000
+      internalID: 3064965621069368106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_41
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 1
+        width: 44
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 006e4a45e322a78b0800000000000000
+      internalID: -5153769172468701696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince_combo_42
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 1
+        width: 37
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 497e3f1b6fa9ca150800000000000000
+      internalID: 5885249197404579732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      prince_combo_0: 3277565803321863438
+      prince_combo_1: -7242565904450000205
+      prince_combo_10: 8023616573088456035
+      prince_combo_11: 1559793976617957957
+      prince_combo_12: -8647004068359328174
+      prince_combo_13: -418759922935617183
+      prince_combo_14: -4433736040069138467
+      prince_combo_15: -1304668110664399400
+      prince_combo_16: -8267296683321317288
+      prince_combo_17: 3152001227943177395
+      prince_combo_18: -8627668322005107946
+      prince_combo_19: -8778077018830147278
+      prince_combo_2: -1887727670882231981
+      prince_combo_20: -1514727309137885123
+      prince_combo_21: -7932351947371058302
+      prince_combo_22: 571506078514647097
+      prince_combo_23: -8416405673011020971
+      prince_combo_24: -215913399877640027
+      prince_combo_25: 4498228267012168399
+      prince_combo_26: 4064568821641689441
+      prince_combo_27: 4313936719732854308
+      prince_combo_28: 1566854316561928439
+      prince_combo_29: -6678533143918370725
+      prince_combo_3: -3623014806425219617
+      prince_combo_30: 5108026456834338782
+      prince_combo_31: 3564350983673369019
+      prince_combo_32: 638475166468061693
+      prince_combo_33: 5991425668627937053
+      prince_combo_34: 1458460486323653199
+      prince_combo_35: 9081757435816231756
+      prince_combo_36: -4814024017644689951
+      prince_combo_37: -3223060560523553647
+      prince_combo_38: 7719176945511926576
+      prince_combo_39: -1271004205017443577
+      prince_combo_4: -6622938586090611062
+      prince_combo_40: 3064965621069368106
+      prince_combo_41: -5153769172468701696
+      prince_combo_42: 5885249197404579732
+      prince_combo_5: 3687929699804667083
+      prince_combo_6: 6701122059329100924
+      prince_combo_7: -2952700859708675174
+      prince_combo_8: -1921844882869875712
+      prince_combo_9: -2023065416483288439
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

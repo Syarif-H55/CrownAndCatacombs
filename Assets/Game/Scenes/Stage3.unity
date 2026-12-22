@@ -5290,6 +5290,7 @@ GameObject:
   m_Component:
   - component: {fileID: 558456265}
   - component: {fileID: 558456266}
+  - component: {fileID: 558456267}
   m_Layer: 0
   m_Name: StageController
   m_TagString: Untagged
@@ -5337,7 +5338,7 @@ MonoBehaviour:
   elevation: {fileID: 1614638537}
   minEnemies: 1
   maxEnemies: 1
-  chestsActive: 2
+  chestsActive: 0
   seed: 0
   enemyPrefabs:
   - {fileID: 782898893853174244, guid: 254ce627df654a649ab93486fc04e2d2, type: 3}
@@ -5386,6 +5387,27 @@ MonoBehaviour:
   onExitReached:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &558456267
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 558456264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3881378b04640ec41b40c38089d0b82d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CrownCatacombs.Core.StageFlow
+  stageLabel: Stage 3
+  stageName: Crystal Sanctum
+  nextScene: 
+  nextLabel: 
+  nextName: 
+  menuScene: MainMenu
+  deathDelay: 1.6
+  titleFont: {fileID: 12800000, guid: 6be9ac36558223a49b0a0472ce8f0bda, type: 3}
+  enableSkipKey: 1
 --- !u!1 &560010636
 GameObject:
   m_ObjectHideFlags: 0
@@ -9493,6 +9515,8 @@ GameObject:
   - component: {fileID: 1112670748}
   - component: {fileID: 1112670750}
   - component: {fileID: 1112670751}
+  - component: {fileID: 1112670753}
+  - component: {fileID: 1112670752}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -9576,7 +9600,7 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
@@ -9587,7 +9611,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1112670745}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a5b736a132f750f43b8aaeba9d5c8d2a, type: 3}
   m_Name: 
@@ -9600,12 +9624,78 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1112670745}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 572b626353a33f44ca84872608138d22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CrownCatacombs.Player.PrinceAnimTester
   anim: {fileID: 0}
+--- !u!114 &1112670752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1112670745}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17351939fa677c64fb94aba8cbf83f0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CrownCatacombs.Combat.PlayerCombat
+  comboDamage: 14000000140000001800000022000000i
+  comboKnockback:
+  - 2
+  - 2
+  - 2.5
+  - 4.5
+  comboRecovery:
+  - 0.26
+  - 0.26
+  - 0.3
+  - 0.5
+  comboWindow: 0.6
+  holdThreshold: 0.3
+  chargeTime: 0.55
+  heavyDamage: 55
+  heavyRadius: 0.85
+  heavyRange: 0.55
+  heavyKnockback: 6
+  heavyCooldown: 0.9
+  chargeMoveSlow: 0.35
+  slashCooldown: 0.38
+  slashHitDelay: 0.07
+  slashRange: 0.5
+  slashRadius: 0.55
+  slashKnockback: 2.2
+  slashMoveSlow: 0.4
+  dodgeTiles: 1
+  dodgeDuration: 0.18
+  dodgeInvulnerable: 0.28
+  dodgeCharges: 3
+  dodgeRecharge: 5
+  dodgeMinInterval: 0.25
+  parryWindow: 0.22
+  parryCooldown: 0.9
+  parryStunRadius: 1.4
+  parryStun: 1.5
+  parryKnockback: 4
+  damageMultiplier: 1
+  damageTakenMultiplier: 1
+  cooldownMultiplier: 1
+  drawHitbox: 1
+--- !u!114 &1112670753
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1112670745}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13716db8f769c19469e02314523ea7a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CrownCatacombs.Combat.PlayerController
+  moveSpeed: 3
 --- !u!1 &1145592881
 GameObject:
   m_ObjectHideFlags: 0

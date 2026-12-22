@@ -34,6 +34,8 @@ namespace CrownCatacombs.Player
         int frame;
         CharacterSpriteSet.SpriteAnim current;
         CharacterSpriteSet.SpriteAnim oneShot;
+        int segStart, segEnd = -1;      // bagian animasi yang sedang diputar (-1 = seluruh animasi)
+        bool segLoop;
         Action onOneShotDone;
 
         void Awake()
@@ -66,6 +68,27 @@ namespace CrownCatacombs.Player
             if (a == null) { Debug.LogWarning("Animasi '" + animName + "' tidak ada di " + spriteSet.name); return; }
             oneShot = a; onOneShotDone = onDone;
             SetAnim(animName, true);
+        }
+
+        // Putar sebagian animasi saja, misalnya satu gerakan combo (frame 2-3) atau loop mengisi tenaga (frame 0-1).
+        public void PlaySegment(string animName, int start, int count, bool loop = false, Action onDone = null)
+        {
+            if (IsDead || spriteSet == null) return;
+            var a = spriteSet.Get(animName);
+            if (a == null) { Debug.LogWarning("Animasi '" + animName + "' tidak ada di " + spriteSet.name); return; }
+            oneShot = a; onOneShotDone = onDone;
+            current = a; CurrentAnim = animName;
+            segStart = Mathf.Max(0, start); segEnd = segStart + Mathf.Max(1, count) - 1; segLoop = loop;
+            frame = segStart; timer = 0f;
+            Apply();
+        }
+
+        // Hentikan animasi sekali jalan yang sedang diputar (misalnya mengisi tenaga dibatalkan).
+        public void StopOneShot()
+        {
+            if (IsDead || oneShot == null) return;
+            oneShot = null; onOneShotDone = null;
+            SetAnim("idle", true);
         }
 
         public void Die(Action onDone = null)
@@ -107,12 +130,15 @@ namespace CrownCatacombs.Player
                 timer -= step;
                 frame++;
                 int count = FrameCount(current);
-                if (frame >= count)
+                int first = segEnd >= 0 ? segStart : 0;
+                int last = segEnd >= 0 ? Mathf.Min(segEnd, count - 1) : count - 1;
+                bool loop = segEnd >= 0 ? segLoop : current.loop;
+                if (frame > last)
                 {
-                    if (current.loop) frame = 0;
+                    if (loop) frame = first;
                     else
                     {
-                        frame = count - 1;
+                        frame = last;
                         if (oneShot != null) FinishOneShot();
                         break;
                     }
@@ -155,7 +181,7 @@ namespace CrownCatacombs.Player
             var a = spriteSet != null ? spriteSet.Get(animName) : null;
             if (a == null) return;
             current = a; CurrentAnim = animName;
-            frame = 0; timer = 0f;
+            frame = 0; timer = 0f; segEnd = -1;
             Apply();
         }
 

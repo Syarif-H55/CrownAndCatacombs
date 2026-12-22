@@ -3,12 +3,13 @@ using UnityEngine;
 
 namespace CrownCatacombs.UI
 {
-    // Hotbar bawah: 4 slot kartu (1, 2, 3, Q) dengan tampilan cooldown.
+    // Hotbar bawah: 3 slot kartu skill (1, 2, 3) dengan tampilan cooldown.
+    // Ikon kartu pasif dan muatan dodge ditambahkan oleh CardHudExtras di objek yang sama.
     public class HotbarUI : MonoBehaviour
     {
         public UIPanelManager manager;
         public UISlot[] slots = new UISlot[SkillBook.CardSlotCount];
-        public KeyCode[] keys = { KeyCode.Alpha1, KeyCode.Alpha2, KeyCode.Alpha3, KeyCode.Q };
+        public KeyCode[] keys = { KeyCode.Alpha1, KeyCode.Alpha2, KeyCode.Alpha3 };
 
         [Tooltip("Matikan kalau sistem kartu tim sudah membaca tombol 1/2/3/Q sendiri.")]
         public bool readKeys = true;
@@ -18,6 +19,8 @@ namespace CrownCatacombs.UI
         void Start()
         {
             if (manager == null) manager = GetComponentInParent<UIPanelManager>();
+            if (keys == null || keys.Length != SkillBook.CardSlotCount) keys = new[] { KeyCode.Alpha1, KeyCode.Alpha2, KeyCode.Alpha3 };
+            if (GetComponent<CardHudExtras>() == null) gameObject.AddComponent<CardHudExtras>();
             for (int i = 0; i < slots.Length; i++)
             {
                 if (slots[i] == null || slots[i].button == null) continue;
@@ -44,8 +47,8 @@ namespace CrownCatacombs.UI
                 for (int i = 0; i < keys.Length && i < slots.Length; i++)
                     if (UIInput.GetKeyDown(keys[i])) Use(i);
 
-            for (int i = 0; i < slots.Length; i++)
-                if (slots[i] != null) slots[i].SetCooldown(bound.GetCooldown01(i));
+            for (int i = 0; i < slots.Length && i < SkillBook.CardSlotCount; i++)
+                if (slots[i] != null && i < bound.unlockedCardSlots) slots[i].SetCooldown(bound.GetCooldown01(i));
         }
 
         void OnDestroy()
@@ -57,7 +60,7 @@ namespace CrownCatacombs.UI
 
         void Use(int i)
         {
-            if (bound != null && !UIPanelManager.IsAnyPanelOpen) bound.TryUseCard(i);
+            if (bound != null && !UIPanelManager.IsAnyPanelOpen && i < bound.unlockedCardSlots) bound.TryUseCard(i);
         }
 
         void OnUsed(int slot, SkillData card)
@@ -70,9 +73,11 @@ namespace CrownCatacombs.UI
             for (int i = 0; i < slots.Length; i++)
             {
                 if (slots[i] == null) continue;
+                if (i >= SkillBook.CardSlotCount) { slots[i].gameObject.SetActive(false); continue; }   // slot Q lama
                 string key = i < SkillBook.CardSlotKeys.Length ? SkillBook.CardSlotKeys[i] : "";
                 var card = bound != null ? bound.GetEquipped(i) : null;
-                if (card != null) slots[i].Set(card.icon, null, null, key);
+                if (bound != null && i >= bound.unlockedCardSlots) slots[i].SetLocked(null, null);
+                else if (card != null) slots[i].Set(card.icon, null, null, key);
                 else slots[i].SetEmpty(key);
             }
         }
