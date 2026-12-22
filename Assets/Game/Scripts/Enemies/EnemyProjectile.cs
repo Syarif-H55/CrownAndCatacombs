@@ -9,6 +9,9 @@ namespace CrownCatacombs.Enemies
     {
         public Sprite[] frames;
         public float fps = 10f;
+        [Tooltip("Animasi pecah saat mengenai sesuatu (boleh kosong).")]
+        public Sprite[] burstFrames;
+        public float burstFps = 16f;
         public float lifetime = 3f;
 
         Rigidbody2D rb;
@@ -48,10 +51,25 @@ namespace CrownCatacombs.Enemies
             if (root.CompareTag("Player"))
             {
                 root.SendMessage("TakeDamage", damage, SendMessageOptions.DontRequireReceiver);
-                Destroy(gameObject);
+                Burst();
                 return;
             }
-            if (!other.isTrigger) Destroy(gameObject);                                        // dinding, pilar, chest
+            if (!other.isTrigger) Burst();                                                    // dinding, pilar, chest
+        }
+
+        void Burst()
+        {
+            if (burstFrames != null && burstFrames.Length > 0 && sr != null)
+            {
+                var go = new GameObject("OrbBurst");
+                go.transform.position = sr.transform.position;
+                go.transform.localScale = sr.transform.lossyScale;
+                var b = go.AddComponent<SpriteRenderer>();
+                b.sharedMaterial = sr.sharedMaterial;
+                b.sortingLayerID = sr.sortingLayerID; b.sortingOrder = sr.sortingOrder;
+                go.AddComponent<SpriteFlipbook>().Play(burstFrames, burstFps);
+            }
+            Destroy(gameObject);
         }
     }
 }
