@@ -20,7 +20,23 @@ namespace CrownCatacombs.Cards
 
         public struct Rolled { public SkillData card; public int tier; }
 
-        const float CardScale = 4f;           // 1 piksel kartu = 4 unit UI (gambar kartu 2x, jadi 2 unit per texel)
+        // Ukuran kartu dihitung supaya setiap texel gambar kartu (160x240) jatuh tepat di 1, 2, 3, ... piksel layar.
+        // Kalau tidak bulat (misalnya 1.4 piksel), huruf piksel jadi tebal-tipis tidak rata dan terlihat "burik".
+        float CardScale = 4f;       // unit UI per piksel kartu (80x120)
+        float SmallScale = 3f;      // kartu kecil saat memilih slot pasif yang diganti
+
+        void ComputePixelScale()
+        {
+            float sw = Mathf.Max(1, Screen.width), sh = Mathf.Max(1, Screen.height);
+            // sama dengan CanvasScaler: ScaleWithScreenSize, referensi 1920x1080, match 0.5
+            float canvasScale = Mathf.Pow(2f, Mathf.Lerp(Mathf.Log(sw / 1920f, 2f), Mathf.Log(sh / 1080f, 2f), 0.5f));
+            float texelPx = 2f * canvasScale;                         // piksel layar per texel pada ukuran ideal
+            int n = Mathf.Max(1, Mathf.FloorToInt(texelPx + 0.25f));  // dibulatkan ke bawah (sedikit toleransi)
+            // texel = setengah piksel kartu, jadi 1 piksel kartu = 2n piksel layar = 2n / canvasScale unit UI
+            CardScale = Mathf.Min(2f * n / canvasScale, 4.6f);
+            int m = Mathf.Max(1, n - 1);
+            SmallScale = n > 1 ? 2f * m / canvasScale : CardScale;
+        }
         Font font, titleFont;
         RectTransform root, cardRow, buttonRow, extraRow;
         Text titleText, subText, infoText;
@@ -92,6 +108,8 @@ namespace CrownCatacombs.Cards
             scaler.referenceResolution = new Vector2(1920f, 1080f);
             scaler.matchWidthOrHeight = 0.5f;
             gameObject.AddComponent<GraphicRaycaster>();
+            canvas.pixelPerfect = true;          // posisi gambar dibulatkan ke piksel layar
+            ComputePixelScale();
 
             root = Rect("Root", transform);
             Stretch(root);
@@ -229,7 +247,7 @@ namespace CrownCatacombs.Cards
             ClearChildren(buttonRow);
             cardRow.gameObject.SetActive(false);
             infoText.text = $"Pilih kartu pasif yang diganti dengan {incoming.Card.displayName} {CardDatabase.Roman(incoming.Tier)}";
-            const float small = 3f;
+            float small = SmallScale;
             float spacing = CardFace.W * small + 50f;
             var list = new List<CardFace>();
             for (int i = 0; i < SkillBook.PassiveSlotCount; i++)
@@ -399,11 +417,15 @@ namespace CrownCatacombs.Cards
         }
     }
 
-    // Kartu yang bisa diklik: membesar sedikit saat kursor di atasnya.
+    // Kartu yang bisa diklik: sedikit terangkat saat kursor di atasnya.
+    // (Tidak diperbesar, supaya piksel kartu tetap pas dengan piksel layar.)
     public class CardHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
     {
         public Action onClick;
         bool over;
+        RectTransform face;
+        Image faceImage;
+        float lift;
 
         public void OnPointerEnter(PointerEventData e) { over = true; }
         public void OnPointerExit(PointerEventData e) { over = false; }
@@ -411,11 +433,16 @@ namespace CrownCatacombs.Cards
 
         void Update()
         {
-            float target = over ? 1.06f : 1f;
-            float s = transform.localScale.y;
-            if (Mathf.Abs(transform.localScale.x - transform.localScale.y) > 0.01f) return;   // sedang dibalik
-            s = Mathf.MoveTowards(s, target, Time.unscaledDeltaTime * 1.2f);
-            transform.localScale = new Vector3(s, s, 1f);
+            if (face == null)
+            {
+                var t = transform.Find("Face");
+                if (t == null) return;
+                face = (RectTransform)t;
+                faceImage = t.GetComponent<Image>();
+            }
+            lift = Mathf.MoveTowards(lift, over ? 14f : 0f, Time.unscaledDeltaTime * 120f);
+            face.anchoredPosition = new Vector2(0f, Mathf.Round(lift));
+            if (faceImage != null) faceImage.color = over ? new Color(1f, 1f, 0.92f) : Color.white;
         }
     }
 }

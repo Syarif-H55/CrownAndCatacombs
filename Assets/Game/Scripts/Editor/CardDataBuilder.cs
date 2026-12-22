@@ -73,7 +73,7 @@ namespace CrownCatacombs.EditorTools
             {
                 var sd = MakeCard(dataDir + "/Active/" + d.name.Replace("'", "") + ".asset", d);
                 // face_<id>.png = kartu lengkap dengan teks piksel (Art/Cards/Faces). card_<id>.png = tanpa teks (cadangan).
-                var face = FindSprite("face_" + d.id, mip: true);
+                var face = FindSprite("face_" + d.id);
                 sd.faceHasText = face != null;
                 sd.cardArt = face != null ? face : FindSprite("card_" + d.id);
                 sd.icon = FindSprite("art_" + d.id);
@@ -87,7 +87,7 @@ namespace CrownCatacombs.EditorTools
                 // Kartu pasif: face_<id>_1/2/3.png untuk tingkat I, II, III. Ilustrasi (art_<id>.png) menyusul.
                 sd.tierFaces = new Sprite[3];
                 bool all = true;
-                for (int t = 0; t < 3; t++) { sd.tierFaces[t] = FindSprite("face_" + d.id + "_" + (t + 1), mip: true); all &= sd.tierFaces[t] != null; }
+                for (int t = 0; t < 3; t++) { sd.tierFaces[t] = FindSprite("face_" + d.id + "_" + (t + 1)); all &= sd.tierFaces[t] != null; }
                 sd.faceHasText = all;
                 sd.cardArt = sd.tierFaces[0];
                 sd.icon = FindSprite("art_" + d.id);
@@ -213,7 +213,9 @@ namespace CrownCatacombs.EditorTools
                     imp.spriteImportMode = SpriteImportMode.Single;
                     imp.filterMode = FilterMode.Point;
                     imp.textureCompression = TextureImporterCompression.Uncompressed;
-                    imp.mipmapEnabled = mip;       // kartu besar yang diperkecil di layar kecil tetap rapi
+                    imp.mipmapEnabled = mip;       // tanpa mipmap: setelan Texture Quality "Half Res" tidak ikut memburamkan kartu
+                    imp.maxTextureSize = Mathf.Max(imp.maxTextureSize, 2048);
+                    imp.npotScale = TextureImporterNPOTScale.None;
                     imp.alphaIsTransparency = true;
                     imp.SaveAndReimport();
                 }
