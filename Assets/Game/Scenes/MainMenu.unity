@@ -1986,7 +1986,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e0612ca06529b546be850d384ffe586, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CrownCatacombs.UI.MainMenuController
-  newGameScene: Stage1
+  newGameScene: Opening
   newGameButton: {fileID: 512397393}
   loadGameButton: {fileID: 1008321713}
   optionsButton: {fileID: 737787559}
