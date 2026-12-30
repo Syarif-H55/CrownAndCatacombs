@@ -5401,7 +5401,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CrownCatacombs.Core.StageFlow
   stageLabel: Stage 3
   stageName: Crystal Sanctum
-  nextScene: 
+  nextScene: Closing
   nextLabel: 
   nextName: 
   menuScene: MainMenu
