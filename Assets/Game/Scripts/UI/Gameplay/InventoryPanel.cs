@@ -256,6 +256,7 @@ namespace CrownCatacombs.UI
         {
             var inv = Inv;
             if (inv == null || selectedIndex < 0) return;
+            CrownCatacombs.Audio.AudioManager.Play(CrownCatacombs.Audio.Sfx.UseItem);
             var slot = inv.Slots[selectedIndex];
             if (slot.IsEmpty || !slot.item.IsUsable) return;
             var stats = manager != null ? manager.Stats : null;

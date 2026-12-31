@@ -1,0 +1,234 @@
+"""Procedural SFX for Crown & Catacombs. 44.1 kHz 16-bit mono WAV, original work (free to commit)."""
+import wave, numpy as np
+from scipy.signal import butter, sosfilt, fftconvolve
+SR = 44100
+OUT = '/home/claude/sfxgen/out'
+rng = np.random.default_rng(7)
+
+def T(sec): return np.arange(int(SR * sec)) / SR
+def N(sec): return rng.standard_normal(int(SR * sec))
+def env(n, a, d, hold=0.0):
+    t = np.arange(n) / SR
+    e = np.clip(t / max(a, 1e-4), 0, 1)
+    return e * np.where(t < a + hold, 1.0, np.exp(-(t - a - hold) / d))
+def adsr(n, a, peak_at, release):
+    t = np.arange(n) / SR; dur = n / SR
+    up = np.clip(t / a, 0, 1)
+    down = np.clip((dur - t) / release, 0, 1)
+    return up * down
+def bp(x, lo, hi, order=2): return sosfilt(butter(order, [lo, hi], 'band', fs=SR, output='sos'), x)
+def lp(x, f, order=2): return sosfilt(butter(order, f, 'low', fs=SR, output='sos'), x)
+def hp(x, f, order=2): return sosfilt(butter(order, f, 'high', fs=SR, output='sos'), x)
+def sweep_bp(x, f0, f1, q=0.25, steps=40):
+    """band-pass noise whose centre glides f0 -> f1 (whoosh)."""
+    out = np.zeros_like(x); n = len(x); seg = n // steps
+    win = np.hanning(seg * 2)
+    for i in range(steps):
+        c = f0 * (f1 / f0) ** (i / (steps - 1))
+        lo, hi = max(40, c * (1 - q)), min(SR / 2 - 100, c * (1 + q))
+        s0 = max(0, i * seg - seg // 2); s1 = min(n, s0 + seg * 2)
+        chunk = bp(x[s0:s1], lo, hi)
+        out[s0:s1] += chunk * win[: s1 - s0]
+    return out
+def tone(freq, sec, kind='sin', phase=0):
+    t = T(sec)
+    if np.ndim(freq):
+        f = np.asarray(freq, float)
+        f = np.concatenate([f, np.full(max(0, len(t) - len(f)), f[-1])])[: len(t)]
+    else: f = np.full(t.shape, freq)
+    ph = 2 * np.pi * np.cumsum(f) / SR + phase
+    if kind == 'sin': return np.sin(ph)
+    if kind == 'saw': return 2 * ((ph / (2 * np.pi)) % 1) - 1
+    if kind == 'sq': return np.sign(np.sin(ph))
+    if kind == 'tri': return 2 * np.abs(2 * ((ph / (2 * np.pi)) % 1) - 1) - 1
+def glide(f0, f1, sec, curve=1.0):
+    t = np.linspace(0, 1, int(SR * sec)) ** curve
+    return f0 * (f1 / f0) ** t
+def bell(freqs, sec, decay, amps=None):
+    t = T(sec); amps = amps or [1.0 / (i + 1) for i in range(len(freqs))]
+    return sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t / (decay * (1 - 0.1 * i))) for i, (f, a) in enumerate(zip(freqs, amps)))
+def pad(x, sec):
+    n = int(SR * sec)
+    return np.concatenate([x, np.zeros(max(0, n - len(x)))])[:max(n, len(x))]
+def mix(*parts):
+    n = max(len(p) for p in parts); out = np.zeros(n)
+    for p in parts: out[:len(p)] += p
+    return out
+def at(x, sec, total=None):
+    k = int(SR * sec); y = np.concatenate([np.zeros(k), x])
+    return pad(y, total) if total else y
+def reverb(x, size=0.6, wet=0.25, bright=4000):
+    n = int(SR * size)
+    ir = rng.standard_normal(n) * np.exp(-np.arange(n) / (SR * size / 5))
+    ir = lp(ir, bright); ir /= np.sqrt(np.sum(ir ** 2))
+    y = fftconvolve(x, ir)[: len(x) + n]
+    out = wet * y; out[: len(x)] += x
+    return out
+def dist(x, k=3): return np.tanh(k * x) / np.tanh(k)
+def crackle(sec, density=60, bright=3000):
+    x = np.zeros(int(SR * sec))
+    for _ in range(int(density * sec)):
+        i = rng.integers(0, len(x) - 400)
+        L = rng.integers(40, 300)
+        x[i:i + L] += rng.standard_normal(L) * np.exp(-np.arange(L) / (L / 4)) * rng.uniform(0.3, 1)
+    return lp(hp(x, bright * 0.3), 6000)
+def save(name, x, peak=0.8):
+    x = lp(np.asarray(x, float), 9000, 2); x = x - np.mean(x[: min(len(x), 64)]) * 0
+    m = np.max(np.abs(x)) + 1e-9; x = x / m * peak
+    fade = int(SR * 0.006); x[-fade:] *= np.linspace(1, 0, fade); x[:32] *= np.linspace(0, 1, 32)
+    with wave.open(f'{OUT}/{name}.wav', 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
+
+# ---------- shared building blocks ----------
+def whoosh(sec=0.24, f0=500, f1=2600, f2=None, q=0.3):
+    x = N(sec)
+    s = sweep_bp(x, f0, f1, q)
+    if f2: s = s * 0.6 + sweep_bp(x, f1, f2, q) * 0.0
+    e = np.sin(np.pi * np.clip(np.arange(len(x)) / len(x), 0, 1)) ** 1.6
+    return s * e
+def thump(sec=0.25, f0=120, f1=45, decay=0.06):
+    return tone(glide(f0, f1, sec, 0.5), sec) * env(int(SR * sec), 0.001, decay)
+def clank(sec=0.6, base=880, decay=0.18):
+    return bell([base, base * 2.76, base * 5.40, base * 8.93], sec, decay, [1, 0.6, 0.35, 0.2])
+def stonehit(sec=0.2):
+    n = int(SR * sec)
+    return lp(N(sec), 1800) * env(n, 0.001, 0.025) + 0.8 * thump(sec, 160, 60, 0.04)
+
+# ================= UI =================
+save('ui_hover', bell([1650, 2730, 4210], 0.09, 0.02) , 0.32)
+save('ui_confirm', mix(stonehit(0.22) * 0.8, at(clank(0.4, 1320, 0.09), 0.005) * 0.5), 0.7)
+x = mix(bell([880, 1760], 0.35, 0.06), at(bell([660, 1320], 0.3, 0.08), 0.09))
+save('ui_decline', x, 0.55)
+d = tone(140, 0.32, 'sq') * env(int(SR * 0.32), 0.002, 0.2)
+d = lp(mix(d[: int(SR * 0.12)], at(tone(110, 0.2, 'sq') * env(int(SR * 0.2), 0.002, 0.1), 0.14)), 1500)
+save('ui_denied', d, 0.45)
+# panel open: book / parchment flap + soft thud
+x = mix(whoosh(0.18, 1500, 5000) * 0.7, at(stonehit(0.15) * 0.5, 0.12))
+save('ui_pause', x, 0.55)
+x = mix(whoosh(0.16, 4000, 1200) * 0.6, at(stonehit(0.12) * 0.4, 0.1))
+save('ui_unpause', x, 0.5)
+# use item / potion: cork pop + glug + sparkle
+pop = tone(glide(900, 300, 0.05), 0.05) * env(int(SR * 0.05), 0.0005, 0.012)
+glug = mix(*[at(tone(glide(220 + 40 * i, 420 + 60 * i, 0.07), 0.07) * env(int(SR * 0.07), 0.003, 0.025) * lp(np.ones(int(SR*0.07)),2000), 0.08 + 0.085 * i) for i in range(3)])
+spark = at(bell([2400, 3200, 4800], 0.4, 0.08) * 0.35, 0.33)
+save('use_item_potion', mix(pop, glug, spark), 0.6)
+
+# ================= Player =================
+for i in range(4):
+    n = int(SR * 0.16)
+    grit = bp(N(0.16), 300 + 120 * i, 2500 + 300 * i) * env(n, 0.001, 0.018)
+    body = thump(0.16, 110 + 15 * i, 55, 0.03)
+    save(f'footstep_stone_{i+1}', mix(grit * 0.9, body * 0.7), 0.5)
+for i in range(3):
+    save(f'swing_{i+1}', whoosh(0.2 + 0.02 * i, 420 + 80 * i, 2800 + 300 * i, q=0.28), 0.6)
+x = mix(whoosh(0.32, 300, 3200, q=0.32), at(clank(0.5, 1180, 0.12) * 0.25, 0.12))
+save('swing_finisher', x, 0.7)
+# heavy charged: rising shimmer ending on a bright ping
+sh = tone(glide(400, 1200, 0.35), 0.35, 'saw') * adsr(int(SR * 0.35), 0.2, 0, 0.05)
+sh = bp(sh, 500, 4000) * 0.4
+save('heavy_charged', mix(sh, at(bell([1568, 2349, 3136], 0.6, 0.15), 0.3)), 0.6)
+x = mix(whoosh(0.4, 250, 2400, q=0.35) * 1.0, at(thump(0.45, 90, 35, 0.12), 0.18) * 1.2, at(lp(N(0.3), 900) * env(int(SR*0.3), 0.001, 0.05), 0.18) * 0.8)
+save('heavy_release_impact', dist(x * 0.9, 2), 0.85)
+for i in range(3):
+    n = int(SR * 0.22)
+    crack = bp(N(0.22), 1200, 4500) * env(n, 0.0005, 0.010)
+    body = lp(N(0.22), 700) * env(n, 0.001, 0.04)
+    save(f'hit_{i+1}', dist(mix(crack * 0.9, body * 1.2, thump(0.22, 150 + 20 * i, 55, 0.05)), 2.2), 0.75)
+for i in range(2):
+    n = int(SR * 0.35)
+    grunt = bp(tone(glide(190 - 20 * i, 120, 0.3), 0.3, 'saw'), 300, 1100) * env(int(SR * 0.3), 0.01, 0.1)
+    save(f'flesh_hurt_{i+1}', mix(dist(lp(N(0.35), 900) * env(n, 0.001, 0.05) * 1.3, 2), thump(0.3, 130, 50, 0.06), grunt * 0.45), 0.75)
+save('miss_evade_dodge', whoosh(0.22, 1800, 600, q=0.4) * 0.9 + whoosh(0.22, 2500, 1200, q=0.2) * 0.4, 0.6)
+# parry ready: short metallic "shing" scrape
+sc = bp(N(0.28), 3000, 9000) * env(int(SR * 0.28), 0.01, 0.08)
+save('parry_try', mix(sc, bell([2637, 3951], 0.28, 0.05) * 0.3), 0.5)
+# parry success: bright clang + sparks
+cl = clank(1.0, 1046, 0.3) + clank(1.0, 1396, 0.22) * 0.5
+save('block_parry_success', reverb(mix(cl, hp(N(0.05), 3000) * 1.5, crackle(0.3, 80, 3000) * 0.12), 0.5, 0.2), 0.85)
+x = mix(thump(0.6, 100, 30, 0.2) * 1.2, at(tone(glide(330, 110, 1.2), 1.2, 'tri') * env(int(SR * 1.2), 0.05, 0.5) * 0.4, 0.1))
+save('player_death_defeat', reverb(x, 0.8, 0.3), 0.75)
+# game over: dark descending minor chord
+ch = sum(tone(glide(f, f * 0.94, 2.6), 2.6, 'saw') for f in [110, 130.8, 164.8, 55])
+ch = lp(ch, 900) * adsr(int(SR * 2.6), 0.15, 0, 1.4)
+save('game_over', reverb(ch, 1.2, 0.35, 2500), 0.7)
+
+# ================= Enemies =================
+# alert: short bone rattle / hiss
+ra = mix(*[at(bp(N(0.03), 1200, 5000) * env(int(SR * 0.03), 0.0005, 0.006), 0.03 * i + rng.uniform(0, 0.01)) for i in range(7)])
+save('encounter_enemy_alert', mix(ra, bp(N(0.35), 2500, 7000) * env(int(SR * 0.35), 0.05, 0.1) * 0.25), 0.45)
+# windup: blade drawn / rising scrape
+sc = sweep_bp(N(0.35), 1500, 6000, 0.15) * adsr(int(SR * 0.35), 0.25, 0, 0.05)
+save('unsheathe_enemy_windup', mix(sc, at(bell([3136], 0.2, 0.05) * 0.3, 0.3)), 0.5)
+save('skeleton_slash', mix(whoosh(0.22, 600, 3000), at(mix(*[at(bp(N(0.02),1500,6000)*env(int(SR*0.02),0.0005,0.005), 0.025*i) for i in range(4)]) * 0.6, 0.15)), 0.65)
+growl = dist(bp(tone(glide(90, 70, 0.45), 0.45, 'saw') * (1 + 0.6 * np.sin(2 * np.pi * 28 * T(0.45))), 150, 900) * env(int(SR * 0.45), 0.02, 0.2), 3)
+save('claw_ghoul_lunge', mix(growl * 0.8, at(whoosh(0.25, 400, 2200), 0.12)), 0.75)
+mag = sum(tone(glide(220 * r, 660 * r, 0.55), 0.55, 'saw') for r in [1, 1.007, 1.5])
+mag = bp(mag, 400, 3500) * adsr(int(SR * 0.55), 0.3, 0, 0.15)
+save('poison_cultist_cast', reverb(mix(mag * 0.5, bell([1760, 2640], 0.55, 0.12) * 0.25), 0.5, 0.3), 0.6)
+pop = mix(lp(N(0.25), 2500) * env(int(SR * 0.25), 0.001, 0.04), tone(glide(900, 150, 0.2), 0.2) * env(int(SR * 0.2), 0.001, 0.06) * 0.8)
+save('impact_orb_burst', reverb(pop, 0.4, 0.25), 0.65)
+for i in range(2):
+    clat = mix(*[at(bp(N(0.04), 900 + 300 * k, 4000) * env(int(SR * 0.04), 0.0005, 0.012) * rng.uniform(0.4, 1), 0.05 + 0.04 * k + rng.uniform(0, 0.02)) for k in range(9)])
+    save(f'enemy_death_{i+1}', reverb(mix(thump(0.5, 120, 40, 0.1), clat * 0.7, lp(N(0.6), 600) * env(int(SR * 0.6), 0.01, 0.2) * 0.4), 0.6, 0.25), 0.75)
+
+# ================= Demon King =================
+def roar(sec, f0, f1, bright=1400):
+    f = glide(f0, f1, sec, 0.7)
+    v = sum(tone(f * r, sec, 'saw') for r in [1, 1.01, 0.5])
+    v = v * (1 + 0.4 * np.sin(2 * np.pi * 23 * T(sec)))
+    v = bp(v, 100, bright) + 0.35 * bp(N(sec), 300, 2500)
+    return dist(v * adsr(len(v), 0.15, 0, sec * 0.5), 2.5)
+save('boss_awaken', reverb(mix(roar(2.2, 70, 55), lp(N(2.4), 120) * adsr(int(SR * 2.4), 0.3, 0, 1.2) * 1.5), 1.2, 0.35), 0.85)
+save('boss_slash', reverb(mix(whoosh(0.35, 250, 2600, q=0.35) * 1.2, at(clank(0.6, 523, 0.15) * 0.35, 0.15), at(thump(0.3, 90, 35, 0.08), 0.15)), 0.5, 0.2), 0.85)
+save('boss_dash_flee', mix(whoosh(0.45, 150, 1600, q=0.45) * 1.2, lp(N(0.45), 300) * adsr(int(SR * 0.45), 0.05, 0, 0.2) * 0.8), 0.8)
+boom = mix(tone(glide(80, 28, 1.4), 1.4) * env(int(SR * 1.4), 0.002, 0.45) * 1.5, lp(N(1.2), 1600) * env(int(SR * 1.2), 0.002, 0.25), crackle(1.0, 120, 2500) * 0.35)
+save('boss_nova_thunder', reverb(dist(boom, 2), 1.4, 0.35, 2500), 0.9)
+save('boss_phase2_debuff', reverb(mix(roar(1.6, 95, 70, 2000), at(boom * 0.5, 0.0)), 1.0, 0.3), 0.85)
+save('boss_death', reverb(mix(roar(3.0, 85, 35, 1200), at(boom * 0.7, 0.8), lp(N(3.2), 200) * adsr(int(SR * 3.2), 0.4, 0, 2) ), 1.6, 0.4), 0.85)
+
+# ================= Cards =================
+def flick(): return bp(N(0.06), 2000, 7000) * env(int(SR * 0.06), 0.001, 0.012)
+save('card_flip', mix(flick(), at(flick() * 0.6, 0.045), at(bell([2093], 0.15, 0.04) * 0.15, 0.06)), 0.5)
+save('card_pick_confirm', mix(bell([1318.5, 1975.5, 2637], 0.6, 0.18), at(bell([1760, 2637], 0.5, 0.15) * 0.7, 0.08)), 0.6)
+# chest: creak (friction) + latch clack + small sparkle
+f = glide(180, 120, 0.7) * (1 + 0.05 * np.sin(2 * np.pi * 7 * T(0.7)))
+creak = bp(tone(f, 0.7, 'saw') * (rng.random(int(SR * 0.7)) < 0.25), 200, 2500) * adsr(int(SR * 0.7), 0.1, 0, 0.2)
+save('chest_open', mix(stonehit(0.15) * 0.6, at(creak * 0.8, 0.08), at(bell([2093, 3136, 4186], 0.8, 0.2) * 0.25, 0.65)), 0.7)
+save('reroll_shuffle', mix(*[at(flick() * rng.uniform(0.5, 1), 0.035 * k) for k in range(8)]), 0.5)
+save('discard_decline', mix(whoosh(0.25, 3000, 700, q=0.35) * 0.8, at(flick(), 0.0)), 0.5)
+arp = mix(*[at(bell([f, f * 2], 0.5, 0.15), 0.08 * k) for k, f in enumerate([523, 659, 784, 1046])])
+save('passive_upgrade_level_up', reverb(arp, 0.6, 0.3), 0.6)
+fire = mix(whoosh(0.5, 200, 1800, q=0.5), lp(N(0.6), 700) * adsr(int(SR * 0.6), 0.05, 0, 0.3) * 0.8, crackle(0.6, 90, 2500) * 0.6)
+save('fire_cast', fire, 0.75)
+save('fire_explosion', reverb(dist(mix(tone(glide(110, 35, 0.9), 0.9) * env(int(SR * 0.9), 0.001, 0.25) * 1.3, lp(N(0.8), 2200) * env(int(SR * 0.8), 0.001, 0.12), crackle(0.8, 150, 2500) * 0.5), 2.2), 0.7, 0.25), 0.85)
+save('fire_burn_start', mix(hp(N(0.4), 800) * env(int(SR * 0.4), 0.01, 0.08) * 0.6, crackle(0.5, 120, 3000) * 0.8, lp(N(0.4), 500) * env(int(SR*0.4),0.02,0.15)*0.6), 0.55)
+sq = lp(N(0.4), 900) * (1 + 0.8 * np.sin(2 * np.pi * 14 * T(0.4))) * env(int(SR * 0.4), 0.01, 0.12)
+save('blood_flesh_cast', mix(dist(sq, 2), tone(glide(220, 90, 0.4), 0.4, 'tri') * env(int(SR * 0.4), 0.01, 0.15) * 0.5, at(bell([196, 233], 0.8, 0.3) * 0.3, 0.05)), 0.7)
+ch = mix(*[at(bell([f, f * 2.01], 1.0, 0.35), 0.06 * k) for k, f in enumerate([659, 830.6, 987.8, 1318.5])])
+save('healing', reverb(mix(ch, hp(N(1.0), 5000) * env(int(SR * 1.0), 0.2, 0.3) * 0.08), 0.8, 0.35), 0.55)
+pw = sum(tone(glide(f * 0.8, f, 0.6), 0.8, 'saw') for f in [130.8, 196, 261.6])
+save('attack_buff', reverb(mix(lp(pw, 1800) * adsr(int(SR * 0.8), 0.08, 0, 0.4) * 0.6, at(bell([1046, 1568], 0.6, 0.2) * 0.3, 0.3)), 0.7, 0.3), 0.7)
+save('defense_buff', reverb(mix(clank(1.2, 392, 0.45), clank(1.2, 587, 0.35) * 0.5, lp(N(0.3), 500) * env(int(SR * 0.3), 0.01, 0.08) * 0.5), 0.8, 0.3), 0.7)
+cu = sum(tone(glide(f, f * 0.8, 1.0), 1.0, 'saw') for f in [233, 246.9, 349.2])
+whisper = bp(N(1.0), 1500, 6000) * (0.5 + 0.5 * np.sin(2 * np.pi * 9 * T(1.0))) * adsr(int(SR * 1.0), 0.2, 0, 0.4)
+save('debuff_curse', reverb(lp(cu, 1200) * adsr(int(SR * 1.0), 0.1, 0, 0.5) * 0.5 + whisper * 0.4, 0.9, 0.35), 0.65)
+w = whoosh(0.35, 3000, 400, q=0.35)[::-1]
+save('wind_shadow_step', reverb(mix(w, at(lp(N(0.2), 600) * env(int(SR * 0.2), 0.001, 0.05) * 0.5, 0.33)), 0.5, 0.3), 0.65)
+save('sleep_stealth', reverb(mix(whoosh(0.6, 2500, 500, q=0.5) * 0.6, bp(N(0.6), 4000, 9000) * adsr(int(SR * 0.6), 0.1, 0, 0.4) * 0.15), 0.8, 0.35), 0.5)
+rv = mix(*[tone(glide(f * 0.5, f, 1.2, 0.4), 1.6, 'tri') * adsr(int(SR * 1.6), 0.4, 0, 0.8) for f in [523, 659, 784, 1046]])
+save('revive', reverb(mix(rv * 0.5, at(bell([2093, 3136], 1.0, 0.3) * 0.4, 0.9)), 1.0, 0.4), 0.7)
+
+# ================= Stage =================
+save('stage_start_toll', reverb(mix(bell([98, 196.7, 271, 393, 527], 3.0, 0.9, [1, .55, .35, .25, .15]), lp(N(0.1), 500) * env(int(SR*0.1),0.001,0.03)), 1.5, 0.35), 0.7)
+keys = mix(*[at(bell([2400 + 500 * k, 3700 + 300 * k], 0.25, 0.04) * rng.uniform(0.5, 1), 0.04 * k + rng.uniform(0, 0.02)) for k in range(6)])
+save('key_pickup', mix(keys, at(bell([1568, 2093], 0.5, 0.15) * 0.4, 0.28)), 0.6)
+grind = lp(N(1.4), 400) * (1 + 0.3 * np.sin(2 * np.pi * 11 * T(1.4))) * adsr(int(SR * 1.4), 0.15, 0, 0.3)
+save('door_open', reverb(mix(grind * 1.2, at(thump(0.4, 90, 40, 0.1), 1.25)), 0.8, 0.3), 0.75)
+arp = mix(*[at(bell([f, f * 2, f * 3], 1.4, 0.45), 0.14 * k) for k, f in enumerate([523, 659, 784, 1046, 1318])])
+save('princess_freed_fanfare', reverb(arp, 1.0, 0.35), 0.65)
+# victory jingle: I - IV - V - I brass-ish
+def chord(fs, sec): return lp(sum(tone(f, sec, 'saw') + 0.5 * tone(f * 2, sec, 'tri') for f in fs), 2200) * adsr(int(SR * sec), 0.03, 0, sec * 0.5)
+v = mix(chord([261.6, 329.6, 392], 0.45), at(chord([349.2, 440, 523.3], 0.45), 0.42), at(chord([392, 493.9, 587.3], 0.45), 0.84), at(chord([523.3, 659.3, 784, 261.6], 1.8), 1.26))
+save('victory_fanfare', reverb(v, 1.2, 0.3), 0.7)
+print('done')

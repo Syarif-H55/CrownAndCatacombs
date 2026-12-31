@@ -6,6 +6,7 @@ using CrownCatacombs.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using CrownCatacombs.Audio;
 
 namespace CrownCatacombs.Cards
 {
@@ -68,6 +69,7 @@ namespace CrownCatacombs.Cards
             instance = ui;
             ui.Build(title, subtitle);
             ui.prevTimeScale = Time.timeScale > 0f ? Time.timeScale : 1f;
+            AudioManager.Play(Sfx.CardDeal);
             Time.timeScale = 0f;
             UIPanelManager.ModalOpen = true;
             return ui;
@@ -147,13 +149,14 @@ namespace CrownCatacombs.Cards
                 f.Root.anchoredPosition = new Vector2((i - (options.Count - 1) / 2f) * spacing, 0f);
                 f.ShowBack(true);
                 var card = options[i];
-                AddHover(f.gameObject, () => { if (chosen == null) chosen = card; });
+                AddHover(f.gameObject, () => { if (chosen == null) { chosen = card; AudioManager.Play(Sfx.CardPick); } });
                 faces.Add(f);
             }
             infoText.text = "";
 
             // masuk dari bawah lalu dibalik satu per satu
             yield return SlideIn(faces);
+            AudioManager.Play(Sfx.CardFan);
             for (int i = 0; i < faces.Count; i++)
             {
                 StartCoroutine(Flip(faces[i]));
@@ -205,9 +208,9 @@ namespace CrownCatacombs.Cards
                 else infoText.text = $"Slot pasif kosong: {SkillBook.PassiveSlotCount - RunState.FreePassiveSlotCount()} / {SkillBook.PassiveSlotCount} terisi";
 
                 int choice = -1;   // 0 ambil, 1 reroll, 2 buang
-                var take = MakeButton(buttonRow, upgrade ? "Naikkan" : "Ambil", () => choice = 0, !useless);
-                var re = MakeButton(buttonRow, rerollUsed ? "Reroll (habis)" : "Reroll (1x)", () => choice = 1, !rerollUsed);
-                var drop = MakeButton(buttonRow, "Buang", () => choice = 2, true);
+                var take = MakeButton(buttonRow, upgrade ? "Naikkan" : "Ambil", () => { choice = 0; AudioManager.Play(upgrade ? Sfx.PassiveUpgrade : Sfx.CardPick); }, !useless);
+                var re = MakeButton(buttonRow, rerollUsed ? "Reroll (habis)" : "Reroll (1x)", () => { choice = 1; AudioManager.Play(Sfx.Reroll); }, !rerollUsed);
+                var drop = MakeButton(buttonRow, "Buang", () => { choice = 2; AudioManager.Play(Sfx.Discard); }, true);
                 LayoutRow(buttonRow, new[] { take, re, drop }, 260f, 30f);
 
                 while (choice < 0) yield return null;
@@ -230,6 +233,7 @@ namespace CrownCatacombs.Cards
                 yield return ReplacePicker(face, r => replace = r);
                 while (replace == -2) yield return null;
                 if (replace == -1) { cardRow.gameObject.SetActive(true); continue; }   // kembali ke pilihan awal
+                AudioManager.Play(Sfx.CardReplace);
                 RunState.SetPassive(replace, current.card, current.tier, book);
                 cardRow.gameObject.SetActive(true);
                 ClearChildren(extraRow);
@@ -256,10 +260,10 @@ namespace CrownCatacombs.Cards
                 var f = CardFace.Create(extraRow, p.card, p.tier, small);
                 f.Root.anchoredPosition = new Vector2((i - 1) * spacing, 20f);
                 int idx = i;
-                AddHover(f.gameObject, () => onPick(idx));
+                AddHover(f.gameObject, () => { AudioManager.Play(Sfx.CardPick); onPick(idx); });
                 list.Add(f);
             }
-            var cancel = MakeButton(buttonRow, "Batal", () => onPick(-1), true);
+            var cancel = MakeButton(buttonRow, "Batal", () => { AudioManager.Play(Sfx.UiBack); onPick(-1); }, true);
             LayoutRow(buttonRow, new[] { cancel }, 260f, 0f);
             yield return SlideIn(list);
         }
@@ -292,6 +296,7 @@ namespace CrownCatacombs.Cards
 
         IEnumerator Flip(CardFace f)
         {
+            AudioManager.Play(Sfx.CardFlip);
             const float half = 0.16f;
             for (float t = 0f; t < 1f; t += Time.unscaledDeltaTime / half)
             {
@@ -427,7 +432,7 @@ namespace CrownCatacombs.Cards
         Image faceImage;
         float lift;
 
-        public void OnPointerEnter(PointerEventData e) { over = true; }
+        public void OnPointerEnter(PointerEventData e) { over = true; AudioManager.Play(Sfx.UiHover); }
         public void OnPointerExit(PointerEventData e) { over = false; }
         public void OnPointerClick(PointerEventData e) { onClick?.Invoke(); }
 

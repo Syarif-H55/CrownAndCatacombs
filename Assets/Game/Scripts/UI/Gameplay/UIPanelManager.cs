@@ -137,6 +137,7 @@ namespace CrownCatacombs.UI
         public void Open(UIPanel p)
         {
             if (p == null) return;
+            CrownCatacombs.Audio.AudioManager.Play(CrownCatacombs.Audio.Sfx.PanelOpen);
             if (current != null) current.Hide();
             else if (pauseWhileOpen) { prevTimeScale = Time.timeScale; Time.timeScale = 0f; }
             current = p;
@@ -147,6 +148,7 @@ namespace CrownCatacombs.UI
         public void Close(UIPanel p)
         {
             if (p == null || current != p) return;
+            CrownCatacombs.Audio.AudioManager.Play(CrownCatacombs.Audio.Sfx.PanelClose);
             p.Hide();
             current = null;
             if (dimBackground != null) dimBackground.SetActive(false);

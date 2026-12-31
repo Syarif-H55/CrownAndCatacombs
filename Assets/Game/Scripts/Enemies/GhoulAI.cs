@@ -5,6 +5,8 @@ namespace CrownCatacombs.Enemies
     // Ghoul: berlari cepat mendekat, merunduk (kedip merah), lalu menerjang lurus ke posisi pemain.
     public class GhoulAI : EnemyBase
     {
+        protected override CrownCatacombs.Audio.Sfx AttackSound => CrownCatacombs.Audio.Sfx.GhoulLunge;
+
         public float lungeTrigger = 2.2f;     // jarak mulai merunduk (petak)
         public float windup = 0.45f;
         public float lungeSpeed = 6.5f;

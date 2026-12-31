@@ -1,6 +1,7 @@
 using CrownCatacombs.Cards;
 using CrownCatacombs.Combat;
 using UnityEngine;
+using CrownCatacombs.Audio;
 
 namespace CrownCatacombs.Enemies
 {
@@ -61,6 +62,7 @@ namespace CrownCatacombs.Enemies
         {
             base.Awake();
             useFlipX = false;
+            hp.deathSound = Sfx.BossDeath;
             directionSuffix = "_down";
             hp.destroyDelay = 3f;
             hp.knockbackResist = 0.9f;
@@ -142,12 +144,16 @@ namespace CrownCatacombs.Enemies
             awake = true;
             emergeTimer = 0f;
             bar = BossBar.Show("RAJA IBLIS");
+            AudioManager.Play(Sfx.BossAwaken, transform.position);
+            AudioManager.PlayMusic(Music.Boss, 2f);
             BossBar.Say(portraitLaugh, "Raja Iblis", "Pangeran kecil... kau datang untuk mati di depan putrimu?");
         }
 
         void EnterPhase2()
         {
             phase2 = true;
+            AudioManager.Play(Sfx.BossPhase2, transform.position);
+            AudioManager.PlayMusic(Music.BossPhase2, 1.5f);
             moveSpeed = baseSpeed * 1.25f;
             slashWindup *= 0.8f; dashWindup *= 0.8f; dashCooldown *= 0.75f;
             nextNova = Time.time + 1.5f;
@@ -207,6 +213,9 @@ namespace CrownCatacombs.Enemies
                     break;
             }
         }
+
+        // tebasan / terjangan / nova punya suara sendiri
+        protected override Sfx AttackSound => move == Move.Slash ? Sfx.BossSlash : move == Move.Dash ? Sfx.BossDash : Sfx.BossNova;
 
         void Begin(Move m)
         {
@@ -278,6 +287,7 @@ namespace CrownCatacombs.Enemies
         protected override void OnDeath()
         {
             base.OnDeath();
+            AudioManager.StopMusic(2.5f);
             if (bar != null) bar.Hide(2.5f);
             BossBar.Say(portraitHurt, "Raja Iblis", "Tidak... mungkin... mahkota ini... milikku...");
             CombatFx.Ring(transform.position, new Color(0.75f, 0.3f, 1f, 0.95f), 0.5f, 5f, 1f);

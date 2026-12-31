@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using CrownCatacombs.Audio;
 
 namespace CrownCatacombs.Combat
 {
@@ -31,6 +32,7 @@ namespace CrownCatacombs.Combat
         [NonSerialized] public float damageTakenMultiplier = 1f;
         // Tidak bisa dilukai (misalnya boss yang belum bangkit).
         [NonSerialized] public bool invulnerable;
+        [NonSerialized] public Sfx deathSound = Sfx.EnemyDeath;
 
         Rigidbody2D rb;
 
@@ -52,7 +54,7 @@ namespace CrownCatacombs.Combat
             amount = Mathf.Max(1, Mathf.RoundToInt(amount * damageTakenMultiplier));
             CurrentHp = Mathf.Max(0, CurrentHp - amount);
             if (showDamageNumbers) CombatFx.Popup(transform.position, amount.ToString(), popupColor, popupSize);
-            if (flash) CombatFx.Flash(gameObject, new Color(1f, 0.55f, 0.55f), 0.1f);
+            if (flash) { CombatFx.Flash(gameObject, new Color(1f, 0.55f, 0.55f), 0.1f); AudioManager.Play(Sfx.HitEnemy, transform.position); }
             OnDamaged?.Invoke(amount);
             if (CurrentHp == 0) Die();
         }
@@ -85,6 +87,7 @@ namespace CrownCatacombs.Combat
         void Die()
         {
             IsDead = true;
+            AudioManager.Play(deathSound, transform.position);
             OnDied?.Invoke();
             OnAnyDied?.Invoke(this);
             if (destroyOnDeath) Destroy(gameObject, destroyDelay);

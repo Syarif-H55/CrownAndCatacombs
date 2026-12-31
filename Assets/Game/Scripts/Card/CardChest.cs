@@ -51,6 +51,7 @@ namespace CrownCatacombs.Cards
                 return;
             }
             opened = true;
+            CrownCatacombs.Audio.AudioManager.Play(CrownCatacombs.Audio.Sfx.ChestOpen, transform.position);
             prompt.SetActive(false);
             if (sprite != null) sprite.color = new Color(0.55f, 0.52f, 0.5f);
             CombatFx.Ring(transform.position, new Color(1f, 0.85f, 0.45f, 0.9f), 0.3f, 1.2f, 0.4f);
