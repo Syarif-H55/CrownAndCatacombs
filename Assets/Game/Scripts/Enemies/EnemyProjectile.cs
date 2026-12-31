@@ -59,6 +59,7 @@ namespace CrownCatacombs.Enemies
 
         void Burst()
         {
+            CrownCatacombs.Audio.AudioManager.Play(CrownCatacombs.Audio.Sfx.OrbBurst, transform.position);
             if (burstFrames != null && burstFrames.Length > 0 && sr != null)
             {
                 var go = new GameObject("OrbBurst");

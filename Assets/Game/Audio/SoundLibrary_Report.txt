@@ -1,0 +1,67 @@
+Sound Library: hasil pencocokan otomatis (12/31/2026 1:08:50 PM)
+Ditemukan 289 efek suara dan 7 musik di project.
+
+[OK]     UiHover         ui_hover
+[OK]     UiClick         ui_click_confirm
+[OK]     UiBack          ui_back_decline
+[OK]     UiDenied        ui_denied
+[OK]     PanelOpen       ui_pause
+[OK]     PanelClose      ui_unpause
+[OK]     UseItem         use_item_potion
+[OK]     Footstep        footstep00, footstep01, footstep02
+[OK]     Swing           swing_1, swing_2, swing_3
+[OK]     SwingFinisher   swing_finisher
+[OK]     HeavyCharged    heavy_charged
+[OK]     HeavyRelease    heavy_release_impact
+[OK]     HitEnemy        hit_1, hit_2, hit_3
+[OK]     PlayerHurt      player_hurt_flesh_1, player_hurt_flesh_2
+[OK]     Dodge           miss_evade_dodge
+[OK]     ParryTry        parry_try
+[OK]     ParrySuccess    block_parry_success
+[OK]     PlayerDeath     player_death_defeat
+[OK]     EnemyAlert      encounter_enemy_alert
+[OK]     EnemyWindup     unsheathe_enemy_windup
+[OK]     SkeletonSlash   skeleton_slash
+[OK]     GhoulLunge      claw_ghoul_lunge
+[OK]     CultistCast     poison_cultist_cast
+[OK]     OrbBurst        impact_orb_burst
+[OK]     EnemyDeath      enemy_death_1, enemy_death_2
+[OK]     BossAwaken      boss_awaken
+[OK]     BossSlash       boss_slash
+[OK]     BossDash        boss_dash_flee
+[OK]     BossNova        boss_nova_thunder
+[OK]     BossPhase2      boss_phase2_debuff
+[OK]     BossDeath       boss_death
+[OK]     CardFlip        cards_flip_01
+[OK]     CardPick        cards_deal_one_01
+[OK]     ChestOpen       chest_open
+[OK]     Reroll          cards_riffle_shuffle_01
+[OK]     Discard         cards_card_sweep_01
+[OK]     PassiveUpgrade  passive_upgrade_level_up
+[OK]     FireCast        fire_cast
+[OK]     Explosion       Explosion 0, Explosion 2, Explosion 3
+[OK]     BloodCast       blood_flesh_cast
+[OK]     Heal            healing
+[OK]     BuffAttack      attack_buff
+[OK]     BuffDefense     defense_buff
+[OK]     Curse           debuff_curse
+[OK]     ShadowStep      wind_shadow_step
+[OK]     Stealth         sleep_stealth
+[OK]     Revive          revive
+[OK]     BurnStart       fire_burn_start
+[OK]     StageStart      stage_start_toll
+[OK]     KeyPickup       key_pickup
+[OK]     DoorOpen        doorOpen_1, doorOpen_2, door_open
+[OK]     PrincessFreed   princess_freed_fanfare
+[OK]     Victory         victory_fanfare
+[OK]     GameOver        game_over
+[OK]     CardDeal        cards_deal_four_01
+[OK]     CardFan         cards_fan_spread_01
+[OK]     CardReplace     cards_deck_drop_01
+
+[KOSONG] Musik Stage1    beri nama file: stage1
+[KOSONG] Musik Stage2    beri nama file: stage2
+[KOSONG] Musik Stage3    beri nama file: stage3
+[OK]     Musik Boss      Boss_Phase1_Bloodbound Fight (Loop)
+[KOSONG] Musik BossPhase2beri nama file: boss phase 2
+[OK]     Musik Victory   Victory_Ambient_7

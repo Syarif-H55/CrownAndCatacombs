@@ -5,6 +5,7 @@ using CrownCatacombs.Gameplay;
 using CrownCatacombs.Player;
 using CrownCatacombs.UI;
 using UnityEngine;
+using CrownCatacombs.Audio;
 
 namespace CrownCatacombs.Combat
 {
@@ -187,6 +188,7 @@ namespace CrownCatacombs.Combat
 
             Vector2 aim = AimFlat();
             if (anim != null) { anim.FaceTowards(GameInput.MouseWorld()); anim.PlaySegment("combo", i * 2, 2); }
+            AudioManager.Play(i == 3 ? Sfx.SwingFinisher : Sfx.Swing, transform.position);
             controller.Slow(slashMoveSlow, 0.22f);
             int dmg = (comboDamage != null && i < comboDamage.Length) ? comboDamage[i] : 20;
             float kb = (comboKnockback != null && i < comboKnockback.Length) ? comboKnockback[i] : slashKnockback;
@@ -217,6 +219,7 @@ namespace CrownCatacombs.Combat
             if (!chargeReady && Time.time - chargeStart >= chargeTime)
             {
                 chargeReady = true;
+                AudioManager.Play(Sfx.HeavyCharged, transform.position);
                 CombatFx.Ring(transform.position + new Vector3(0f, 0.35f, 0f), new Color(1f, 0.9f, 0.5f, 0.9f), 0.4f, 1.1f, 0.3f);
             }
         }
@@ -229,6 +232,7 @@ namespace CrownCatacombs.Combat
             nextSlash = Time.time + heavyCooldown * cooldownMultiplier;
             Vector2 aim = AimFlat();
             if (anim != null) { anim.FaceTowards(GameInput.MouseWorld()); anim.PlaySegment("heavy", 2, 2); }
+            AudioManager.Play(Sfx.HeavyRelease, transform.position);
             controller.Slow(0.2f, 0.3f);
             StartCoroutine(SlashHit(aim, heavyDamage, heavyRadius, heavyRange, heavyKnockback, 0.05f));
         }
@@ -310,6 +314,7 @@ namespace CrownCatacombs.Combat
             if (Time.time < nextParry) return;
             nextParry = Time.time + parryCooldown * cooldownMultiplier;
             parryUntil = Time.time + parryWindow + parryWindowBonus;
+            AudioManager.Play(Sfx.ParryTry, transform.position);
             if (anim != null) anim.FaceTowards(GameInput.MouseWorld());
             CombatFx.Ring(transform.position + new Vector3(0f, 0.3f, 0f), new Color(0.55f, 0.8f, 1f, 0.7f), 0.6f, 0.9f, parryWindow);
             CombatFx.Flash(gameObject, new Color(0.7f, 0.85f, 1f), parryWindow);

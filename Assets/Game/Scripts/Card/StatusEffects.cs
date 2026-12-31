@@ -59,6 +59,7 @@ namespace CrownCatacombs.Cards
             if (fresh)
             {
                 CombatFx.Popup(transform.position + Vector3.up * 0.35f, "BURN", BurnText, 0.75f);
+                CrownCatacombs.Audio.AudioManager.Play(CrownCatacombs.Audio.Sfx.BurnStart, transform.position, 0.7f);
                 for (int i = 0; i < 4; i++) CardVfx.Flame(RandomOnBody(), 1.6f, transform);
             }
         }
@@ -68,6 +69,7 @@ namespace CrownCatacombs.Cards
             if (!IsCursed)
             {
                 CombatFx.Popup(transform.position + Vector3.up * 0.35f, "CURSED", new Color(0.75f, 0.55f, 1f), 0.75f);
+                CrownCatacombs.Audio.AudioManager.Play(CrownCatacombs.Audio.Sfx.Curse, transform.position, 0.6f);
                 CardVfx.Wisps(Center(), 5, 0.25f, transform);
             }
             curseUntil = Mathf.Max(curseUntil, Time.time + seconds);

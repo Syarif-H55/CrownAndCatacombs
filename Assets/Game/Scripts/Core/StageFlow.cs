@@ -145,6 +145,9 @@ namespace CrownCatacombs.Core
         IEnumerator DeathRoutine()
         {
             dying = true;
+            CrownCatacombs.Audio.AudioManager.Play(CrownCatacombs.Audio.Sfx.PlayerDeath);
+            CrownCatacombs.Audio.AudioManager.Play(CrownCatacombs.Audio.Sfx.GameOver);
+            CrownCatacombs.Audio.AudioManager.DuckMusic(0.25f, deathDelay + 1.5f);
             if (playerBody != null) { playerBody.linearVelocity = Vector2.zero; playerBody.simulated = false; }   // pemain tidak bisa bergerak
             if (anim != null) anim.Die();
             yield return new WaitForSeconds(deathDelay);

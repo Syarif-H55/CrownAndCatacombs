@@ -5,6 +5,8 @@ namespace CrownCatacombs.Enemies
     // Cultist: menjaga jarak, lalu menembakkan bola sihir ke arah pemain.
     public class CultistAI : EnemyBase
     {
+        protected override CrownCatacombs.Audio.Sfx AttackSound => CrownCatacombs.Audio.Sfx.CultistCast;
+
         public EnemyProjectile projectilePrefab;
         public float preferredMin = 2.2f;     // terlalu dekat -> mundur
         public float preferredMax = 4f;       // terlalu jauh -> maju

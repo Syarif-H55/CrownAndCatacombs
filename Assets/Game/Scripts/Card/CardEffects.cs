@@ -3,6 +3,7 @@ using CrownCatacombs.Combat;
 using CrownCatacombs.Gameplay;
 using UnityEngine;
 using UnityEngine.Rendering;
+using CrownCatacombs.Audio;
 
 namespace CrownCatacombs.Cards
 {
@@ -156,6 +157,7 @@ namespace CrownCatacombs.Cards
             Vector3 pos = transform.position;
             Color col = CardDatabase.Load() != null ? CardDatabase.Load().ElementColor(card.element) : Color.white;
             CombatFx.Popup(pos + Vector3.up * 0.75f, card.displayName, col, 0.9f);
+            AudioManager.Play(CardSound(card.effectId), pos);
 
             switch (card.effectId)
             {
@@ -242,6 +244,21 @@ namespace CrownCatacombs.Cards
                         for (int i = 0; i < 8; i++)
                             CardVfx.Spawn(CardVfx.DB.goldFlame, Feet(0.3f), new Vector2(0f, 0.8f), 0.5f, 1.6f, 0.4f, Color.white, new Color(1, 1, 1, 0), 14f);
                     break;
+            }
+        }
+
+        static Sfx CardSound(string id)
+        {
+            switch (id)
+            {
+                case "ember_shot": case "ring_of_flame": case "inferno_pact": return Sfx.FireCast;
+                case "blood_tithe": case "crimson_surge": case "leech_mark": return Sfx.BloodCast;
+                case "shadow_step": return Sfx.ShadowStep;
+                case "veil_of_dusk": return Sfx.Stealth;
+                case "curse_of_azathoth": return Sfx.Curse;
+                case "royal_aegis": return Sfx.BuffDefense;
+                case "valerian_banner": case "oath_of_the_crown": return Sfx.BuffAttack;
+                default: return Sfx.UiClick;
             }
         }
 
@@ -578,6 +595,7 @@ namespace CrownCatacombs.Cards
                 stats.SetHealth(Mathf.Max(1, Mathf.RoundToInt(stats.MaxHP * 0.3f)));
                 SilentHpChange = false;
                 CombatFx.Popup(transform.position + Vector3.up * 0.8f, "OATH!", new Color(1f, 0.85f, 0.4f), 1.3f);
+                AudioManager.Play(Sfx.Revive, transform.position);
                 CombatFx.Ring(transform.position, new Color(1f, 0.85f, 0.4f, 0.95f), 0.3f, 2f, 0.5f);
                 CardVfx.Stars(transform.position + Vector3.up * 0.4f, 20, 0.5f, Gold, 1.2f);
                 CardVfx.LightFlash(transform.position, Gold, 3f, 2f, 0.7f);
@@ -598,6 +616,7 @@ namespace CrownCatacombs.Cards
                 Heal(Mathf.RoundToInt(pPhoenix.Value(tPhoenix)));
                 CombatFx.Ring(transform.position, new Color(1f, 0.55f, 0.15f, 0.95f), 0.3f, 2.4f, 0.45f);
                 CardVfx.Explosion(transform.position + Vector3.up * 0.3f, 3.2f);
+                AudioManager.Play(Sfx.Revive, transform.position);
                 for (int i = 0; i < 14; i++) CardVfx.Flame(Feet(0.6f), 2f);
                 ForEachEnemy(transform.position, 1.5f, go =>
                 {
@@ -614,7 +633,7 @@ namespace CrownCatacombs.Cards
         {
             if (amount <= 0 || stats == null || stats.IsDead || stats.CurrentHP >= stats.MaxHP) return;
             stats.Heal(amount);
-            if (popup) CardVfx.Heal(transform.position, amount);
+            if (popup) { CardVfx.Heal(transform.position, amount); AudioManager.Play(Sfx.Heal, transform.position); }
             else if (CardVfx.DB != null) CardVfx.Spawn(CardVfx.DB.heal, transform.position + new Vector3(Random.Range(-0.2f, 0.2f), 0.5f, 0f), new Vector2(0f, 0.6f), 0.5f, 1.6f, 1f, Color.white, new Color(1, 1, 1, 0));
             if (popup) CombatFx.Popup(transform.position + Vector3.up * 0.55f, "+" + amount, new Color(0.45f, 1f, 0.5f), 0.9f);
         }

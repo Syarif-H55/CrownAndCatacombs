@@ -1,5 +1,6 @@
 using CrownCatacombs.Combat;
 using UnityEngine;
+using CrownCatacombs.Audio;
 
 namespace CrownCatacombs.Enemies
 {
@@ -109,9 +110,15 @@ namespace CrownCatacombs.Enemies
 
         protected void Enter(State s)
         {
+            if (s == State.Chase && state == State.Idle) AudioManager.Play(Sfx.EnemyAlert, transform.position, 0.7f);
+            else if (s == State.Windup) AudioManager.Play(Sfx.EnemyWindup, transform.position);
+            else if (s == State.Attack) AudioManager.Play(AttackSound, transform.position);
             state = s;
             stateTime = 0f;
         }
+
+        // Suara saat serangan dilepas (turunan boleh mengganti).
+        protected virtual Sfx AttackSound => Sfx.SkeletonSlash;
 
         // ---------- Bantuan untuk turunan ----------
 

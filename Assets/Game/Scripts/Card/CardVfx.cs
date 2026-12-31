@@ -185,6 +185,7 @@ namespace CrownCatacombs.Cards
         public static void Explosion(Vector3 pos, float size = 2f)
         {
             if (DB == null) return;
+            CrownCatacombs.Audio.AudioManager.Play(CrownCatacombs.Audio.Sfx.Explosion, pos);
             Spawn(DB.explosion, pos, Vector2.zero, 0.42f, size, size * 1.1f, Color.white, A(Color.white, 0.6f), 14f, 0f, 0f, null, FrontOrder + 1, false);
             Embers(pos, 12, 1.4f);
             Smoke(pos + new Vector3(0f, 0.1f, 0f), 3, new Color(0.35f, 0.3f, 0.32f, 0.8f), size * 0.8f);
