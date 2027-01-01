@@ -327,7 +327,7 @@ namespace CrownCatacombs.Stage
         {
             if (!showDebugButtons) return;
             // Di bawah tombol debug StageController (y 10 dan 48).
-            if (GUI.Button(new Rect(10, 86, 190, 32), "Debug: munculkan / kalahkan boss"))
+            if (GUI.Button(new Rect(10, 86, 190, 32), "Debug: spawn / defeat boss"))
             {
                 if (State == BossState.Dormant) Emerge();
                 else if (State == BossState.Active || State == BossState.Emerging) Die();

@@ -90,7 +90,7 @@ namespace CrownCatacombs.UI
             }
 
             var title = Label(root, "Title", 14, TextAnchor.LowerLeft, FontStyle.Bold);
-            title.text = "PASIF";
+            title.text = "PASSIVE";
             title.fontSize = 12;
             title.color = new Color(0.75f, 0.7f, 0.6f);
             var t = title.rectTransform;

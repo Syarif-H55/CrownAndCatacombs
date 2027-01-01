@@ -110,7 +110,7 @@ namespace CrownCatacombs.EditorTools
             RectTransform box;
             var credits = BuildPanel(canvasRT, "CreditsPanel", "Credits", titleFont, sp, out box);
             Label("Body", box,
-                "The Crown & Catacombs\nGroup 5\n\nGame Design  -  (nama)\nProgramming  -  (nama)\nArt  -  (nama)\nAudio  -  (nama)\n\nDibuat dengan Unity 6",
+                "The Crown & Catacombs\nGroup 5\n\nGame Design  -  (name)\nProgramming  -  (name)\nArt  -  (name)\nAudio  -  (name)\n\nMade with Unity 6",
                 bodyFontRegular, 38, Bone, new Vector2(0f, 10f), new Vector2(820f, 380f), TextAnchor.MiddleCenter);
             var back = MenuButton(box, "Back", new Vector2(0f, -250f), bodyFont, sp);
 

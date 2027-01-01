@@ -5584,16 +5584,16 @@ MonoBehaviour:
     Group 5
 
 
-    Game Design  -  (nama)
+    Game Design  -  (name)
 
-    Programming  -  (nama)
+    Programming  -  (name)
 
-    Art  -  (nama)
+    Art  -  (name)
 
-    Audio  -  (nama)
+    Audio  -  (name)
 
 
-    Dibuat dengan Unity 6'
+    Made with Unity 6'
 --- !u!222 &1912086188
 CanvasRenderer:
   m_ObjectHideFlags: 0

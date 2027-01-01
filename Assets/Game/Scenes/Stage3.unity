@@ -1190,7 +1190,7 @@ MonoBehaviour:
   stage: {fileID: 558456266}
   finishStageAfterFreed: 1
   finishDelay: 4.5
-  freedMessage: Tuan Putri berhasil dibebaskan!
+  freedMessage: The Princess has been freed!
   messageDuration: 3.5
   showDebugButtons: 1
   OnPrincessFreed:

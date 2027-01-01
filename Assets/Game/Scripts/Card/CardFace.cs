@@ -84,7 +84,7 @@ namespace CrownCatacombs.Cards
                 desc.fontStyle = FontStyle.Bold;
                 desc.lineSpacing = 0.9f;
 
-                string sub = card.passive ? $"PASIF  {CardDatabase.Roman(tier)}" : card.IsOncePerStage ? "1x per stage" : $"Cooldown {card.cooldown:0}s";
+                string sub = card.passive ? $"PASSIVE  {CardDatabase.Roman(tier)}" : card.IsOncePerStage ? "1x per stage" : $"Cooldown {card.cooldown:0}s";
                 PixelText("Sub", sub, font, Mathf.RoundToInt(3.4f * s), 12, 103, 56, 7, TextAnchor.MiddleCenter, new Color(0.3f, 0.26f, 0.24f)).fontStyle = FontStyle.Bold;
             }
 

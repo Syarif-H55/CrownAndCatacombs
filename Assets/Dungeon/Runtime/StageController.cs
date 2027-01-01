@@ -311,8 +311,8 @@ namespace CrownCatacombs.Stage
         void OnGUI()
         {
             if (!showDebugButtons) return;
-            if (GUI.Button(new Rect(10, 10, 190, 32), "Debug: ulang stage")) RestartStage();
-            if (GUI.Button(new Rect(10, 48, 190, 32), "Debug: kalahkan musuh")) DebugKillAll();
+            if (GUI.Button(new Rect(10, 10, 190, 32), "Debug: restart stage")) RestartStage();
+            if (GUI.Button(new Rect(10, 48, 190, 32), "Debug: defeat enemies")) DebugKillAll();
         }
 #endif
     }

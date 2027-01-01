@@ -187,7 +187,7 @@ namespace CrownCatacombs.Cards
                 case "leech_mark":
                 {
                     var target = Nearest(pos, 4f);
-                    if (target == null) { CombatFx.Popup(pos + Vector3.up * 0.5f, "Tidak ada target", Color.gray, 0.7f); book.ResetCooldown(slot); break; }
+                    if (target == null) { CombatFx.Popup(pos + Vector3.up * 0.5f, "No target", Color.gray, 0.7f); book.ResetCooldown(slot); break; }
                     var st = StatusEffects.On(target);
                     if (st == null) break;
                     st.Mark(15f, s => Heal(s.IsBurning ? 30 : 15));
@@ -683,16 +683,16 @@ namespace CrownCatacombs.Cards
         public void DescribeActive(List<string> lines)
         {
             float now = Time.time;
-            if (now < infernoUntil) lines.Add($"Inferno Pact  +40% serangan, -2 HP/dtk  ({infernoUntil - now:0}s)");
-            if (now < surgeUntil) lines.Add($"Crimson Surge  +{Mathf.RoundToInt((surgeMult - 1f) * 100)}% serangan  ({surgeUntil - now:0}s)");
+            if (now < infernoUntil) lines.Add($"Inferno Pact  +40% attack, -2 HP/s  ({infernoUntil - now:0}s)");
+            if (now < surgeUntil) lines.Add($"Crimson Surge  +{Mathf.RoundToInt((surgeMult - 1f) * 100)}% attack  ({surgeUntil - now:0}s)");
             if (now < bannerUntil) lines.Add($"Valerian Banner  kill +8 HP  ({bannerUntil - now:0}s)");
-            if (titheHits > 0) lines.Add($"Blood Tithe  {titheHits} serangan lagi memulihkan HP");
-            if (shieldHp > 0f) lines.Add($"Royal Aegis  perisai {shieldHp:0}  ({shieldUntil - now:0}s)");
-            if (wardHp > 0f) lines.Add($"Kingsguard  perisai {wardHp:0}");
-            if (now < oathUntil) lines.Add($"Oath of the Crown  siap bangkit  ({oathUntil - now:0}s)");
-            if (oathPenalty > 0) lines.Add("Oath of the Crown  HP maks -15 stage ini");
-            if (PlayerPresence.IsHidden) lines.Add("Veil of Dusk  tak terlihat");
-            if (tPhoenix > 0) lines.Add(phoenixUsedThisStage ? "Phoenix Ash  sudah terpakai stage ini" : "Phoenix Ash  siap");
+            if (titheHits > 0) lines.Add($"Blood Tithe  next {titheHits} hits restore HP");
+            if (shieldHp > 0f) lines.Add($"Royal Aegis  shield {shieldHp:0}  ({shieldUntil - now:0}s)");
+            if (wardHp > 0f) lines.Add($"Kingsguard  shield {wardHp:0}");
+            if (now < oathUntil) lines.Add($"Oath of the Crown  revive ready  ({oathUntil - now:0}s)");
+            if (oathPenalty > 0) lines.Add("Oath of the Crown  max HP -15 this stage");
+            if (PlayerPresence.IsHidden) lines.Add("Veil of Dusk  invisible");
+            if (tPhoenix > 0) lines.Add(phoenixUsedThisStage ? "Phoenix Ash  already used this stage" : "Phoenix Ash  ready");
         }
     }
 }

@@ -188,7 +188,7 @@ namespace CrownCatacombs.UI
             if (selectedCard >= 0) ShowCard(cardEntries[selectedCard]);
             else ShowDetail(selectedIndex >= 0 ? slots[selectedIndex].item : null);
             if (goldText != null) goldText.text = inv.gold + " Gold";
-            if (slotsText != null) slotsText.text = order.Count + " item, " + cardEntries.Count + " kartu";
+            if (slotsText != null) slotsText.text = order.Count + " items, " + cardEntries.Count + " cards";
         }
 
         void CollectCards()
@@ -228,8 +228,8 @@ namespace CrownCatacombs.UI
                 detailName.text = e.card.displayName + (e.tier > 0 ? " " + CardDatabase.Roman(e.tier) : "");
             if (detailDescription != null)
             {
-                string info = e.tier > 0 ? "Kartu pasif " + CardDatabase.ElementName(e.card.element)
-                            : (e.key != null ? "Tombol " + e.key + ", " : "") + (e.card.IsOncePerStage ? "1x per stage" : "cooldown " + e.card.cooldown.ToString("0") + " dtk");
+                string info = e.tier > 0 ? "Passive card, " + CardDatabase.ElementName(e.card.element)
+                            : (e.key != null ? "Key " + e.key + ", " : "") + (e.card.IsOncePerStage ? "1x per stage" : "cooldown " + e.card.cooldown.ToString("0") + "s");
                 detailDescription.text = (e.tier > 0 ? e.card.DescriptionFor(e.tier) : e.card.description) + "\n" + info;
             }
             if (useButton != null) useButton.gameObject.SetActive(false);
