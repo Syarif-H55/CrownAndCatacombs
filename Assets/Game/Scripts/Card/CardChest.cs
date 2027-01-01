@@ -76,7 +76,7 @@ namespace CrownCatacombs.Cards
             go.transform.SetParent(transform, false);
             var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             var tm = go.AddComponent<TextMesh>();
-            tm.text = "[E] Buka";
+            tm.text = "[E] Open";
             tm.font = font; tm.fontSize = 64; tm.characterSize = 0.03f;
             tm.anchor = TextAnchor.MiddleCenter; tm.alignment = TextAlignment.Center;
             tm.color = new Color(1f, 0.9f, 0.6f);

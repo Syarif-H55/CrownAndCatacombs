@@ -42,7 +42,7 @@ namespace CrownCatacombs.Stage
         public float finishDelay = 4.5f;
 
         [Header("Pesan")]
-        public string freedMessage = "Tuan Putri berhasil dibebaskan!";
+        public string freedMessage = "The Princess has been freed!";
         public float messageDuration = 3.5f;
 
         [Header("Debug")]
@@ -229,7 +229,7 @@ namespace CrownCatacombs.Stage
             if (showDebugButtons && !IsOpen)
             {
                 // Di bawah tombol debug StageController dan boss.
-                if (GUI.Button(new Rect(10, 124, 190, 32), "Debug: buka sangkar putri")) Open();
+                if (GUI.Button(new Rect(10, 124, 190, 32), "Debug: open princess cage")) Open();
             }
 #endif
         }

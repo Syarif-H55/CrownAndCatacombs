@@ -204,6 +204,7 @@ namespace CrownCatacombs.Story
                         transform.position = new Vector3(target.x, target.y, pos.z);
                         StartHug();
                         Go(Phase.Hug);
+                        StoryDirector.PrincessReunited();
                         break;
                     }
                     transform.position = Vector3.MoveTowards(pos, new Vector3(target.x, target.y, pos.z), runSpeed * dt);

@@ -58,10 +58,10 @@ namespace CrownCatacombs.Cards
         {
             switch (e)
             {
-                case CardElement.Bara: return "Bara";
-                case CardElement.Darah: return "Darah";
-                case CardElement.Bayangan: return "Bayangan";
-                case CardElement.Mahkota: return "Mahkota";
+                case CardElement.Bara: return "Ember";
+                case CardElement.Darah: return "Blood";
+                case CardElement.Bayangan: return "Shadow";
+                case CardElement.Mahkota: return "Crown";
                 default: return "";
             }
         }

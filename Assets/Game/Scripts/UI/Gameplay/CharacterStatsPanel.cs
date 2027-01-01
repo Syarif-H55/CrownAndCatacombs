@@ -114,7 +114,7 @@ namespace CrownCatacombs.UI
             if (s == null)
             {
                 if (healthValue != null) healthValue.text = "-";
-                if (cardsText != null) cardsText.text = "Data pemain tidak ditemukan";
+                if (cardsText != null) cardsText.text = "Player data not found";
                 return;
             }
             if (healthValue != null) healthValue.text = s.CurrentHP + "/" + s.MaxHP;
@@ -124,23 +124,23 @@ namespace CrownCatacombs.UI
             var sb = new StringBuilder();
             var book = s.GetComponent<SkillBook>();
 
-            sb.AppendLine("<color=#E8C878>KARTU SKILL</color>");
+            sb.AppendLine("<color=#E8C878>SKILL CARDS</color>");
             for (int i = 0; i < SkillBook.CardSlotCount; i++)
             {
                 string key = SkillBook.CardSlotKeys[i];
                 var c = book != null ? book.GetEquipped(i) : null;
-                if (book != null && i >= book.unlockedCardSlots) sb.AppendLine($"<color=#6E6A66>[{key}]  terkunci, terbuka di Stage {i + 1}</color>");
-                else if (c == null) sb.AppendLine($"<color=#8E8880>[{key}]  kosong</color>");
+                if (book != null && i >= book.unlockedCardSlots) sb.AppendLine($"<color=#6E6A66>[{key}]  locked, unlocks in Stage {i + 1}</color>");
+                else if (c == null) sb.AppendLine($"<color=#8E8880>[{key}]  empty</color>");
                 else
                 {
-                    string cd = c.IsOncePerStage ? "1x per stage" : $"{c.cooldown:0} dtk";
+                    string cd = c.IsOncePerStage ? "1x per stage" : $"{c.cooldown:0}s";
                     sb.AppendLine($"[{key}]  {c.displayName}  <color=#9E968A>({cd})</color>");
                     sb.AppendLine($"      <size=16><color=#B8AE9E>{c.description}</color></size>");
                 }
             }
 
             sb.AppendLine();
-            sb.AppendLine("<color=#E8C878>KARTU PASIF</color>");
+            sb.AppendLine("<color=#E8C878>PASSIVE CARDS</color>");
             bool any = false;
             for (int i = 0; i < SkillBook.PassiveSlotCount; i++)
             {
@@ -150,16 +150,16 @@ namespace CrownCatacombs.UI
                 sb.AppendLine($"{p.card.displayName} {CardDatabase.Roman(p.tier)}");
                 sb.AppendLine($"      <size=16><color=#B8AE9E>{p.card.DescriptionFor(p.tier)}</color></size>");
             }
-            if (!any) sb.AppendLine("<color=#8E8880>Belum ada. Buka chest (tombol E) untuk mendapat kartu pasif.</color>");
+            if (!any) sb.AppendLine("<color=#8E8880>None yet. Open chests (E) to get passive cards.</color>");
 
             effectLines.Clear();
             var fx = s.GetComponent<CardEffects>();
             if (fx != null) fx.DescribeActive(effectLines);
             var combat = s.GetComponent<PlayerCombat>();
-            if (combat != null) effectLines.Add($"Dodge  {combat.DodgeChargesLeft}/{combat.dodgeCharges} muatan, isi ulang {combat.dodgeRecharge * combat.dodgeRechargeMultiplier:0.##} dtk");
+            if (combat != null) effectLines.Add($"Dodge  {combat.DodgeChargesLeft}/{combat.dodgeCharges} charges, recharge {combat.dodgeRecharge * combat.dodgeRechargeMultiplier:0.##}s");
 
             sb.AppendLine();
-            sb.AppendLine("<color=#E8C878>EFEK SAAT INI</color>");
+            sb.AppendLine("<color=#E8C878>ACTIVE EFFECTS</color>");
             foreach (var line in effectLines) sb.AppendLine("<size=16>" + line + "</size>");
 
             cardsText.text = sb.ToString();

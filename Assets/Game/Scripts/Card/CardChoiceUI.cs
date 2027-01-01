@@ -54,7 +54,7 @@ namespace CrownCatacombs.Cards
 
         public static void ShowChest(Func<Rolled> roll, SkillBook book, Action onDone)
         {
-            var ui = Open("Peti Harta", "Kartu pasif ditemukan");
+            var ui = Open("Treasure Chest", "You found a passive card");
             ui.StartCoroutine(ui.ChestRoutine(roll, book, onDone));
         }
 
@@ -163,7 +163,7 @@ namespace CrownCatacombs.Cards
                 yield return new WaitForSecondsRealtime(0.18f);
             }
             yield return new WaitForSecondsRealtime(0.3f);
-            infoText.text = "Klik kartu untuk memilih";
+            infoText.text = "Click a card to choose it";
 
             chosen = null;
             while (chosen == null) yield return null;
@@ -202,15 +202,15 @@ namespace CrownCatacombs.Cards
                 bool useless = ownedSlot >= 0 && !upgrade;
                 int free = RunState.FreePassiveSlot();
 
-                if (upgrade) infoText.text = $"Kamu punya {current.card.displayName} {CardDatabase.Roman(ownedTier)}: ambil untuk naik ke tingkat {CardDatabase.Roman(current.tier)}";
-                else if (useless) infoText.text = $"Kamu sudah punya {current.card.displayName} {CardDatabase.Roman(ownedTier)} (tingkat sama atau lebih tinggi)";
-                else if (free < 0) infoText.text = "Slot pasif penuh: ambil berarti mengganti salah satu kartu";
-                else infoText.text = $"Slot pasif kosong: {SkillBook.PassiveSlotCount - RunState.FreePassiveSlotCount()} / {SkillBook.PassiveSlotCount} terisi";
+                if (upgrade) infoText.text = $"You have {current.card.displayName} {CardDatabase.Roman(ownedTier)}: take this to upgrade it to tier {CardDatabase.Roman(current.tier)}";
+                else if (useless) infoText.text = $"You already have {current.card.displayName} {CardDatabase.Roman(ownedTier)} (same or higher tier)";
+                else if (free < 0) infoText.text = "Passive slots full: taking this replaces one of your cards";
+                else infoText.text = $"Passive slots used: {SkillBook.PassiveSlotCount - RunState.FreePassiveSlotCount()} / {SkillBook.PassiveSlotCount}";
 
                 int choice = -1;   // 0 ambil, 1 reroll, 2 buang
-                var take = MakeButton(buttonRow, upgrade ? "Naikkan" : "Ambil", () => { choice = 0; AudioManager.Play(upgrade ? Sfx.PassiveUpgrade : Sfx.CardPick); }, !useless);
-                var re = MakeButton(buttonRow, rerollUsed ? "Reroll (habis)" : "Reroll (1x)", () => { choice = 1; AudioManager.Play(Sfx.Reroll); }, !rerollUsed);
-                var drop = MakeButton(buttonRow, "Buang", () => { choice = 2; AudioManager.Play(Sfx.Discard); }, true);
+                var take = MakeButton(buttonRow, upgrade ? "Upgrade" : "Take", () => { choice = 0; AudioManager.Play(upgrade ? Sfx.PassiveUpgrade : Sfx.CardPick); }, !useless);
+                var re = MakeButton(buttonRow, rerollUsed ? "Reroll (used)" : "Reroll (1x)", () => { choice = 1; AudioManager.Play(Sfx.Reroll); }, !rerollUsed);
+                var drop = MakeButton(buttonRow, "Discard", () => { choice = 2; AudioManager.Play(Sfx.Discard); }, true);
                 LayoutRow(buttonRow, new[] { take, re, drop }, 260f, 30f);
 
                 while (choice < 0) yield return null;
@@ -250,7 +250,7 @@ namespace CrownCatacombs.Cards
         {
             ClearChildren(buttonRow);
             cardRow.gameObject.SetActive(false);
-            infoText.text = $"Pilih kartu pasif yang diganti dengan {incoming.Card.displayName} {CardDatabase.Roman(incoming.Tier)}";
+            infoText.text = $"Choose a passive card to replace with {incoming.Card.displayName} {CardDatabase.Roman(incoming.Tier)}";
             float small = SmallScale;
             float spacing = CardFace.W * small + 50f;
             var list = new List<CardFace>();
@@ -263,7 +263,7 @@ namespace CrownCatacombs.Cards
                 AddHover(f.gameObject, () => { AudioManager.Play(Sfx.CardPick); onPick(idx); });
                 list.Add(f);
             }
-            var cancel = MakeButton(buttonRow, "Batal", () => { AudioManager.Play(Sfx.UiBack); onPick(-1); }, true);
+            var cancel = MakeButton(buttonRow, "Cancel", () => { AudioManager.Play(Sfx.UiBack); onPick(-1); }, true);
             LayoutRow(buttonRow, new[] { cancel }, 260f, 0f);
             yield return SlideIn(list);
         }

@@ -160,7 +160,7 @@ namespace CrownCatacombs.Core
                 if (anim != null) anim.Revive();
                 if (playerBody != null) playerBody.simulated = true;
                 dying = false;
-            }, "Coba lagi");
+            }, "Try Again");
         }
     }
 }

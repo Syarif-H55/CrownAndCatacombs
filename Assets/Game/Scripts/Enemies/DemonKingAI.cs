@@ -1,5 +1,6 @@
 using CrownCatacombs.Cards;
 using CrownCatacombs.Combat;
+using CrownCatacombs.Story;
 using UnityEngine;
 using CrownCatacombs.Audio;
 
@@ -10,7 +11,7 @@ namespace CrownCatacombs.Enemies
     //
     // Alur:
     //  Tidur    : tidak terlihat dan tidak bisa diserang, hanya lingkaran ungu berdenyut di lantai.
-    //  Bangkit  : pemain mendekat -> Raja Iblis muncul dari kabut ungu, bar HP dan dialog muncul.
+    //  Bangkit  : pemain mendekat -> Raja Iblis muncul dari kabut ungu, bar HP muncul, lalu dialog (StoryDirector).
     //  Bertarung:
     //    - Tebasan   : dekat, ancang-ancang (kedip merah, bisa di-Parry) lalu tebasan lebar.
     //    - Terjangan : jauh, ancang-ancang lalu menerjang cepat ke arah pemain (pakai animasi dodge).
@@ -136,6 +137,7 @@ namespace CrownCatacombs.Enemies
                 nextDash = Time.time + 2.5f;
                 CombatFx.Ring(transform.position, new Color(0.7f, 0.3f, 1f, 0.9f), 0.5f, 4f, 0.6f);
                 CardVfx.LightFlash(transform.position, new Color(0.6f, 0.25f, 1f), 3.5f, 2f, 0.8f);
+                StoryDirector.BossAwakened();            // dialog menjeda game; pertarungan mulai setelah selesai
             }
         }
 
@@ -143,10 +145,9 @@ namespace CrownCatacombs.Enemies
         {
             awake = true;
             emergeTimer = 0f;
-            bar = BossBar.Show("RAJA IBLIS");
+            bar = BossBar.Show("DEMON KING");
             AudioManager.Play(Sfx.BossAwaken, transform.position);
             AudioManager.PlayMusic(Music.Boss, 2f);
-            BossBar.Say(portraitLaugh, "Raja Iblis", "Pangeran kecil... kau datang untuk mati di depan putrimu?");
         }
 
         void EnterPhase2()
@@ -157,10 +158,10 @@ namespace CrownCatacombs.Enemies
             moveSpeed = baseSpeed * 1.25f;
             slashWindup *= 0.8f; dashWindup *= 0.8f; dashCooldown *= 0.75f;
             nextNova = Time.time + 1.5f;
-            CombatFx.Popup(transform.position + Vector3.up * 1.2f, "MURKA!", new Color(0.85f, 0.3f, 1f), 1.4f);
+            CombatFx.Popup(transform.position + Vector3.up * 1.2f, "ENRAGED!", new Color(0.85f, 0.3f, 1f), 1.4f);
             CombatFx.Ring(transform.position, new Color(0.7f, 0.2f, 1f, 0.9f), 0.5f, 3.5f, 0.6f);
             CardVfx.Wisps(transform.position + new Vector3(0f, 0.4f, 0f), 14, 0.6f);
-            BossBar.Say(portraitAngry, "Raja Iblis", "Cukup bermainnya! Rasakan kegelapan sejati!");
+            StoryDirector.BossHalfHp();
         }
 
         protected override void Think()
@@ -289,7 +290,7 @@ namespace CrownCatacombs.Enemies
             base.OnDeath();
             AudioManager.StopMusic(2.5f);
             if (bar != null) bar.Hide(2.5f);
-            BossBar.Say(portraitHurt, "Raja Iblis", "Tidak... mungkin... mahkota ini... milikku...");
+            StoryDirector.BossDefeated(gameObject);
             CombatFx.Ring(transform.position, new Color(0.75f, 0.3f, 1f, 0.95f), 0.5f, 5f, 1f);
             CardVfx.Explosion(transform.position + new Vector3(0f, 0.5f, 0f), 3f);
             CardVfx.Wisps(transform.position + new Vector3(0f, 0.4f, 0f), 20, 0.7f);

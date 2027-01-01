@@ -56,7 +56,16 @@ namespace CrownCatacombs.Cards
             if (book != null) book.OnChanged -= HandleBookChanged;
         }
 
+        // true setelah pilihan kartu di awal stage selesai. Dialog pembuka (StoryDirector) menunggu ini.
+        public bool StartupDone { get; private set; }
+
         IEnumerator Start()
+        {
+            yield return Setup();
+            StartupDone = true;
+        }
+
+        IEnumerator Setup()
         {
             if (flow == null) flow = FindAnyObjectByType<StageFlow>();
             stageNumber = flow != null ? Mathf.Clamp(flow.StageNumber, 1, 3) : 1;
@@ -100,9 +109,9 @@ namespace CrownCatacombs.Cards
                 int slot = RunState.OwnedCount + 1;
                 bool done = false;
                 string sub = stageNumber == 1 && slot == 1
-                    ? "Kartu pertamamu. Dipakai dengan tombol 1"
-                    : $"Slot skill {slot} terbuka. Kartu ini dipakai dengan tombol {slot}";
-                CardChoiceUI.ShowPick(options, "Pilih Kartu Skill", sub, card => { RunState.AddActive(card, book); done = true; });
+                    ? "Your first card. Press 1 to use it"
+                    : $"Skill slot {slot} unlocked. Press {slot} to use this card";
+                CardChoiceUI.ShowPick(options, "Choose a Skill Card", sub, card => { RunState.AddActive(card, book); done = true; });
                 while (!done) yield return null;
             }
             RunState.Snapshot();   // pilihan di awal stage tidak hilang kalau pemain mati
